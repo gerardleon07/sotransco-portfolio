@@ -1,5 +1,5 @@
 import { useSyncExternalStore } from 'react';
-import { apiJSON } from '../api/http';
+import { apiJSON } from '../api/http.js';
 
 const defaults = {
   nombre: 'SOTRANSCO',

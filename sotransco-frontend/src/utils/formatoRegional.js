@@ -1,4 +1,4 @@
-import { getAppConfig } from '../hooks/useAppConfig';
+import { getAppConfig } from '../hooks/useAppConfig.js';
 export function fechaHora(value, soloHora = false) {
   const config = getAppConfig();
   const date = value instanceof Date ? value : new Date(value);

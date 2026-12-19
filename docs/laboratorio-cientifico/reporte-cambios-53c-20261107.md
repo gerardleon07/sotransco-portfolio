@@ -11,7 +11,7 @@ el laboratorio de jornadas; la herramienta anterior sigue disponible mediante
 La revisión de diferencias desde antes de incorporar el laboratorio
 (`4bb64cb^`) hasta el perfil experimental (`033038f`) no muestra cambios en:
 
-- `sotransco-frontend/src/components/VistaSimulador.jsx`.
+- `sotransco-frontend/src/features/simulacion/VistaSimulador.jsx`.
 - `sotransco-backend/src/main/java/com/sotransco/telemetria/simulacion/`.
 - `sotransco-backend/src/main/java/com/sotransco/telemetria/simulacion/web/SimulacionController.java`.
 

@@ -1,4 +1,4 @@
-import { getAppConfig } from '../hooks/useAppConfig';
+import { getAppConfig } from '../hooks/useAppConfig.js';
 export const ESTADOS = {
   DESEMBARCANDO: 'Desembarcando',
   ABORDANDO: 'Abordando',
