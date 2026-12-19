@@ -2,6 +2,7 @@ package com.sotransco.telemetria.persistencia.dao;
 
 import com.sotransco.telemetria.modelo.Usuario;
 import com.sotransco.telemetria.persistencia.ConexionSQLite;
+
 import org.springframework.stereotype.Repository;
 
 import java.sql.Connection;
@@ -14,11 +15,12 @@ import java.sql.Types;
 public class UsuarioDAO {
 
     public void guardar(Usuario usuario) {
-        String sql = "INSERT INTO usuarios (id, username, password_hash, nombre, rol, entidadId) "
-                + "VALUES (?, ?, ?, ?, ?, ?)";
+        String sql =
+                "INSERT INTO usuarios (id, username, password_hash, nombre, rol, entidadId) "
+                        + "VALUES (?, ?, ?, ?, ?, ?)";
 
         try (Connection conexion = ConexionSQLite.obtenerConexion();
-             PreparedStatement ps = conexion.prepareStatement(sql)) {
+                PreparedStatement ps = conexion.prepareStatement(sql)) {
             ps.setLong(1, usuario.getId());
             ps.setString(2, usuario.getUsername());
             ps.setString(3, usuario.getPasswordHash());
@@ -39,7 +41,7 @@ public class UsuarioDAO {
         String sql = "SELECT * FROM usuarios WHERE username = ?";
 
         try (Connection conexion = ConexionSQLite.obtenerConexion();
-             PreparedStatement ps = conexion.prepareStatement(sql)) {
+                PreparedStatement ps = conexion.prepareStatement(sql)) {
             ps.setString(1, username);
 
             try (ResultSet rs = ps.executeQuery()) {
@@ -48,9 +50,8 @@ public class UsuarioDAO {
                 }
 
                 Object entidadIdObject = rs.getObject("entidadId");
-                Long entidadId = entidadIdObject == null
-                        ? null
-                        : ((Number) entidadIdObject).longValue();
+                Long entidadId =
+                        entidadIdObject == null ? null : ((Number) entidadIdObject).longValue();
 
                 return new Usuario(
                         rs.getLong("id"),
@@ -58,8 +59,7 @@ public class UsuarioDAO {
                         rs.getString("password_hash"),
                         rs.getString("nombre"),
                         rs.getString("rol"),
-                        entidadId
-                );
+                        entidadId);
             }
         } catch (SQLException ex) {
             throw new RuntimeException("No se pudo buscar el usuario por username.", ex);

@@ -45,13 +45,15 @@ public final class ParserTramaRFID {
 
     private boolean esDuplicadoReciente(String clave, long ahoraMillis) {
         var esDuplicado = new boolean[1];
-        ultimaLecturaMillis.compute(clave, (k, v) -> {
-            if (v != null && (ahoraMillis - v) < VENTANA_DEBOUNCE_MS) {
-                esDuplicado[0] = true;
-                return v;
-            }
-            return ahoraMillis;
-        });
+        ultimaLecturaMillis.compute(
+                clave,
+                (k, v) -> {
+                    if (v != null && (ahoraMillis - v) < VENTANA_DEBOUNCE_MS) {
+                        esDuplicado[0] = true;
+                        return v;
+                    }
+                    return ahoraMillis;
+                });
         return esDuplicado[0];
     }
 }

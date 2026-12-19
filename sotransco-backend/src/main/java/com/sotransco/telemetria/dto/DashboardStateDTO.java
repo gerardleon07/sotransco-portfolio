@@ -8,8 +8,7 @@ public record DashboardStateDTO(
         double tasaLambda,
         double tasaMu,
         List<OcupacionAndenDTO> ocupacionAndenes,
-        List<LecturaRecienteDTO> ultimasLecturas
-) {
+        List<LecturaRecienteDTO> ultimasLecturas) {
     public DashboardStateDTO {
         ocupacionAndenes = List.copyOf(ocupacionAndenes);
         ultimasLecturas = List.copyOf(ultimasLecturas);
@@ -17,7 +16,13 @@ public record DashboardStateDTO(
 
     public record OcupacionAndenDTO(String idAnden, int ocupacion, int capacidad) {}
 
-    public record LecturaRecienteDTO(long idRegistro, String timestamp, String uidTag,
-                                     int idLector, String eventoLogico, double tiempoSimulacion,
-                                     String observacionAnomalia, Double valorMetrico) {}
+    public record LecturaRecienteDTO(
+            long idRegistro,
+            String timestamp,
+            String uidTag,
+            int idLector,
+            String eventoLogico,
+            double tiempoSimulacion,
+            String observacionAnomalia,
+            Double valorMetrico) {}
 }

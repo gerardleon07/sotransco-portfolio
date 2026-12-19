@@ -1,8 +1,6 @@
 package com.sotransco.telemetria.modelo;
 
-/**
- * Representa un usuario del sistema.
- */
+/** Representa un usuario del sistema. */
 public class Usuario {
 
     private long id;
@@ -12,10 +10,15 @@ public class Usuario {
     private String rol;
     private Long entidadId;
 
-    public Usuario() {
-    }
+    public Usuario() {}
 
-    public Usuario(long id, String username, String passwordHash, String nombre, String rol, Long entidadId) {
+    public Usuario(
+            long id,
+            String username,
+            String passwordHash,
+            String nombre,
+            String rol,
+            Long entidadId) {
         this.id = id;
         this.username = username;
         this.passwordHash = passwordHash;

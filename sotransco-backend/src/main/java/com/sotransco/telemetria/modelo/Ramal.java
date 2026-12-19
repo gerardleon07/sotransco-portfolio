@@ -1,16 +1,15 @@
 package com.sotransco.telemetria.modelo;
 
 /**
- * Enum que representa los siete ramales oficiales que componen la Ruta 53,
- * administrados por SOTRANSCO S.A. DE C.V. en la Terminal Sedas de Occidente.
+ * Enum que representa los siete ramales oficiales que componen la Ruta 53, administrados por
+ * SOTRANSCO S.A. DE C.V. en la Terminal Sedas de Occidente.
  *
- * Cada constante encapsula el código operativo del ramal y su destino
- * geográfico asociado, según el planteamiento del problema (Capítulo I, 1.2).
+ * <p>Cada constante encapsula el código operativo del ramal y su destino geográfico asociado, según
+ * el planteamiento del problema (Capítulo I, 1.2).
  *
  * @author Asesor de Arquitectura de Software - Proyecto SOTRANSCO RFID
  */
 public enum Ramal {
-
     RUTA_53A("53-A", "Izalco"),
     RUTA_53C("53-C", "Nahulingo - San Antonio del Monte"),
     RUTA_53D("53-D", "Nahuizalco"),
@@ -25,7 +24,7 @@ public enum Ramal {
     /**
      * Constructor del enum.
      *
-     * @param codigo  Código operativo visible del ramal (ej. "53-D").
+     * @param codigo Código operativo visible del ramal (ej. "53-D").
      * @param destino Nombre del destino/municipio asociado al ramal.
      */
     Ramal(String codigo, String destino) {
@@ -48,9 +47,8 @@ public enum Ramal {
     }
 
     /**
-     * Indica si el ramal opera bajo el esquema de Interfaz Vial Pública
-     * Bidireccional (ramales 53-C y 53-K), es decir, aquellos que realizan
-     * su parada directamente sobre la Calle a Nahulingo.
+     * Indica si el ramal opera bajo el esquema de Interfaz Vial Pública Bidireccional (ramales 53-C
+     * y 53-K), es decir, aquellos que realizan su parada directamente sobre la Calle a Nahulingo.
      *
      * @return {@code true} si el ramal es 53-C o 53-K.
      */
@@ -59,9 +57,8 @@ public enum Ramal {
     }
 
     /**
-     * Indica si el ramal forma parte del circuito de Concurrencia en Calle
-     * Interna Privada (ramales 53-A, 53-E y 53-G), operando en el andén
-     * central o en fila tipo tándem.
+     * Indica si el ramal forma parte del circuito de Concurrencia en Calle Interna Privada (ramales
+     * 53-A, 53-E y 53-G), operando en el andén central o en fila tipo tándem.
      *
      * @return {@code true} si el ramal es 53-A, 53-E o 53-G.
      */

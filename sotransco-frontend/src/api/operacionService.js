@@ -7,7 +7,10 @@ export async function solicitarOperacion(ruta, { signal, cuerpo } = {}) {
   if (signal?.aborted) cancelar();
   signal?.addEventListener('abort', cancelar, { once: true });
   let agotado = false;
-  const timeout = setTimeout(() => { agotado = true; controller.abort(); }, 15000);
+  const timeout = setTimeout(() => {
+    agotado = true;
+    controller.abort();
+  }, 15000);
   try {
     const response = await apiFetch(ruta, {
       method: cuerpo === undefined ? 'GET' : 'POST',
@@ -18,14 +21,19 @@ export async function solicitarOperacion(ruta, { signal, cuerpo } = {}) {
     });
     const texto = await response.text();
     let datos;
-    try { datos = texto ? JSON.parse(texto) : null; }
-    catch {
-      const fallo = new Error(`El servidor devolvió una respuesta ilegible (HTTP ${response.status}).`);
+    try {
+      datos = texto ? JSON.parse(texto) : null;
+    } catch {
+      const fallo = new Error(
+        `El servidor devolvió una respuesta ilegible (HTTP ${response.status}).`,
+      );
       fallo.status = response.status;
       throw fallo;
     }
     if (!response.ok) {
-      const fallo = new Error(datos?.mensaje || `No se pudo completar la solicitud (HTTP ${response.status}).`);
+      const fallo = new Error(
+        datos?.mensaje || `No se pudo completar la solicitud (HTTP ${response.status}).`,
+      );
       fallo.status = response.status;
       fallo.codigo = datos?.codigo;
       throw fallo;
@@ -44,12 +52,17 @@ export async function solicitarOperacion(ruta, { signal, cuerpo } = {}) {
   }
 }
 
-const mapa = valor => valor !== null && typeof valor === 'object' && !Array.isArray(valor);
+const mapa = (valor) => valor !== null && typeof valor === 'object' && !Array.isArray(valor);
 export function validarEstado(estado) {
-  if (!estado?.sesionId || !['DETENIDO', 'EJECUTANDO', 'PAUSADO'].includes(estado.estadoMotor)
-    || !Number.isFinite(estado.tiempoActual)
-    || !mapa(estado.detallesUnidades) || !mapa(estado.accionesDisponibles)
-    || !mapa(estado.colas) || !Array.isArray(estado.bitacoraMotor)) {
+  if (
+    !estado?.sesionId ||
+    !['DETENIDO', 'EJECUTANDO', 'PAUSADO'].includes(estado.estadoMotor) ||
+    !Number.isFinite(estado.tiempoActual) ||
+    !mapa(estado.detallesUnidades) ||
+    !mapa(estado.accionesDisponibles) ||
+    !mapa(estado.colas) ||
+    !Array.isArray(estado.bitacoraMotor)
+  ) {
     throw new Error('La respuesta del simulador no contiene el contrato de operación esperado.');
   }
   return estado;

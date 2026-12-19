@@ -26,17 +26,25 @@ export function useOperacionSimulada() {
     const controller = new AbortController();
     lectura.current = controller;
     setConsultando(true);
-    const vigente = () => vida.current === ciclo && secuencia.current === turno && !controller.signal.aborted;
+    const vigente = () =>
+      vida.current === ciclo && secuencia.current === turno && !controller.signal.aborted;
     try {
       // Estado operativo, ubicaciones y acciones provienen de una única instantánea.
-      const estado = validarEstado(await solicitarOperacion('/api/simulacion/estado', { signal: controller.signal }));
+      const estado = validarEstado(
+        await solicitarOperacion('/api/simulacion/estado', { signal: controller.signal }),
+      );
       let catalogos = ultimo.current.catalogos;
       if (recargarCatalogo || !catalogos || ultimo.current.estado?.sesionId !== estado.sesionId) {
-        catalogos = validarCatalogos(await solicitarOperacion('/api/telemetria/catalogos', { signal: controller.signal }));
+        catalogos = validarCatalogos(
+          await solicitarOperacion('/api/telemetria/catalogos', { signal: controller.signal }),
+        );
       }
       if (!vigente()) return false;
       if (ultimo.current.estado && ultimo.current.estado.sesionId !== estado.sesionId) {
-        setAviso({ tipo: 'exito', texto: 'La sesión cambió. Se muestran los datos de la sesión actual.' });
+        setAviso({
+          tipo: 'exito',
+          texto: 'La sesión cambió. Se muestran los datos de la sesión actual.',
+        });
       }
       ultimo.current = { estado, catalogos };
       setVista({ estado, catalogos, actualizado: new Date() });
@@ -64,7 +72,9 @@ export function useOperacionSimulada() {
     const ciclo = {};
     vida.current = ciclo;
     actualizar(true);
-    const alVolver = () => { if (!document.hidden) actualizar(false); };
+    const alVolver = () => {
+      if (!document.hidden) actualizar(false);
+    };
     document.addEventListener('visibilitychange', alVolver);
     return () => {
       if (vida.current === ciclo) vida.current = null;
@@ -76,76 +86,100 @@ export function useOperacionSimulada() {
     };
   }, [actualizar]);
 
-  const enviar = useCallback(async (ruta, cuerpo, textoExito) => {
-    const ciclo = vida.current;
-    const previo = ultimo.current.estado;
-    if (!ciclo || bloqueo.current) return { ok: false };
-    if (!seguro.current || !previo) {
-      setAviso({ tipo: 'error', texto: 'Actualiza el estado antes de enviar otra acción.' });
-      return { ok: false };
-    }
-    const reiniciar = cuerpo.accion === 'reiniciar';
-    if (previo.requiereReinicio && !reiniciar) {
-      setAviso({ tipo: 'error', texto: 'El motor solicita una nueva sesión para continuar.' });
-      return { ok: false };
-    }
-    if (ruta.endsWith('/registro')) {
-      if (cuerpo.sesionId !== previo.sesionId || previo.estadoMotor !== 'EJECUTANDO') {
-        setAviso({ tipo: 'error', texto: 'La sesión cambió o está detenida. Revisa su estado antes de operar.' });
+  const enviar = useCallback(
+    async (ruta, cuerpo, textoExito) => {
+      const ciclo = vida.current;
+      const previo = ultimo.current.estado;
+      if (!ciclo || bloqueo.current) return { ok: false };
+      if (!seguro.current || !previo) {
+        setAviso({ tipo: 'error', texto: 'Actualiza el estado antes de enviar otra acción.' });
         return { ok: false };
       }
-      const acciones = previo.accionesDisponibles[cuerpo.idAutobus] || [];
-      if (cuerpo.eventoLogico !== 'LLEGADA_BUS' && !acciones.includes(cuerpo.eventoLogico)) {
-        setAviso({ tipo: 'error', texto: 'La acción ya no está disponible para esa unidad.' });
+      const reiniciar = cuerpo.accion === 'reiniciar';
+      if (previo.requiereReinicio && !reiniciar) {
+        setAviso({ tipo: 'error', texto: 'El motor solicita una nueva sesión para continuar.' });
         return { ok: false };
       }
-    }
-    bloqueo.current = true;
-    seguro.current = false;
-    setEnviando(true);
-    setSincronizado(false);
-    setConsultando(false);
-    setAviso(null);
-    ++secuencia.current;
-    clearTimeout(timer.current);
-    lectura.current?.abort();
-    const controller = new AbortController();
-    escritura.current = controller;
-    let resultado = { ok: false };
-    try {
-      const estado = validarEstado(await solicitarOperacion(ruta, { cuerpo, signal: controller.signal }));
-      if (vida.current !== ciclo) return resultado;
-      // Una escritura confirmada puede mostrarse, pero no se habilita la siguiente
-      // hasta releer el estado. Un GET anterior no puede sobrescribir este resultado.
-      ultimo.current = { ...ultimo.current, estado };
-      setVista({ ...ultimo.current, actualizado: new Date() });
-      setAviso({ tipo: 'exito', texto: textoExito });
-      resultado = { ok: true, estado };
-    } catch (error) {
-      if (vida.current === ciclo) {
-        const incierto = !error.status || error.status >= 500 || error.status < 400;
-        setAviso({
-          tipo: 'error',
-          texto: incierto
-            ? `${error.message} La acción podría haberse aplicado. Se consultará el estado; no se reenviará automáticamente.`
-            : error.message,
-        });
+      if (ruta.endsWith('/registro')) {
+        if (cuerpo.sesionId !== previo.sesionId || previo.estadoMotor !== 'EJECUTANDO') {
+          setAviso({
+            tipo: 'error',
+            texto: 'La sesión cambió o está detenida. Revisa su estado antes de operar.',
+          });
+          return { ok: false };
+        }
+        const acciones = previo.accionesDisponibles[cuerpo.idAutobus] || [];
+        if (cuerpo.eventoLogico !== 'LLEGADA_BUS' && !acciones.includes(cuerpo.eventoLogico)) {
+          setAviso({ tipo: 'error', texto: 'La acción ya no está disponible para esa unidad.' });
+          return { ok: false };
+        }
       }
-    } finally {
-      if (vida.current === ciclo) {
-        escritura.current = null;
-        bloqueo.current = false;
-        setEnviando(false);
-        await actualizar(reiniciar);
+      bloqueo.current = true;
+      seguro.current = false;
+      setEnviando(true);
+      setSincronizado(false);
+      setConsultando(false);
+      setAviso(null);
+      ++secuencia.current;
+      clearTimeout(timer.current);
+      lectura.current?.abort();
+      const controller = new AbortController();
+      escritura.current = controller;
+      let resultado = { ok: false };
+      try {
+        const estado = validarEstado(
+          await solicitarOperacion(ruta, { cuerpo, signal: controller.signal }),
+        );
+        if (vida.current !== ciclo) return resultado;
+        // Una escritura confirmada puede mostrarse, pero no se habilita la siguiente
+        // hasta releer el estado. Un GET anterior no puede sobrescribir este resultado.
+        ultimo.current = { ...ultimo.current, estado };
+        setVista({ ...ultimo.current, actualizado: new Date() });
+        setAviso({ tipo: 'exito', texto: textoExito });
+        resultado = { ok: true, estado };
+      } catch (error) {
+        if (vida.current === ciclo) {
+          const incierto = !error.status || error.status >= 500 || error.status < 400;
+          setAviso({
+            tipo: 'error',
+            texto: incierto
+              ? `${error.message} La acción podría haberse aplicado. Se consultará el estado; no se reenviará automáticamente.`
+              : error.message,
+          });
+        }
+      } finally {
+        if (vida.current === ciclo) {
+          escritura.current = null;
+          bloqueo.current = false;
+          setEnviando(false);
+          await actualizar(reiniciar);
+        }
       }
-    }
-    return resultado;
-  }, [actualizar]);
+      return resultado;
+    },
+    [actualizar],
+  );
 
-  const comando = (accion) => enviar('/api/simulacion/comando', { accion },
-    accion === 'reiniciar' ? 'Nueva sesión creada. Pulsa Iniciar cuando estés listo.'
-      : accion === 'pausar' ? 'Simulación pausada.' : 'Simulación en ejecución.');
+  const comando = (accion) =>
+    enviar(
+      '/api/simulacion/comando',
+      { accion },
+      accion === 'reiniciar'
+        ? 'Nueva sesión creada. Pulsa Iniciar cuando estés listo.'
+        : accion === 'pausar'
+          ? 'Simulación pausada.'
+          : 'Simulación en ejecución.',
+    );
   const registrar = (cuerpo, textoExito) => enviar('/api/simulacion/registro', cuerpo, textoExito);
-  return { ...vista, consultando, enviando, errorConexion, aviso, sincronizado,
-    actualizar, comando, registrar };
+  return {
+    ...vista,
+    consultando,
+    enviando,
+    errorConexion,
+    aviso,
+    sincronizado,
+    actualizar,
+    comando,
+    registrar,
+  };
 }

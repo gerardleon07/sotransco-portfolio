@@ -17,7 +17,8 @@ public final class EscuchaSerial implements AutoCloseable {
     private final Object bufferLock = new Object();
     private volatile boolean activo = false;
 
-    public EscuchaSerial(SerialPort puerto, ParserTramaRFID parser, Consumer<EventoRFID> consumidor) {
+    public EscuchaSerial(
+            SerialPort puerto, ParserTramaRFID parser, Consumer<EventoRFID> consumidor) {
         this.puerto = puerto;
         this.parser = parser;
         this.consumidor = consumidor;
@@ -28,28 +29,31 @@ public final class EscuchaSerial implements AutoCloseable {
         if (!puerto.isOpen()) {
             puerto.openPort();
         }
-        puerto.addDataListener(new SerialPortDataListener() {
-            @Override
-            public int getListeningEvents() {
-                return SerialPort.LISTENING_EVENT_DATA_AVAILABLE;
-            }
+        puerto.addDataListener(
+                new SerialPortDataListener() {
+                    @Override
+                    public int getListeningEvents() {
+                        return SerialPort.LISTENING_EVENT_DATA_AVAILABLE;
+                    }
 
-            @Override
-            public void serialEvent(SerialPortEvent event) {
-                if (event.getEventType() != SerialPort.LISTENING_EVENT_DATA_AVAILABLE) return;
-                byte[] datos = event.getReceivedData();
-                if (datos != null && datos.length > 0) {
-                    procesarBytes(datos);
-                }
-            }
-        });
+                    @Override
+                    public void serialEvent(SerialPortEvent event) {
+                        if (event.getEventType() != SerialPort.LISTENING_EVENT_DATA_AVAILABLE)
+                            return;
+                        byte[] datos = event.getReceivedData();
+                        if (datos != null && datos.length > 0) {
+                            procesarBytes(datos);
+                        }
+                    }
+                });
         activo = true;
     }
 
     private void procesarBytes(byte[] datos) {
         String texto = new String(datos, StandardCharsets.UTF_8);
         synchronized (bufferLock) {
-            // Protección contra fugas de memoria: si el buffer se corrompe y crece demasiado, lo limpiamos
+            // Protección contra fugas de memoria: si el buffer se corrompe y crece demasiado, lo
+            // limpiamos
             if (buffer.length() > 1024) {
                 buffer.setLength(0);
             }
@@ -80,7 +84,8 @@ public final class EscuchaSerial implements AutoCloseable {
         if (puerto != null) {
             try {
                 puerto.removeDataListener();
-                // Damos un pequeño respiro de 50ms para que terminen eventos en cola antes de cerrar el stream
+                // Damos un pequeño respiro de 50ms para que terminen eventos en cola antes de
+                // cerrar el stream
                 Thread.sleep(50);
             } catch (Exception e) {
                 // Silencioso

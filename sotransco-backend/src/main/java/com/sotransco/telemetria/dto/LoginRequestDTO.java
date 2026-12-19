@@ -7,8 +7,7 @@ public class LoginRequestDTO {
 
     // Constructor vacío obligatorio para que Spring Boot (Jackson)
     // pueda deserializar el JSON que viene desde React
-    public LoginRequestDTO() {
-    }
+    public LoginRequestDTO() {}
 
     public LoginRequestDTO(String username, String password) {
         this.username = username;

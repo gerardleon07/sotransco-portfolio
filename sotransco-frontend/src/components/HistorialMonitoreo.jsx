@@ -1,16 +1,34 @@
 ﻿// src/components/HistorialMonitoreo.jsx
-import { Calendar, Search, History, Database, ChevronLeft, ChevronRight, BarChart2, Timer, Cpu } from 'lucide-react';
+import {
+  Calendar,
+  Search,
+  History,
+  Database,
+  ChevronLeft,
+  ChevronRight,
+  BarChart2,
+  Timer,
+  Cpu,
+} from 'lucide-react';
 
 const CALIDAD_CONFIG = {
-  suficiente:  { dot: 'bg-positive',  badge: 'bg-positive-soft border border-positive-border text-positive'  },
-  parcial:     { dot: 'bg-warning',   badge: 'bg-warning-soft border border-warning-border text-warning'    },
-  insuficiente:{ dot: 'bg-muted',     badge: 'bg-subtle border border-border text-muted'                    },
+  suficiente: {
+    dot: 'bg-positive',
+    badge: 'bg-positive-soft border border-positive-border text-positive',
+  },
+  parcial: {
+    dot: 'bg-warning',
+    badge: 'bg-warning-soft border border-warning-border text-warning',
+  },
+  insuficiente: { dot: 'bg-muted', badge: 'bg-subtle border border-border text-muted' },
 };
 
 function CalidadBadge({ calidad, texto }) {
   const cfg = CALIDAD_CONFIG[calidad] ?? CALIDAD_CONFIG.insuficiente;
   return (
-    <span className={`inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full text-xs font-semibold ${cfg.badge}`}>
+    <span
+      className={`inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full text-xs font-semibold ${cfg.badge}`}
+    >
       <span className={`w-1.5 h-1.5 rounded-full ${cfg.dot}`} />
       {texto}
     </span>
@@ -21,7 +39,9 @@ function KpiResumen({ icono: Icono, label, valor, colorValor = 'text-main' }) {
   return (
     <div className="bg-card border border-border rounded-xl p-4 flex items-center justify-between shadow-none">
       <div>
-        <span className="block text-xs font-semibold uppercase tracking-wide text-muted">{label}</span>
+        <span className="block text-xs font-semibold uppercase tracking-wide text-muted">
+          {label}
+        </span>
         <span className={`font-mono text-sm font-semibold ${colorValor}`}>{valor}</span>
       </div>
       <Icono className="h-6 w-6 text-muted" />
@@ -65,7 +85,6 @@ export function HistorialMonitoreo({
 }) {
   return (
     <div className="w-full max-w-[1600px] mx-auto px-4 md:px-6 py-6 flex flex-col gap-6">
-
       {/* ── Encabezado ── */}
       <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
         <div className="flex flex-col gap-1">
@@ -85,11 +104,21 @@ export function HistorialMonitoreo({
         <div className="flex flex-wrap items-center gap-3">
           <div className="flex items-center gap-2 bg-card border border-border px-3 py-2 rounded-xl shadow-none">
             <Calendar className="h-4 w-4 text-muted" />
-            <input type="date" value={desde} onChange={e => onDesdeChange?.(e.target.value)}
-              className="bg-transparent text-sm text-main outline-none" aria-label="Fecha inicial" />
+            <input
+              type="date"
+              value={desde}
+              onChange={(e) => onDesdeChange?.(e.target.value)}
+              className="bg-transparent text-sm text-main outline-none"
+              aria-label="Fecha inicial"
+            />
             <span className="text-muted">–</span>
-            <input type="date" value={hasta} onChange={e => onHastaChange?.(e.target.value)}
-              className="bg-transparent text-sm text-main outline-none" aria-label="Fecha final" />
+            <input
+              type="date"
+              value={hasta}
+              onChange={(e) => onHastaChange?.(e.target.value)}
+              className="bg-transparent text-sm text-main outline-none"
+              aria-label="Fecha final"
+            />
           </div>
 
           <button
@@ -113,22 +142,39 @@ export function HistorialMonitoreo({
 
       {/* ── KPIs de resumen ── */}
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-        <KpiResumen icono={Calendar}  label="Período analizado"  valor={resumen.diasAnalizados   ?? '—'} />
-        <KpiResumen icono={BarChart2} label="Volumen total"      valor={resumen.volumenTotal      ?? '—'} />
-        <KpiResumen icono={Timer}     label="Espera consolidada" valor={resumen.esperaConsolidada ?? '—'} colorValor="text-positive" />
-        <KpiResumen icono={Cpu}       label="Confiabilidad RFID" valor={resumen.confiabilidadRfid ?? '—'} colorValor="text-focus" />
+        <KpiResumen
+          icono={Calendar}
+          label="Período analizado"
+          valor={resumen.diasAnalizados ?? '—'}
+        />
+        <KpiResumen icono={BarChart2} label="Volumen total" valor={resumen.volumenTotal ?? '—'} />
+        <KpiResumen
+          icono={Timer}
+          label="Espera consolidada"
+          valor={resumen.esperaConsolidada ?? '—'}
+          colorValor="text-positive"
+        />
+        <KpiResumen
+          icono={Cpu}
+          label="Confiabilidad RFID"
+          valor={resumen.confiabilidadRfid ?? '—'}
+          colorValor="text-focus"
+        />
       </div>
 
       {/* ── Tabla principal ── */}
       <div className="bg-card border border-border rounded-xl overflow-hidden shadow-none flex flex-col">
-
         {/* Cabecera del panel */}
         <div className="px-4 py-3 bg-subtle border-b border-border flex flex-wrap items-center justify-between gap-2">
           <div className="flex items-center gap-2">
             <Database className="h-5 w-5 text-focus" />
-            <h2 className="text-base font-semibold text-main">Registro Diario de Operación y Telemetría</h2>
+            <h2 className="text-base font-semibold text-main">
+              Registro Diario de Operación y Telemetría
+            </h2>
           </div>
-          <span className="text-xs text-muted">Filtro activo: Terminal Central · Todas las bahías</span>
+          <span className="text-xs text-muted">
+            Filtro activo: Terminal Central · Todas las bahías
+          </span>
         </div>
 
         {/* Tabla */}
@@ -176,9 +222,13 @@ export function HistorialMonitoreo({
                           <span className="w-2 h-2 rounded-full bg-focus animate-ping" />
                         )}
                         <div className="flex flex-col">
-                          <span className="font-mono text-sm font-semibold text-main">{reg.fecha}</span>
+                          <span className="font-mono text-sm font-semibold text-main">
+                            {reg.fecha}
+                          </span>
                           {reg.esMasReciente && (
-                            <span className="text-xs text-focus">Jornada consolidada más reciente</span>
+                            <span className="text-xs text-focus">
+                              Jornada consolidada más reciente
+                            </span>
                           )}
                         </div>
                       </div>
@@ -186,7 +236,9 @@ export function HistorialMonitoreo({
 
                     {/* Viajes */}
                     <td className="py-4 px-4 text-right whitespace-nowrap">
-                      <span className="font-mono text-sm font-semibold text-main">{reg.viajesCompletados}</span>
+                      <span className="font-mono text-sm font-semibold text-main">
+                        {reg.viajesCompletados}
+                      </span>
                     </td>
 
                     {/* Espera */}
@@ -207,7 +259,10 @@ export function HistorialMonitoreo({
                     {/* Acción */}
                     <td className="py-4 px-4 text-right whitespace-nowrap">
                       <button
-                        onClick={(e) => { e.stopPropagation(); onVerDia?.(reg); }}
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          onVerDia?.(reg);
+                        }}
                         className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors ${
                           reg.esMasReciente
                             ? 'bg-brand text-on-brand hover:opacity-90'

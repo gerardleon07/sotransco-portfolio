@@ -11,12 +11,11 @@ public record TelemetriaDTO(
         @NotNull @PositiveOrZero Long timestamp,
         @NotBlank String eventoLogico,
         @NotNull Double tiempoDesde,
-        @NotNull Double tiempoHasta
-)
+        @NotNull Double tiempoHasta) {
 
-{
     public boolean tieneVentanaValida() {
-        return tiempoDesde != null && tiempoHasta != null
+        return tiempoDesde != null
+                && tiempoHasta != null
                 && Double.isFinite(tiempoDesde)
                 && Double.isFinite(tiempoHasta)
                 && tiempoHasta > tiempoDesde;

@@ -128,7 +128,7 @@
 .op-focus .op-btn.op-quiet {
   background: transparent;
 }
-.op-focus[data-pointer="true"] .op-btn:not(:disabled):active {
+.op-focus[data-pointer='true'] .op-btn:not(:disabled):active {
   transform: scale(0.97);
 }
 .op-focus .op-sync {
@@ -276,7 +276,7 @@
 .op-focus .op-field :is(input, select):disabled {
   opacity: 0.6;
 }
-.op-focus .op-field [aria-invalid="true"] {
+.op-focus .op-field [aria-invalid='true'] {
   border-color: var(--error-border);
 }
 .op-focus .op-unit-list {
@@ -300,7 +300,7 @@
   color: var(--op-text);
   text-align: left;
 }
-.op-focus .op-select-unit[aria-pressed="true"] {
+.op-focus .op-select-unit[aria-pressed='true'] {
   background: var(--selected-bg);
   border-color: var(--focus-color);
 }
@@ -655,7 +655,7 @@
   .op-focus .op-btn:not(:disabled):hover {
     border-color: var(--control-border);
   }
-  .op-focus .op-select-unit:not([aria-pressed="true"]):hover,
+  .op-focus .op-select-unit:not([aria-pressed='true']):hover,
   .op-focus .op-place-list button:hover,
   .op-focus .op-queue button:not(:disabled):hover {
     background: var(--selected-bg);
@@ -757,7 +757,7 @@
   .op-focus .op-btn {
     transition: none;
   }
-  .op-focus[data-pointer="true"] .op-btn:not(:disabled):active {
+  .op-focus[data-pointer='true'] .op-btn:not(:disabled):active {
     transform: none;
   }
 }

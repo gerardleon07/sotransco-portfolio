@@ -1,4 +1,3 @@
 package com.sotransco.telemetria.concurrencia;
 
-public class SemaforoVirtual {
-}
+public class SemaforoVirtual {}

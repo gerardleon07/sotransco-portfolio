@@ -1,4 +1,3 @@
-
 import { apiJSON, guardarSesion } from '../api/http';
 // src/components/Login.jsx
 import { useRef, useState } from 'react';
@@ -27,12 +26,17 @@ export default function Login({ onLoginExitoso, theme, onToggleTheme }) {
 
     try {
       const datosUsuario = await apiJSON('/api/auth/login', {
-        method: 'POST', headers: { 'Content-Type': 'application/json' },
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ username, password }),
       });
       onLoginExitoso(guardarSesion(datosUsuario));
     } catch (err) {
-      setError(err.name === 'AbortError' ? 'El backend no respondió a tiempo. Intenta de nuevo.' : err.message);
+      setError(
+        err.name === 'AbortError'
+          ? 'El backend no respondió a tiempo. Intenta de nuevo.'
+          : err.message,
+      );
       setMostrarError(true);
     } finally {
       envioEnCurso.current = false;
@@ -41,15 +45,26 @@ export default function Login({ onLoginExitoso, theme, onToggleTheme }) {
   };
 
   return (
-    <div data-error={mostrarError} className="sotransco-login min-h-screen supports-[min-height:100dvh]:min-h-dvh bg-background flex flex-col items-center px-4 py-4 [padding-top:max(16px,env(safe-area-inset-top))] [padding-bottom:max(16px,env(safe-area-inset-bottom))] [padding-left:max(16px,env(safe-area-inset-left))] [padding-right:max(16px,env(safe-area-inset-right))] font-sans antialiased text-main">
+    <div
+      data-error={mostrarError}
+      className="sotransco-login min-h-screen supports-[min-height:100dvh]:min-h-dvh bg-background flex flex-col items-center px-4 py-4 [padding-top:max(16px,env(safe-area-inset-top))] [padding-bottom:max(16px,env(safe-area-inset-bottom))] [padding-left:max(16px,env(safe-area-inset-left))] [padding-right:max(16px,env(safe-area-inset-right))] font-sans antialiased text-main"
+    >
       <div className="login-toolbar flex w-full shrink-0 justify-end">
         <ThemeToggle theme={theme} onToggleTheme={onToggleTheme} />
       </div>
       <div className="login-card my-auto w-full min-w-0 max-w-md shrink-0 flex flex-col bg-card border border-border rounded-xl [overflow-wrap:anywhere]">
-        
         <div className="text-center">
           <div className="login-brand inline-flex items-center justify-center text-login-focus">
-            {config.logotipo ? <img src={config.logotipo} alt="" className="h-12 w-12 object-contain" referrerPolicy="no-referrer" /> : <BusFront aria-hidden="true" size={32} strokeWidth={1.5} />}
+            {config.logotipo ? (
+              <img
+                src={config.logotipo}
+                alt=""
+                className="h-12 w-12 object-contain"
+                referrerPolicy="no-referrer"
+              />
+            ) : (
+              <BusFront aria-hidden="true" size={32} strokeWidth={1.5} />
+            )}
           </div>
           <h1 className="text-2xl sm:text-3xl font-semibold text-main tracking-tight">
             {config.nombre}
@@ -59,7 +74,11 @@ export default function Login({ onLoginExitoso, theme, onToggleTheme }) {
           </p>
         </div>
 
-        {config.mantenimiento && <p role="status" className="text-sm text-muted">Sistema en mantenimiento. Acceso disponible solo para administradores.</p>}
+        {config.mantenimiento && (
+          <p role="status" className="text-sm text-muted">
+            Sistema en mantenimiento. Acceso disponible solo para administradores.
+          </p>
+        )}
         <form
           className="login-form min-w-0"
           onSubmit={manejarEnvio}
@@ -71,7 +90,11 @@ export default function Login({ onLoginExitoso, theme, onToggleTheme }) {
         >
           <div className="login-feedback" data-visible={mostrarError} aria-hidden={!mostrarError}>
             <div className="login-feedback__clip">
-              <div id="login-error" role={mostrarError ? 'alert' : undefined} className="login-error min-w-0 bg-login-error-surface border border-login-error-border text-login-error text-sm rounded-xl flex items-start gap-2">
+              <div
+                id="login-error"
+                role={mostrarError ? 'alert' : undefined}
+                className="login-error min-w-0 bg-login-error-surface border border-login-error-border text-login-error text-sm rounded-xl flex items-start gap-2"
+              >
                 <CircleAlert aria-hidden="true" size={20} className="shrink-0" />
                 <p className="min-w-0 [overflow-wrap:anywhere] font-medium">{error}</p>
               </div>
@@ -125,7 +148,11 @@ export default function Login({ onLoginExitoso, theme, onToggleTheme }) {
                   aria-controls="password"
                   onClick={() => setMostrarPassword((visible) => !visible)}
                 >
-                  {mostrarPassword ? <EyeOff aria-hidden="true" size={20} /> : <Eye aria-hidden="true" size={20} />}
+                  {mostrarPassword ? (
+                    <EyeOff aria-hidden="true" size={20} />
+                  ) : (
+                    <Eye aria-hidden="true" size={20} />
+                  )}
                 </button>
               </div>
             </div>
@@ -171,8 +198,13 @@ export default function Login({ onLoginExitoso, theme, onToggleTheme }) {
         aria-labelledby="login-recovery-title"
         aria-describedby="login-recovery-description"
       >
-        <h2 id="login-recovery-title" className="text-xl font-semibold">Recuperar contraseña</h2>
-        <p id="login-recovery-description" className="mt-4 text-base leading-relaxed text-login-muted">
+        <h2 id="login-recovery-title" className="text-xl font-semibold">
+          Recuperar contraseña
+        </h2>
+        <p
+          id="login-recovery-description"
+          className="mt-4 text-base leading-relaxed text-login-muted"
+        >
           Para cambiar tu contraseña, comunícate con el técnico encargado o con tu supervisor.
         </p>
         <button
@@ -184,7 +216,9 @@ export default function Login({ onLoginExitoso, theme, onToggleTheme }) {
           Entendido
         </button>
       </dialog>
-      <span role="status" className="sr-only">{cargando ? 'Verificando Firma...' : ''}</span>
+      <span role="status" className="sr-only">
+        {cargando ? 'Verificando Firma...' : ''}
+      </span>
     </div>
   );
 }

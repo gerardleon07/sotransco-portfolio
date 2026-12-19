@@ -2,7 +2,10 @@ const API = (import.meta.env.VITE_API_URL || 'http://localhost:8080').replace(/\
 const CLAVE = 'sotransco.accessToken';
 
 export function guardarSesion(datos) {
-  if (!datos?.accessToken) throw new Error('El backend no devolvió una sesión válida. Revisa que esté desplegada la nueva versión.');
+  if (!datos?.accessToken)
+    throw new Error(
+      'El backend no devolvió una sesión válida. Revisa que esté desplegada la nueva versión.',
+    );
   sessionStorage.removeItem('sotransco.metricas.referencia');
   sessionStorage.setItem(CLAVE, datos.accessToken);
   const { accessToken, tokenType, ...usuario } = datos;
@@ -24,7 +27,8 @@ export async function apiFetch(ruta, opciones = {}) {
   }
   const respuesta = await fetch(direccion, { ...opciones, headers });
   if (propia && respuesta.status === 401 && destino.pathname !== '/api/auth/login') {
-    borrarSesion(); window.dispatchEvent(new Event('sotransco-sesion-caducada'));
+    borrarSesion();
+    window.dispatchEvent(new Event('sotransco-sesion-caducada'));
   }
   return respuesta;
 }
@@ -35,15 +39,26 @@ export async function apiJSON(ruta, opciones = {}) {
     const respuesta = await apiFetch(ruta, { ...opciones, signal: controller.signal });
     const texto = await respuesta.text();
     let datos;
-    try { datos = texto ? JSON.parse(texto) : null; } catch { throw new Error(`Respuesta inválida (HTTP ${respuesta.status})`); }
+    try {
+      datos = texto ? JSON.parse(texto) : null;
+    } catch {
+      throw new Error(`Respuesta inválida (HTTP ${respuesta.status})`);
+    }
     if (!respuesta.ok) {
       const error = new Error(datos?.mensaje || `HTTP ${respuesta.status}`);
-      error.status = respuesta.status; error.codigo = datos?.codigo; throw error;
+      error.status = respuesta.status;
+      error.codigo = datos?.codigo;
+      throw error;
     }
     return datos;
-  } finally { clearTimeout(limite); }
+  } finally {
+    clearTimeout(limite);
+  }
 }
 export async function cerrarSesion() {
-  try { await apiJSON('/api/auth/logout', { method: 'POST' }); }
-  finally { borrarSesion(); }
+  try {
+    await apiJSON('/api/auth/logout', { method: 'POST' });
+  } finally {
+    borrarSesion();
+  }
 }

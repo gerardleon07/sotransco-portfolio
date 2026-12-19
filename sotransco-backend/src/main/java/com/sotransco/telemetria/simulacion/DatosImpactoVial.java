@@ -7,6 +7,4 @@ public record DatosImpactoVial(
         double desviacionEstandarSegundos,
         double indiceImpactoObstruccion,
         String nivel,
-        String explicacion
-) {
-}
+        String explicacion) {}

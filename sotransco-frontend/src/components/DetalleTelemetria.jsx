@@ -1,9 +1,21 @@
 // src/components/DetalleTelemetria.jsx
 import { useState } from 'react';
 import {
-  ArrowLeft, CheckSquare, HourglassIcon, Timer, Bus,
-  ChevronDown, ChevronUp, Info, AlertTriangle, HelpCircle,
-  Cpu, PlayCircle, Check, FlaskConical, Clock
+  ArrowLeft,
+  CheckSquare,
+  HourglassIcon,
+  Timer,
+  Bus,
+  ChevronDown,
+  ChevronUp,
+  Info,
+  AlertTriangle,
+  HelpCircle,
+  Cpu,
+  PlayCircle,
+  Check,
+  FlaskConical,
+  Clock,
 } from 'lucide-react';
 
 /* ─────────────────────────────────────────────
@@ -17,10 +29,10 @@ function KpiDia({ label, valor, subLabel, icono: Icono }) {
         {Icono && <Icono className="h-5 w-5" />}
       </div>
       <div className="flex flex-col">
-        <span className="text-3xl font-semibold tracking-tight text-main leading-none">{valor}</span>
-        {subLabel && (
-          <span className="text-xs text-muted mt-1">{subLabel}</span>
-        )}
+        <span className="text-3xl font-semibold tracking-tight text-main leading-none">
+          {valor}
+        </span>
+        {subLabel && <span className="text-xs text-muted mt-1">{subLabel}</span>}
       </div>
     </article>
   );
@@ -53,17 +65,19 @@ function BarraRuta({ ruta, valor, valorMax, escala }) {
    Badge de estado para tarjetas de análisis
 ───────────────────────────────────────────── */
 const ESTADO_HALLAZGO = {
-  revision:    { clase: 'bg-warning-soft border-warning-border text-warning', icono: AlertTriangle },
-  sin_alt:     { clase: 'bg-warning-soft border-warning-border text-warning', icono: AlertTriangle },
-  insuficiente:{ clase: 'bg-subtle border-border text-muted',                  icono: HelpCircle    },
-  disponible:  { clase: 'bg-positive-soft border-positive-border text-positive', icono: Check       },
+  revision: { clase: 'bg-warning-soft border-warning-border text-warning', icono: AlertTriangle },
+  sin_alt: { clase: 'bg-warning-soft border-warning-border text-warning', icono: AlertTriangle },
+  insuficiente: { clase: 'bg-subtle border-border text-muted', icono: HelpCircle },
+  disponible: { clase: 'bg-positive-soft border-positive-border text-positive', icono: Check },
 };
 
 function HallazgoBadge({ estado, texto }) {
   const cfg = ESTADO_HALLAZGO[estado] ?? ESTADO_HALLAZGO.insuficiente;
-  const Ic  = cfg.icono;
+  const Ic = cfg.icono;
   return (
-    <span className={`inline-flex items-center gap-1 px-2 py-0.5 rounded border text-xs font-semibold whitespace-nowrap ${cfg.clase}`}>
+    <span
+      className={`inline-flex items-center gap-1 px-2 py-0.5 rounded border text-xs font-semibold whitespace-nowrap ${cfg.clase}`}
+    >
       <Ic className="h-3 w-3" />
       {texto}
     </span>
@@ -75,13 +89,16 @@ function HallazgoBadge({ estado, texto }) {
 ───────────────────────────────────────────── */
 function TarjetaHallazgo({ hallazgo }) {
   const [evaluando, setEvaluando] = useState(false);
-  const [evaluado,  setEvaluado]  = useState(false);
+  const [evaluado, setEvaluado] = useState(false);
   const [expandido, setExpandido] = useState(false);
 
   function evaluar() {
     if (evaluando || evaluado) return;
     setEvaluando(true);
-    setTimeout(() => { setEvaluando(false); setEvaluado(true); }, 700);
+    setTimeout(() => {
+      setEvaluando(false);
+      setEvaluado(true);
+    }, 700);
   }
 
   return (
@@ -136,10 +153,7 @@ function TarjetaHallazgo({ hallazgo }) {
         <div className="flex flex-col gap-3 pt-2 border-t border-border">
           {/* Badge de resultado */}
           <div className="flex items-center justify-between gap-2">
-            <HallazgoBadge
-              estado={hallazgo.resultado.tipo}
-              texto={hallazgo.resultado.badgeTexto}
-            />
+            <HallazgoBadge estado={hallazgo.resultado.tipo} texto={hallazgo.resultado.badgeTexto} />
             <span className="text-[10px] font-mono text-muted uppercase tracking-wide bg-subtle px-2 py-0.5 rounded">
               Estimación analítica validada
             </span>
@@ -149,7 +163,9 @@ function TarjetaHallazgo({ hallazgo }) {
           <div className="flex flex-col gap-2 bg-subtle border border-border p-3 rounded-lg text-xs">
             {hallazgo.resultado.campos?.map((campo, i) => (
               <div key={i}>
-                <span className="font-semibold uppercase tracking-wide text-muted text-[10px] block">{campo.label}</span>
+                <span className="font-semibold uppercase tracking-wide text-muted text-[10px] block">
+                  {campo.label}
+                </span>
                 <p className={`text-sm ${campo.colorClass ?? 'text-main'}`}>{campo.valor}</p>
               </div>
             ))}
@@ -163,7 +179,11 @@ function TarjetaHallazgo({ hallazgo }) {
                 className="w-full flex items-center justify-between p-2 text-xs text-muted hover:bg-subtle transition-colors"
               >
                 <span className="flex items-center gap-1 text-focus font-semibold">
-                  {expandido ? <ChevronUp className="h-4 w-4" /> : <ChevronDown className="h-4 w-4" />}
+                  {expandido ? (
+                    <ChevronUp className="h-4 w-4" />
+                  ) : (
+                    <ChevronDown className="h-4 w-4" />
+                  )}
                   Ver comparación y fundamento
                 </span>
                 <span className="text-[10px] font-mono">{hallazgo.resultado.tabla.nota}</span>
@@ -174,7 +194,9 @@ function TarjetaHallazgo({ hallazgo }) {
                     <thead>
                       <tr className="bg-subtle text-muted font-semibold uppercase text-[10px]">
                         {hallazgo.resultado.tabla.columnas.map((c, i) => (
-                          <th key={i} className={`py-1 px-1.5 ${i > 0 ? 'text-right' : ''}`}>{c}</th>
+                          <th key={i} className={`py-1 px-1.5 ${i > 0 ? 'text-right' : ''}`}>
+                            {c}
+                          </th>
                         ))}
                       </tr>
                     </thead>
@@ -182,7 +204,10 @@ function TarjetaHallazgo({ hallazgo }) {
                       {hallazgo.resultado.tabla.filas.map((fila, i) => (
                         <tr key={i} className={fila.destacada ? 'text-positive font-semibold' : ''}>
                           {fila.celdas.map((celda, j) => (
-                            <td key={j} className={`py-1 px-1.5 ${j > 0 ? 'text-right' : 'font-sans'} ${celda.colorClass ?? ''}`}>
+                            <td
+                              key={j}
+                              className={`py-1 px-1.5 ${j > 0 ? 'text-right' : 'font-sans'} ${celda.colorClass ?? ''}`}
+                            >
                               {celda.valor}
                             </td>
                           ))}
@@ -191,7 +216,9 @@ function TarjetaHallazgo({ hallazgo }) {
                     </tbody>
                   </table>
                   {hallazgo.resultado.tabla.aclaracion && (
-                    <p className="text-[10px] text-muted italic">{hallazgo.resultado.tabla.aclaracion}</p>
+                    <p className="text-[10px] text-muted italic">
+                      {hallazgo.resultado.tabla.aclaracion}
+                    </p>
                   )}
                 </div>
               )}
@@ -280,16 +307,15 @@ export function DetalleTelemetria({
   };
 
   const kpiActivo = kpis[rutaActual] ?? kpis['ALL'] ?? {};
-  const rutasVisibles = rutaActual === 'ALL'
-    ? detalleRutas
-    : detalleRutas.filter(r => r.ruta === rutaActual);
-  const hallazgosVisibles = rutaActual === 'ALL'
-    ? hallazgos
-    : hallazgos.filter(h => h.ruta === rutaActual || h.ruta?.startsWith(rutaActual));
+  const rutasVisibles =
+    rutaActual === 'ALL' ? detalleRutas : detalleRutas.filter((r) => r.ruta === rutaActual);
+  const hallazgosVisibles =
+    rutaActual === 'ALL'
+      ? hallazgos
+      : hallazgos.filter((h) => h.ruta === rutaActual || h.ruta?.startsWith(rutaActual));
 
   return (
     <div className="w-full max-w-[1600px] mx-auto px-4 md:px-6 py-6 flex flex-col gap-6 animate-fade-in">
-
       {/* ── Encabezado ── */}
       <header className="flex flex-col gap-3">
         {/* Barra superior de navegación interna */}
@@ -331,11 +357,13 @@ export function DetalleTelemetria({
             <div className="relative min-w-[220px]">
               <select
                 value={franjaActual}
-                onChange={e => handleFranjaSelect(e.target.value)}
+                onChange={(e) => handleFranjaSelect(e.target.value)}
                 className="w-full appearance-none bg-card border border-border text-main text-xs font-semibold py-2 pl-8 pr-8 rounded-xl focus:outline-none focus:border-control transition-colors cursor-pointer"
               >
-                {franjasHorarias.map(f => (
-                  <option key={f.value} value={f.value}>{f.label}</option>
+                {franjasHorarias.map((f) => (
+                  <option key={f.value} value={f.value}>
+                    {f.label}
+                  </option>
                 ))}
               </select>
               <Clock className="absolute left-2.5 top-1/2 -translate-y-1/2 h-4 w-4 text-muted pointer-events-none" />
@@ -346,11 +374,13 @@ export function DetalleTelemetria({
             <div className="relative min-w-[180px]">
               <select
                 value={rutaActual}
-                onChange={e => handleRutaSelect(e.target.value)}
+                onChange={(e) => handleRutaSelect(e.target.value)}
                 className="w-full appearance-none bg-card border border-border text-main text-xs font-semibold py-2 pl-3 pr-8 rounded-xl focus:outline-none focus:border-control transition-colors cursor-pointer"
               >
-                {rutasFiltro.map(r => (
-                  <option key={r.value} value={r.value}>{r.label}</option>
+                {rutasFiltro.map((r) => (
+                  <option key={r.value} value={r.value}>
+                    {r.label}
+                  </option>
                 ))}
               </select>
               <ChevronDown className="absolute right-2.5 top-1/2 -translate-y-1/2 h-4 w-4 text-muted pointer-events-none" />
@@ -360,7 +390,10 @@ export function DetalleTelemetria({
       </header>
 
       {/* ── Nivel 1: KPIs principales ── */}
-      <section aria-label="Indicadores del día" className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+      <section
+        aria-label="Indicadores del día"
+        className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4"
+      >
         <KpiDia
           label="Viajes completados"
           valor={kpiActivo.viajesCompletados ?? '—'}
@@ -396,11 +429,19 @@ export function DetalleTelemetria({
               <h2 className="text-sm font-semibold text-main">Espera promedio por ruta</h2>
               <p className="text-xs text-muted">Tiempo estimado de espera en cola antes de andén</p>
             </div>
-            <span className="font-mono text-xs text-muted uppercase tracking-wide">ESCALA: MIN</span>
+            <span className="font-mono text-xs text-muted uppercase tracking-wide">
+              ESCALA: MIN
+            </span>
           </div>
           <div className="flex flex-col gap-3 flex-1 justify-center">
-            {graficasEspera.map(g => (
-              <BarraRuta key={g.ruta} ruta={g.ruta} valor={g.valor} valorMax={g.valorMax} escala="min" />
+            {graficasEspera.map((g) => (
+              <BarraRuta
+                key={g.ruta}
+                ruta={g.ruta}
+                valor={g.valor}
+                valorMax={g.valorMax}
+                escala="min"
+              />
             ))}
           </div>
         </div>
@@ -410,13 +451,23 @@ export function DetalleTelemetria({
           <div className="flex items-center justify-between mb-4">
             <div>
               <h2 className="text-sm font-semibold text-main">Viajes completados por ruta</h2>
-              <p className="text-xs text-muted">Conteo total de frecuencias registradas por terminal</p>
+              <p className="text-xs text-muted">
+                Conteo total de frecuencias registradas por terminal
+              </p>
             </div>
-            <span className="font-mono text-xs text-muted uppercase tracking-wide">ESCALA: VIAJES</span>
+            <span className="font-mono text-xs text-muted uppercase tracking-wide">
+              ESCALA: VIAJES
+            </span>
           </div>
           <div className="flex flex-col gap-3 flex-1 justify-center">
-            {graficasViajes.map(g => (
-              <BarraRuta key={g.ruta} ruta={g.ruta} valor={g.valor} valorMax={g.valorMax} escala="viajes" />
+            {graficasViajes.map((g) => (
+              <BarraRuta
+                key={g.ruta}
+                ruta={g.ruta}
+                valor={g.valor}
+                valorMax={g.valorMax}
+                escala="viajes"
+              />
             ))}
           </div>
         </div>
@@ -427,7 +478,9 @@ export function DetalleTelemetria({
         <div className="p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div>
             <h2 className="text-sm font-semibold text-main">Detalle por Ruta</h2>
-            <p className="text-xs text-muted">Desglose de métricas consolidadas por ramal del sistema</p>
+            <p className="text-xs text-muted">
+              Desglose de métricas consolidadas por ramal del sistema
+            </p>
           </div>
           <button
             onClick={() => setMostrarAtencion(!mostrarAtencion)}
@@ -435,7 +488,11 @@ export function DetalleTelemetria({
           >
             <Timer className="h-4 w-4" />
             Ver tiempos de atención
-            {mostrarAtencion ? <ChevronUp className="h-4 w-4" /> : <ChevronDown className="h-4 w-4" />}
+            {mostrarAtencion ? (
+              <ChevronUp className="h-4 w-4" />
+            ) : (
+              <ChevronDown className="h-4 w-4" />
+            )}
           </button>
         </div>
 
@@ -453,7 +510,7 @@ export function DetalleTelemetria({
               </tr>
             </thead>
             <tbody className="divide-y divide-border text-sm text-main">
-              {rutasVisibles.map(r => (
+              {rutasVisibles.map((r) => (
                 <tr key={r.ruta} className="hover:bg-subtle/60 transition-colors">
                   <td className="py-3 px-4 text-base font-semibold text-focus">{r.ruta}</td>
                   <td className="py-3 px-4 text-right font-mono">{r.viajes}</td>
@@ -477,7 +534,9 @@ export function DetalleTelemetria({
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-2 text-focus">
                 <Cpu className="h-5 w-5" />
-                <span className="text-sm font-semibold text-main">Tiempos de Atención por Posición</span>
+                <span className="text-sm font-semibold text-main">
+                  Tiempos de Atención por Posición
+                </span>
               </div>
               <span className="text-xs text-muted">Fases en andén y desembarque</span>
             </div>
@@ -494,16 +553,20 @@ export function DetalleTelemetria({
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-border font-mono text-main">
-                  {atencionRutas.map(r => (
+                  {atencionRutas.map((r) => (
                     <tr key={r.ruta} className="hover:bg-subtle/40">
                       <td className="py-2 px-3 text-focus font-semibold font-sans">{r.ruta}</td>
                       <td className="py-2 px-3 text-right">{r.abordaje}</td>
-                      <td className={`py-2 px-3 text-right ${r.desembarque === null ? 'text-muted italic' : ''}`}>
+                      <td
+                        className={`py-2 px-3 text-right ${r.desembarque === null ? 'text-muted italic' : ''}`}
+                      >
                         {r.desembarque ?? 'Sin datos suficientes'}
                       </td>
                       <td className="py-2 px-3 text-right">{r.servicio}</td>
                       <td className="py-2 px-3 text-right text-muted">{r.muestrasAbordaje}</td>
-                      <td className={`py-2 px-3 text-right ${r.muestrasDesembarque < 10 ? 'text-warning' : 'text-muted'}`}>
+                      <td
+                        className={`py-2 px-3 text-right ${r.muestrasDesembarque < 10 ? 'text-warning' : 'text-muted'}`}
+                      >
                         {r.muestrasDesembarque}
                       </td>
                     </tr>
@@ -514,8 +577,9 @@ export function DetalleTelemetria({
             <div className="flex items-start gap-1.5 p-2 bg-card border border-border rounded-lg text-xs text-muted">
               <Info className="h-4 w-4 shrink-0 mt-0.5 text-muted" />
               <span>
-                Aclaración metodológica: Las fases de abordaje, descenso y maniobra pueden solaparse operativamente
-                según la posición asignada; su suma no constituye un equivalente directo de la permanencia total registrada.
+                Aclaración metodológica: Las fases de abordaje, descenso y maniobra pueden solaparse
+                operativamente según la posición asignada; su suma no constituye un equivalente
+                directo de la permanencia total registrada.
               </span>
             </div>
           </div>
@@ -536,17 +600,30 @@ export function DetalleTelemetria({
             <span className="font-mono text-xs text-muted">
               {pendientesAlCierre} recorridos pendientes al cierre
             </span>
-            {mostrarDefinicion ? <ChevronUp className="h-5 w-5 text-muted" /> : <ChevronDown className="h-5 w-5 text-muted" />}
+            {mostrarDefinicion ? (
+              <ChevronUp className="h-5 w-5 text-muted" />
+            ) : (
+              <ChevronDown className="h-5 w-5 text-muted" />
+            )}
           </div>
         </button>
         {mostrarDefinicion && (
           <div className="px-4 pb-4 pt-1 border-t border-border">
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 bg-subtle border border-border p-4 rounded-xl">
               {[
-                { label: 'Espera en cola', desc: 'Tiempo cronometrado que una unidad permanece en patio o cola previa a la asignación de andén operativo.' },
-                { label: 'Retraso de salida', desc: 'Diferencia neta respecto a la tabla horaria programada en el plan de despacho de la terminal.' },
-                { label: 'Permanencia total', desc: 'Ventana temporal completa desde el reconocimiento RFID de entrada hasta la validación del pórtico de salida.' },
-              ].map(def => (
+                {
+                  label: 'Espera en cola',
+                  desc: 'Tiempo cronometrado que una unidad permanece en patio o cola previa a la asignación de andén operativo.',
+                },
+                {
+                  label: 'Retraso de salida',
+                  desc: 'Diferencia neta respecto a la tabla horaria programada en el plan de despacho de la terminal.',
+                },
+                {
+                  label: 'Permanencia total',
+                  desc: 'Ventana temporal completa desde el reconocimiento RFID de entrada hasta la validación del pórtico de salida.',
+                },
+              ].map((def) => (
                 <div key={def.label} className="flex flex-col gap-1">
                   <span className="text-xs font-semibold text-main">{def.label}</span>
                   <p className="text-xs text-muted">{def.desc}</p>
@@ -554,9 +631,10 @@ export function DetalleTelemetria({
               ))}
               <div className="flex flex-col gap-1 md:col-span-2 lg:col-span-3 pt-1 border-t border-border">
                 <p className="text-xs text-muted">
-                  * Nota de consistencia metodológica: Los indicadores pueden registrar solapamientos operacionales;
-                  no deben sumarse linealmente como "tiempo perdido". Los recorridos incompletos por contingencia de
-                  sensor se procesan de forma segregada y no sesgan los promedios reportados.
+                  * Nota de consistencia metodológica: Los indicadores pueden registrar
+                  solapamientos operacionales; no deben sumarse linealmente como "tiempo perdido".
+                  Los recorridos incompletos por contingencia de sensor se procesan de forma
+                  segregada y no sesgan los promedios reportados.
                 </p>
               </div>
             </div>
@@ -566,13 +644,18 @@ export function DetalleTelemetria({
 
       {/* ── Nivel 5: Diagnóstico y Recomendaciones Observadas ── */}
       {hallazgos.length > 0 && (
-        <section aria-label="Análisis del día" className="bg-card border border-border rounded-xl p-4 flex flex-col gap-4">
+        <section
+          aria-label="Análisis del día"
+          className="bg-card border border-border rounded-xl p-4 flex flex-col gap-4"
+        >
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-border pb-3">
             <div className="flex items-center gap-2">
               <Cpu className="h-6 w-6 text-focus" />
               <div>
                 <h2 className="text-sm font-semibold text-main">Diagnóstico y Hallazgos del Día</h2>
-                <p className="text-xs text-muted">Revisa las anomalías observadas y contrasta hipótesis analíticas</p>
+                <p className="text-xs text-muted">
+                  Revisa las anomalías observadas y contrasta hipótesis analíticas
+                </p>
               </div>
             </div>
             <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded bg-subtle border border-border text-muted font-mono text-xs">

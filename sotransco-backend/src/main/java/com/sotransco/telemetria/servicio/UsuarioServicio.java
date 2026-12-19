@@ -4,6 +4,7 @@ package com.sotransco.telemetria.servicio;
 import com.sotransco.telemetria.dto.UsuarioResponseDTO;
 import com.sotransco.telemetria.modelo.Usuario;
 import com.sotransco.telemetria.persistencia.dao.UsuarioDAO;
+
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
@@ -30,10 +31,7 @@ public class UsuarioServicio {
         if (passwordEncoder.matches(passwordRaw, usuario.getPasswordHash())) {
             // Si coincide, mapeamos al DTO seguro que viajará al frontend de React
             return new UsuarioResponseDTO(
-                    usuario.getUsername(),
-                    usuario.getNombre(),
-                    usuario.getRol()
-            );
+                    usuario.getUsername(), usuario.getNombre(), usuario.getRol());
         }
 
         return null; // Contraseña incorrecta

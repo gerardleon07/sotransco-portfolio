@@ -18,44 +18,51 @@ public final class GestorPersistenciaAsincrona implements AutoCloseable {
 
     private final ExecutorService escritor =
             Executors.newSingleThreadExecutor(
-                    Thread.ofVirtual()
-                            .name("sqlite-escritor-", 0)
-                            .factory());
+                    Thread.ofVirtual().name("sqlite-escritor-", 0).factory());
 
     public GestorPersistenciaAsincrona(TelemetriaDAO dao) {
         this.dao = Objects.requireNonNull(dao, "El DAO no puede ser nulo.");
     }
 
     public CompletableFuture<Void> registrarPasoBitacora(
-            EventoRFID evento, String eventoLogico,
-            double tiempoSimulacion, String anomalia) {
+            EventoRFID evento, String eventoLogico, double tiempoSimulacion, String anomalia) {
 
-        return registrarPasoBitacora(
-                evento, eventoLogico, tiempoSimulacion, anomalia, false);
+        return registrarPasoBitacora(evento, eventoLogico, tiempoSimulacion, anomalia, false);
     }
 
     public CompletableFuture<Void> registrarPasoBitacora(
-            EventoRFID evento, String eventoLogico,
-            double tiempoSimulacion, String anomalia, boolean simulado) {
+            EventoRFID evento,
+            String eventoLogico,
+            double tiempoSimulacion,
+            String anomalia,
+            boolean simulado) {
 
-        return encolar(() -> dao.registrarPasoBitacora(
-                evento, eventoLogico, tiempoSimulacion,
-                anomalia, null, simulado));
+        return encolar(
+                () ->
+                        dao.registrarPasoBitacora(
+                                evento, eventoLogico, tiempoSimulacion, anomalia, null, simulado));
     }
 
-    public CompletableFuture<Void> actualizarEstadoAutobus(
-            String idBus, String nuevoEstado) {
+    public CompletableFuture<Void> actualizarEstadoAutobus(String idBus, String nuevoEstado) {
 
         return encolar(() -> dao.actualizarEstadoAutobus(idBus, nuevoEstado));
     }
 
     public CompletableFuture<Void> registrarLectura(
-            String idAutobus, String idAnden, long timestampEpochMillis,
-            String eventoLogico, double tiempoSimulacion) {
+            String idAutobus,
+            String idAnden,
+            long timestampEpochMillis,
+            String eventoLogico,
+            double tiempoSimulacion) {
 
-        return encolar(() -> dao.registrarLectura(
-                idAutobus, idAnden, timestampEpochMillis,
-                eventoLogico, tiempoSimulacion));
+        return encolar(
+                () ->
+                        dao.registrarLectura(
+                                idAutobus,
+                                idAnden,
+                                timestampEpochMillis,
+                                eventoLogico,
+                                tiempoSimulacion));
     }
 
     private CompletableFuture<Void> encolar(Runnable escritura) {
@@ -64,19 +71,21 @@ public final class GestorPersistenciaAsincrona implements AutoCloseable {
         try {
             resultado = CompletableFuture.runAsync(escritura, escritor);
         } catch (RejectedExecutionException ex) {
-            resultado = CompletableFuture.failedFuture(
-                    new IllegalStateException(
-                            "La persistencia está cerrada; lectura no aceptada.", ex));
+            resultado =
+                    CompletableFuture.failedFuture(
+                            new IllegalStateException(
+                                    "La persistencia está cerrada; lectura no aceptada.", ex));
         }
 
-        resultado.whenComplete((ignorado, error) -> {
-            if (error != null) {
-                LOGGER.log(
-                        System.Logger.Level.ERROR,
-                        "Falló una operación de persistencia.",
-                        error);
-            }
-        });
+        resultado.whenComplete(
+                (ignorado, error) -> {
+                    if (error != null) {
+                        LOGGER.log(
+                                System.Logger.Level.ERROR,
+                                "Falló una operación de persistencia.",
+                                error);
+                    }
+                });
 
         return resultado;
     }

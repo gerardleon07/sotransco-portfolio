@@ -18,17 +18,21 @@
   visibility: hidden;
   pointer-events: none;
   transform: translate(-50%, -8px);
-  transition: opacity var(--panel-duration) ease,
+  transition:
+    opacity var(--panel-duration) ease,
     transform var(--panel-duration) ease,
     visibility var(--panel-duration);
 }
-.nav-card-panel[data-open="true"] {
+.nav-card-panel[data-open='true'] {
   opacity: 1;
   visibility: visible;
   pointer-events: auto;
   transform: translate(-50%, 0);
 }
-.nav-card-grid { display: grid; gap: var(--card-gap); }
+.nav-card-grid {
+  display: grid;
+  gap: var(--card-gap);
+}
 .nav-destination {
   display: flex;
   flex-direction: column;
@@ -40,8 +44,10 @@
   background: var(--surface-subtle);
   text-align: left;
   cursor: pointer;
-  transition: background-color var(--hover-duration) ease,
-    border-color var(--hover-duration) ease, transform var(--hover-duration) ease;
+  transition:
+    background-color var(--hover-duration) ease,
+    border-color var(--hover-duration) ease,
+    transform var(--hover-duration) ease;
 }
 .nav-destination:is(:hover, :focus-visible) {
   background: var(--selected-bg);
@@ -62,8 +68,16 @@
   color: var(--text-main);
   transition: color var(--hover-duration) ease;
 }
-.nav-destination:is(:hover, :focus-visible) .nav-destination-glyph { color: var(--focus-color); }
+.nav-destination:is(:hover, :focus-visible) .nav-destination-glyph {
+  color: var(--focus-color);
+}
 @media (prefers-reduced-motion: reduce) {
-  .nav-card-panel, .nav-destination, .nav-destination-glyph { transition: none; }
-  .nav-destination:is(:hover, :focus-visible) { transform: none; }
+  .nav-card-panel,
+  .nav-destination,
+  .nav-destination-glyph {
+    transition: none;
+  }
+  .nav-destination:is(:hover, :focus-visible) {
+    transform: none;
+  }
 }

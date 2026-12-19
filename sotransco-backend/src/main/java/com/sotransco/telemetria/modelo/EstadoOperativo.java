@@ -1,12 +1,12 @@
 package com.sotransco.telemetria.modelo;
 
 /**
- * Enum que representa los estados posibles dentro del ciclo de vida
- * operativo de una unidad de autobús dentro del sistema de telemetría.
+ * Enum que representa los estados posibles dentro del ciclo de vida operativo de una unidad de
+ * autobús dentro del sistema de telemetría.
  *
- * La transición entre estados es gobernada por el Motor de Simulación de
- * Eventos Discretos (SED) y por los lectores RFID que capturan los hitos
- * físicos de arribo, desembarque, abordaje y despacho.
+ * <p>La transición entre estados es gobernada por el Motor de Simulación de Eventos Discretos (SED)
+ * y por los lectores RFID que capturan los hitos físicos de arribo, desembarque, abordaje y
+ * despacho.
  *
  * @author Asesor de Arquitectura de Software - Proyecto SOTRANSCO RFID
  */

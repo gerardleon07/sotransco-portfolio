@@ -4,37 +4,34 @@ import com.sotransco.telemetria.modelo.Anden;
 import com.sotransco.telemetria.modelo.Autobus;
 import com.sotransco.telemetria.modelo.EstadoOperativo;
 
-import java.util.Objects;
-import java.util.Optional;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Objects;
+import java.util.Optional;
 import java.util.concurrent.ConcurrentLinkedQueue;
 import java.util.concurrent.locks.ReentrantLock;
 
 /**
- * Implementa la Regla de Concurrencia Dinámica Multi-Andén (Ramal 53-D),
- * descrita en el planteamiento del problema: el ramal 53-D dispone de dos
- * bahías físicas (Andén Izquierdo y Andén Derecho). Cuando ambas están
- * ocupadas, las unidades entrantes deben retenerse en una estructura de
- * espera segura entre hilos hasta que se libere un recurso, simulando un
- * semáforo lógico de exclusión mutua.
+ * Implementa la Regla de Concurrencia Dinámica Multi-Andén (Ramal 53-D), descrita en el
+ * planteamiento del problema: el ramal 53-D dispone de dos bahías físicas (Andén Izquierdo y Andén
+ * Derecho). Cuando ambas están ocupadas, las unidades entrantes deben retenerse en una estructura
+ * de espera segura entre hilos hasta que se libere un recurso, simulando un semáforo lógico de
+ * exclusión mutua.
  *
  * <h2>Estrategia de concurrencia</h2>
+ *
  * <ul>
- *   <li><b>Región crítica ({@link ReentrantLock}):</b> la decisión de
- *       "¿qué andén está libre?" y la mutación de {@link Anden} deben
- *       ejecutarse de forma atómica; de lo contrario, dos hilos virtuales
- *       podrían leer "Izquierdo libre" simultáneamente y asignar la misma
- *       bahía a dos autobuses distintos (condición de carrera clásica).
- *       Se usa {@code ReentrantLock} en vez de {@code synchronized} para
- *       permitir, a futuro, políticas de espera con tiempo límite
- *       ({@code tryLock}) sin cambiar la API.</li>
- *   <li><b>Cola de espera ({@link ConcurrentLinkedQueue}):</b> una vez
- *       dentro de la región crítica y confirmando que ambos andenes están
- *       ocupados, la unidad se encola. La estructura es no bloqueante y
- *       thread-safe por diseño (basada en CAS), apropiada para el patrón
- *       de múltiples hilos virtuales empujando/consultando la cola de
- *       forma concurrente sin necesidad de un lock adicional sobre ella.</li>
+ *   <li><b>Región crítica ({@link ReentrantLock}):</b> la decisión de "¿qué andén está libre?" y la
+ *       mutación de {@link Anden} deben ejecutarse de forma atómica; de lo contrario, dos hilos
+ *       virtuales podrían leer "Izquierdo libre" simultáneamente y asignar la misma bahía a dos
+ *       autobuses distintos (condición de carrera clásica). Se usa {@code ReentrantLock} en vez de
+ *       {@code synchronized} para permitir, a futuro, políticas de espera con tiempo límite ({@code
+ *       tryLock}) sin cambiar la API.
+ *   <li><b>Cola de espera ({@link ConcurrentLinkedQueue}):</b> una vez dentro de la región crítica
+ *       y confirmando que ambos andenes están ocupados, la unidad se encola. La estructura es no
+ *       bloqueante y thread-safe por diseño (basada en CAS), apropiada para el patrón de múltiples
+ *       hilos virtuales empujando/consultando la cola de forma concurrente sin necesidad de un lock
+ *       adicional sobre ella.
  * </ul>
  *
  * @author Asesor de Arquitectura de Software - Proyecto SOTRANSCO RFID
@@ -54,12 +51,13 @@ public class GestorAndenD {
      * Construye el gestor de concurrencia para el ramal 53-D.
      *
      * @param andenIzquierdo Instancia del andén físico izquierdo (capacidad típica = 1).
-     * @param andenDerecho   Instancia del andén físico derecho (capacidad típica = 1).
+     * @param andenDerecho Instancia del andén físico derecho (capacidad típica = 1).
      * @throws IllegalArgumentException si alguno de los andenes es nulo.
      */
     public GestorAndenD(Anden andenIzquierdo, Anden andenDerecho) {
         if (andenIzquierdo == null || andenDerecho == null) {
-            throw new IllegalArgumentException("Ambos andenes (Izquierdo y Derecho) deben ser instancias válidas.");
+            throw new IllegalArgumentException(
+                    "Ambos andenes (Izquierdo y Derecho) deben ser instancias válidas.");
         }
         this.andenIzquierdo = andenIzquierdo;
         this.andenDerecho = andenDerecho;
@@ -68,21 +66,22 @@ public class GestorAndenD {
     }
 
     /**
-     * Solicita la asignación de un andén para una unidad del ramal 53-D
-     * recién detectada por el Lector RFID de arribo.
+     * Solicita la asignación de un andén para una unidad del ramal 53-D recién detectada por el
+     * Lector RFID de arribo.
      *
-     * Lógica de negocio (Regla 1):
+     * <p>Lógica de negocio (Regla 1):
+     *
      * <ol>
-     *   <li>Si el Andén Izquierdo está libre, se asigna de inmediato.</li>
-     *   <li>Caso contrario, si el Andén Derecho está libre, se asigna a este.</li>
-     *   <li>Si ambos están ocupados, la unidad se retiene en la
-     *       {@code ConcurrentLinkedQueue} en estado {@code DESCANSANDO},
-     *       a la espera de que {@link #liberarAnden(Autobus)} libere una bahía.</li>
+     *   <li>Si el Andén Izquierdo está libre, se asigna de inmediato.
+     *   <li>Caso contrario, si el Andén Derecho está libre, se asigna a este.
+     *   <li>Si ambos están ocupados, la unidad se retiene en la {@code ConcurrentLinkedQueue} en
+     *       estado {@code DESCANSANDO}, a la espera de que {@link #liberarAnden(Autobus)} libere
+     *       una bahía.
      * </ol>
      *
      * @param autobus Unidad detectada que solicita bahía de desembarque.
-     * @return el {@link Anden} asignado de inmediato, o {@link Optional#empty()}
-     *         si la unidad quedó retenida en la cola de espera.
+     * @return el {@link Anden} asignado de inmediato, o {@link Optional#empty()} si la unidad quedó
+     *     retenida en la cola de espera.
      * @throws IllegalArgumentException si {@code autobus} es nulo.
      */
     public Optional<Anden> solicitarAnden(Autobus autobus) {
@@ -112,16 +111,15 @@ public class GestorAndenD {
     }
 
     /**
-     * Libera el andén ocupado por la unidad indicada (evento de despacho o
-     * fin de desembarque) y, de forma automática, reasigna la bahía recién
-     * liberada al siguiente autobús en la cola de espera, si existe alguno.
+     * Libera el andén ocupado por la unidad indicada (evento de despacho o fin de desembarque) y,
+     * de forma automática, reasigna la bahía recién liberada al siguiente autobús en la cola de
+     * espera, si existe alguno.
      *
      * @param autobus Unidad que libera su bahía actual.
-     * @return el {@link Anden} recién liberado, para que el llamador
-     *         (típicamente {@code MotorSED}) pueda registrar la métrica de
-     *         tiempo de permanencia.
-     * @throws IllegalArgumentException si el autobús es nulo o no se encontraba
-     *                                   estacionado en ninguno de los dos andenes del ramal 53-D.
+     * @return el {@link Anden} recién liberado, para que el llamador (típicamente {@code MotorSED})
+     *     pueda registrar la métrica de tiempo de permanencia.
+     * @throws IllegalArgumentException si el autobús es nulo o no se encontraba estacionado en
+     *     ninguno de los dos andenes del ramal 53-D.
      */
     public Anden liberarAnden(Autobus autobus) {
         Objects.requireNonNull(autobus, "No se puede liberar el andén de un autobús nulo.");
@@ -146,8 +144,8 @@ public class GestorAndenD {
     }
 
     /**
-     * Determina en cuál de los dos andenes gestionados se encuentra
-     * actualmente estacionada la unidad indicada.
+     * Determina en cuál de los dos andenes gestionados se encuentra actualmente estacionada la
+     * unidad indicada.
      *
      * @param autobus Unidad a localizar.
      * @return el {@link Anden} (Izquierdo o Derecho) que contiene la unidad.
@@ -161,7 +159,9 @@ public class GestorAndenD {
             return andenDerecho;
         }
         throw new IllegalArgumentException(
-                "La unidad " + autobus.getId() + " no se encuentra estacionada en ningún andén del ramal 53-D.");
+                "La unidad "
+                        + autobus.getId()
+                        + " no se encuentra estacionada en ningún andén del ramal 53-D.");
     }
 
     /**

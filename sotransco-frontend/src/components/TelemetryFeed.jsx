@@ -10,7 +10,8 @@ export function TelemetryFeed({ bitacora }) {
           Registro Histórico Auditado (RFID)
         </h2>
         <p className="text-xs text-muted mt-1">
-          Flujo continuo de telemetría procesado asíncronamente por el consumidor serializado de SQLite.
+          Flujo continuo de telemetría procesado asíncronamente por el consumidor serializado de
+          SQLite.
         </p>
       </div>
 
@@ -26,17 +27,19 @@ export function TelemetryFeed({ bitacora }) {
             const esAndenCritico = ['IDA', 'REGRESO'].includes(log.grupo);
 
             return (
-              <div 
-                key={log.id || index} 
+              <div
+                key={log.id || index}
                 className="p-4 bg-background rounded-xl border border-border flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 transition-all duration-200 hover:border-control"
               >
                 {/* Bloque Izquierdo: Evento y Bus */}
                 <div className="flex items-start space-x-3 min-w-0">
-                  <div className={`p-2 rounded-lg mt-0.5 shrink-0 ${
-                    esAndenCritico 
-                      ? 'bg-negative-soft text-focus border border-negative-border'
-                      : 'bg-subtle text-muted border border-border'
-                  }`}>
+                  <div
+                    className={`p-2 rounded-lg mt-0.5 shrink-0 ${
+                      esAndenCritico
+                        ? 'bg-negative-soft text-focus border border-negative-border'
+                        : 'bg-subtle text-muted border border-border'
+                    }`}
+                  >
                     <Cpu className="h-4 w-4" />
                   </div>
                   <div className="min-w-0">
@@ -47,11 +50,13 @@ export function TelemetryFeed({ bitacora }) {
                       <span className="bg-background px-1.5 py-0.5 rounded border border-border text-muted">
                         UID: {log.idAutobus}
                       </span>
-                      <span className={`px-1.5 py-0.5 rounded border ${
-                        esAndenCritico 
-                          ? 'bg-warning-soft border-warning-border text-warning'
-                          : 'bg-subtle border-border text-muted'
-                      }`}>
+                      <span
+                        className={`px-1.5 py-0.5 rounded border ${
+                          esAndenCritico
+                            ? 'bg-warning-soft border-warning-border text-warning'
+                            : 'bg-subtle border-border text-muted'
+                        }`}
+                      >
                         Lector: {log.idLector}
                       </span>
                     </div>

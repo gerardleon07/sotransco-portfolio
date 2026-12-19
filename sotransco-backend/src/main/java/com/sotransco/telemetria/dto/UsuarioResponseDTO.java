@@ -12,7 +12,15 @@ public class UsuarioResponseDTO {
     }
 
     // Getters y Setters
-    public String getUsername() { return username; }
-    public String getNombre() { return nombre; }
-    public String getRol() { return rol; }
+    public String getUsername() {
+        return username;
+    }
+
+    public String getNombre() {
+        return nombre;
+    }
+
+    public String getRol() {
+        return rol;
+    }
 }

@@ -13,9 +13,9 @@ export const telemetriaService = {
     const response = await fetch(`${API_BASE_URL}/registro`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(telemetriaDTO)
+      body: JSON.stringify(telemetriaDTO),
     });
     if (!response.ok) throw new Error('Error al registrar evento');
     return response.json();
-  }
+  },
 };

@@ -2,15 +2,17 @@ import { apiFetch } from '../api/http';
 import React, { useEffect, useId, useRef, useState } from 'react';
 import { Radio, Send, ChevronDown, ChevronUp } from 'lucide-react';
 
-const API = (import.meta.env.VITE_API_URL || 'http://localhost:8080')
-  .replace(/\/+$/, '');
+const API = (import.meta.env.VITE_API_URL || 'http://localhost:8080').replace(/\/+$/, '');
 
 const inputCls =
   'w-full min-h-10 bg-background border border-control ' +
   'p-2 rounded-lg text-main focus:outline-none focus:border-focus ' +
   'disabled:opacity-50';
 
-const normalizar = (valor) => String(valor ?? '').trim().toLowerCase();
+const normalizar = (valor) =>
+  String(valor ?? '')
+    .trim()
+    .toLowerCase();
 
 function resolverOpcion(opciones, texto) {
   const consulta = normalizar(texto);
@@ -22,16 +24,13 @@ function resolverOpcion(opciones, texto) {
   if (porId.length > 1) return null;
 
   const coincidencias = opciones.filter((o) =>
-    [o.label, ...(o.aliases || [])]
-      .some((valor) => normalizar(valor) === consulta)
+    [o.label, ...(o.aliases || [])].some((valor) => normalizar(valor) === consulta),
   );
 
   return coincidencias.length === 1 ? coincidencias[0] : null;
 }
 
-function SelectorBuscable({
-  label, opciones, value, onChange, disabled, placeholder,
-}) {
+function SelectorBuscable({ label, opciones, value, onChange, disabled, placeholder }) {
   const id = useId();
   const listaRef = useRef(null);
   const [abierto, setAbierto] = useState(false);
@@ -41,9 +40,10 @@ function SelectorBuscable({
   const consulta = normalizar(value);
   const filtradas = mostrarTodas
     ? opciones
-    : opciones.filter((o) =>
-        normalizar(o.label).includes(consulta) ||
-        (o.aliases || []).some((a) => normalizar(a).includes(consulta))
+    : opciones.filter(
+        (o) =>
+          normalizar(o.label).includes(consulta) ||
+          (o.aliases || []).some((a) => normalizar(a).includes(consulta)),
       );
 
   const visible = abierto && !disabled;
@@ -72,9 +72,7 @@ function SelectorBuscable({
         setActivo(0);
       } else {
         const cambio = event.key === 'ArrowDown' ? 1 : -1;
-        setActivo(Math.max(0, Math.min(
-          filtradas.length - 1, indice + cambio
-        )));
+        setActivo(Math.max(0, Math.min(filtradas.length - 1, indice + cambio)));
       }
     } else if (event.key === 'Enter' && abierto) {
       event.preventDefault();
@@ -107,9 +105,7 @@ function SelectorBuscable({
           aria-expanded={visible}
           aria-controls={`${id}-lista`}
           aria-activedescendant={
-            visible && filtradas[indice]
-              ? `${id}-opcion-${indice}`
-              : undefined
+            visible && filtradas[indice] ? `${id}-opcion-${indice}` : undefined
           }
           aria-describedby={`${id}-ayuda`}
           autoComplete="off"
@@ -151,8 +147,10 @@ function SelectorBuscable({
       </div>
 
       {visible && (
-        <div className="absolute z-30 mt-1 w-full rounded-lg border
-                        border-control bg-subtle shadow-none">
+        <div
+          className="absolute z-30 mt-1 w-full rounded-lg border
+                        border-control bg-subtle shadow-none"
+        >
           <div
             id={`${id}-lista`}
             ref={listaRef}
@@ -172,9 +170,7 @@ function SelectorBuscable({
                 onMouseEnter={() => setActivo(i)}
                 onClick={() => seleccionar(opcion)}
                 className={`block w-full p-3 text-left whitespace-normal
-                  break-words text-main ${
-                    indice === i ? 'bg-selected' : 'hover:bg-surface-hover'
-                  }`}
+                  break-words text-main ${indice === i ? 'bg-selected' : 'hover:bg-surface-hover'}`}
               >
                 {opcion.label}
               </button>
@@ -210,11 +206,7 @@ async function leerRespuesta(response) {
 
   if (!response.ok) {
     const detalle = datos?.mensaje || datos?.message || datos?.error;
-    throw new Error(
-      `HTTP ${response.status}: ${
-        detalle || 'No se pudo completar la solicitud.'
-      }`
-    );
+    throw new Error(`HTTP ${response.status}: ${detalle || 'No se pudo completar la solicitud.'}`);
   }
 
   return datos;
@@ -270,13 +262,21 @@ export function EventInjector({ embedded = false, sesionId, habilitado = false, 
 
   const autobuses = catalogos.autobuses.map((bus) => ({
     id: bus.id,
-    label: [bus.nombre !== bus.id ? bus.nombre : null, bus.id, bus.placa, bus.ramal].filter(Boolean).join(' · '),
+    label: [bus.nombre !== bus.id ? bus.nombre : null, bus.id, bus.placa, bus.ramal]
+      .filter(Boolean)
+      .join(' · '),
     aliases: [bus.placa],
   }));
 
   const andenes = catalogos.andenes.map((anden) => ({
     id: anden.idAnden,
-    label: [anden.nombre !== anden.idAnden ? anden.nombre : null, anden.idAnden, `Lector ${anden.idLector}`].filter(Boolean).join(' · '),
+    label: [
+      anden.nombre !== anden.idAnden ? anden.nombre : null,
+      anden.idAnden,
+      `Lector ${anden.idLector}`,
+    ]
+      .filter(Boolean)
+      .join(' · '),
     aliases: [],
   }));
 
@@ -334,11 +334,13 @@ export function EventInjector({ embedded = false, sesionId, habilitado = false, 
   };
 
   return (
-    <div className={
-      embedded
-        ? 'w-full bg-card border border-border rounded-xl'
-        : 'fixed bottom-4 right-4 z-50 w-80 max-w-[calc(100vw-2rem)] bg-card border border-border rounded-xl shadow-none'
-    }>
+    <div
+      className={
+        embedded
+          ? 'w-full bg-card border border-border rounded-xl'
+          : 'fixed bottom-4 right-4 z-50 w-80 max-w-[calc(100vw-2rem)] bg-card border border-border rounded-xl shadow-none'
+      }
+    >
       <button
         type="button"
         onClick={() => !embedded && setIsOpen((anterior) => !anterior)}
@@ -367,16 +369,17 @@ export function EventInjector({ embedded = false, sesionId, habilitado = false, 
           </div>
 
           {errorCatalogo && (
-            <p role="alert" className="text-negative">{errorCatalogo}</p>
+            <p role="alert" className="text-negative">
+              {errorCatalogo}
+            </p>
           )}
 
-          {!cargando && !errorCatalogo &&
-            (!autobuses.length || !andenes.length) && (
-              <p role="status" className="text-warning">
-                {!autobuses.length ? 'No hay autobuses registrados. ' : ''}
-                {!andenes.length ? 'No hay andenes configurados.' : ''}
-              </p>
-            )}
+          {!cargando && !errorCatalogo && (!autobuses.length || !andenes.length) && (
+            <p role="status" className="text-warning">
+              {!autobuses.length ? 'No hay autobuses registrados. ' : ''}
+              {!andenes.length ? 'No hay andenes configurados.' : ''}
+            </p>
+          )}
 
           <SelectorBuscable
             label="Autobús"
@@ -404,8 +407,17 @@ export function EventInjector({ embedded = false, sesionId, habilitado = false, 
               disabled={loading}
               onChange={(e) => setForm({ ...form, eventoLogico: e.target.value })}
             >
-              {['LLEGADA_BUS', 'FIN_DESEMBARQUE', 'FIN_ABORDAJE', 'FIN_INTERCAMBIO_PASAJEROS', 'DESPACHO']
-                .map((evento) => <option key={evento} value={evento}>{evento}</option>)}
+              {[
+                'LLEGADA_BUS',
+                'FIN_DESEMBARQUE',
+                'FIN_ABORDAJE',
+                'FIN_INTERCAMBIO_PASAJEROS',
+                'DESPACHO',
+              ].map((evento) => (
+                <option key={evento} value={evento}>
+                  {evento}
+                </option>
+              ))}
             </select>
           </label>
 

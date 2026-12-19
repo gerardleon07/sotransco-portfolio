@@ -1,7 +1,13 @@
 import { useSyncExternalStore } from 'react';
 import { apiJSON } from '../api/http';
 
-const defaults = { nombre: 'SOTRANSCO', logotipo: '', zonaHoraria: 'America/El_Salvador', idioma: 'es-SV', mantenimiento: false };
+const defaults = {
+  nombre: 'SOTRANSCO',
+  logotipo: '',
+  zonaHoraria: 'America/El_Salvador',
+  idioma: 'es-SV',
+  mantenimiento: false,
+};
 let config = defaults;
 let timer;
 let pending = false;
@@ -16,9 +22,12 @@ async function refresh() {
     new Intl.DateTimeFormat(data.idioma, { timeZone: data.zonaHoraria }).format();
     config = { ...defaults, ...data, mantenimiento: Boolean(data.mantenimiento) };
     document.title = `${config.nombre} · Control de terminal`;
-    listeners.forEach(listener => listener());
-  } catch { /* The application remains available during a temporary read failure. */ }
-  finally { pending = false; }
+    listeners.forEach((listener) => listener());
+  } catch {
+    /* The application remains available during a temporary read failure. */
+  } finally {
+    pending = false;
+  }
 }
 function subscribe(listener) {
   listeners.add(listener);
@@ -29,9 +38,20 @@ function subscribe(listener) {
   }
   return () => {
     listeners.delete(listener);
-    if (!listeners.size) { clearInterval(timer); window.removeEventListener('sotransco-config-updated', refresh); }
+    if (!listeners.size) {
+      clearInterval(timer);
+      window.removeEventListener('sotransco-config-updated', refresh);
+    }
   };
 }
-export function useAppConfig() { return useSyncExternalStore(subscribe, () => config, () => defaults); }
+export function useAppConfig() {
+  return useSyncExternalStore(
+    subscribe,
+    () => config,
+    () => defaults,
+  );
+}
 
-export function getAppConfig() { return config; }
+export function getAppConfig() {
+  return config;
+}

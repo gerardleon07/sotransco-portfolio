@@ -6,8 +6,7 @@
   min-height: 0;
   overflow: auto;
   padding: 0 0.35rem 2rem 0;
-  font:
-    1rem/1.5 var(--font-sans);
+  font: 1rem/1.5 var(--font-sans);
   scrollbar-gutter: stable;
 }
 .mt-screen * {
@@ -268,7 +267,7 @@
   border-radius: 6px;
   font-size: 0.85rem;
 }
-.mt-screen tr[data-selected="true"] {
+.mt-screen tr[data-selected='true'] {
   background: var(--selected-bg);
 }
 .mt-screen tr:last-child :is(th, td) {

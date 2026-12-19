@@ -7,30 +7,27 @@ import java.util.Optional;
 import java.util.concurrent.atomic.AtomicLong;
 
 /**
- * Representa un evento discreto dentro de la línea de tiempo del
- * {@link MotorSED}. Es un contenedor inmutable: una vez construido, ninguno
- * de sus campos puede mutar, lo cual es indispensable para que viaje sin
- * riesgo de condiciones de carrera entre el hilo de escucha serial (paquete
- * {@code rfid}) y el hilo que procesa la {@code PriorityQueue} del motor.
+ * Representa un evento discreto dentro de la línea de tiempo del {@link MotorSED}. Es un contenedor
+ * inmutable: una vez construido, ninguno de sus campos puede mutar, lo cual es indispensable para
+ * que viaje sin riesgo de condiciones de carrera entre el hilo de escucha serial (paquete {@code
+ * rfid}) y el hilo que procesa la {@code PriorityQueue} del motor.
  *
- * Además de los campos originales (tipo, tiempo de ejecución y unidad
- * involucrada), transporta dos campos de telemetría y control adicionales,
- * ambos opcionales en el sentido de negocio (no todo evento los necesita):
+ * <p>Además de los campos originales (tipo, tiempo de ejecución y unidad involucrada), transporta
+ * dos campos de telemetría y control adicionales, ambos opcionales en el sentido de negocio (no
+ * todo evento los necesita):
  *
  * <ul>
- *   <li>{@code idLector}: identifica el lector físico de origen cuando es
- *       relevante distinguirlo (ej. Lector 7 = Ida / Lector 8 = Regreso,
- *       para los ramales 53-C y 53-K). {@code null} cuando el evento no
- *       proviene de, o no requiere distinguir, un lector de exterior.</li>
- *   <li>{@code penalizacionSegundos}: penalización estocástica de tiempo
- *       (ej. la maniobra de reversa del ramal 53-J) que debe sumarse al
- *       cálculo del instante de despacho. Su valor por defecto es
- *       {@code 0.0} para todo evento que no la requiera.</li>
+ *   <li>{@code idLector}: identifica el lector físico de origen cuando es relevante distinguirlo
+ *       (ej. Lector 7 = Ida / Lector 8 = Regreso, para los ramales 53-C y 53-K). {@code null}
+ *       cuando el evento no proviene de, o no requiere distinguir, un lector de exterior.
+ *   <li>{@code penalizacionSegundos}: penalización estocástica de tiempo (ej. la maniobra de
+ *       reversa del ramal 53-J) que debe sumarse al cálculo del instante de despacho. Su valor por
+ *       defecto es {@code 0.0} para todo evento que no la requiera.
  * </ul>
  *
- * Implementa {@link Comparable} por {@code tiempoEjecucion} para que la
- * {@code PriorityQueue<Evento>} del motor mantenga automáticamente el orden
- * cronológico de la Cola de Eventos Futuros (CEF).
+ * Implementa {@link Comparable} por {@code tiempoEjecucion} para que la {@code
+ * PriorityQueue<Evento>} del motor mantenga automáticamente el orden cronológico de la Cola de
+ * Eventos Futuros (CEF).
  *
  * @author Asesor de Arquitectura de Software - Proyecto SOTRANSCO RFID
  */
@@ -51,40 +48,55 @@ public final class Evento implements Comparable<Evento> {
     private final DatosImpactoVial datosImpactoVial;
 
     /**
-     * Constructor canónico completo. Los constructores de conveniencia y
-     * los métodos de fábrica estáticos delegan siempre aquí, de modo que
-     * toda la validación defensiva vive en un único lugar.
+     * Constructor canónico completo. Los constructores de conveniencia y los métodos de fábrica
+     * estáticos delegan siempre aquí, de modo que toda la validación defensiva vive en un único
+     * lugar.
      *
-     * @param tipo                 Naturaleza del evento (obligatorio, no nulo).
-     * @param tiempoEjecucion      Instante virtual de ejecución dentro del reloj de simulación,
-     *                              en minutos desde t = 0 (obligatorio, no puede ser negativo).
-     * @param autobusInvolucrado   Unidad de autobús asociada al evento, o {@code null} si el
-     *                              evento no involucra directamente a una unidad específica.
-     * @param idLector             Identificador del lector físico de origen (ej. {@code "7"}, {@code "8"}),
-     *                              o {@code null} si no aplica o no es relevante para este evento.
+     * @param tipo Naturaleza del evento (obligatorio, no nulo).
+     * @param tiempoEjecucion Instante virtual de ejecución dentro del reloj de simulación, en
+     *     minutos desde t = 0 (obligatorio, no puede ser negativo).
+     * @param autobusInvolucrado Unidad de autobús asociada al evento, o {@code null} si el evento
+     *     no involucra directamente a una unidad específica.
+     * @param idLector Identificador del lector físico de origen (ej. {@code "7"}, {@code "8"}), o
+     *     {@code null} si no aplica o no es relevante para este evento.
      * @param penalizacionSegundos Penalización estocástica de tiempo, en segundos, asociada al
-     *                              evento (ej. maniobra de reversa 53-J). Debe ser mayor o igual a cero.
-     * @throws IllegalArgumentException si {@code tipo} es nulo, si {@code tiempoEjecucion} es negativo,
-     *                                   si {@code idLector} es una cadena vacía o en blanco (use {@code null}
-     *                                   en su lugar para "sin lector"), o si {@code penalizacionSegundos} es negativa.
+     *     evento (ej. maniobra de reversa 53-J). Debe ser mayor o igual a cero.
+     * @throws IllegalArgumentException si {@code tipo} es nulo, si {@code tiempoEjecucion} es
+     *     negativo, si {@code idLector} es una cadena vacía o en blanco (use {@code null} en su
+     *     lugar para "sin lector"), o si {@code penalizacionSegundos} es negativa.
      */
-    public Evento(TipoEvento tipo, double tiempoEjecucion, Autobus autobusInvolucrado,
-                  String idLector, double penalizacionSegundos) {
+    public Evento(
+            TipoEvento tipo,
+            double tiempoEjecucion,
+            Autobus autobusInvolucrado,
+            String idLector,
+            double penalizacionSegundos) {
         this(tipo, tiempoEjecucion, autobusInvolucrado, idLector, penalizacionSegundos, null);
     }
 
-    /** Constructor extendido para transportar los datos analíticos sin alterar los usos existentes. */
-    public Evento(TipoEvento tipo, double tiempoEjecucion, Autobus autobusInvolucrado,
-                  String idLector, double penalizacionSegundos, DatosImpactoVial datosImpactoVial) {
+    /**
+     * Constructor extendido para transportar los datos analíticos sin alterar los usos existentes.
+     */
+    public Evento(
+            TipoEvento tipo,
+            double tiempoEjecucion,
+            Autobus autobusInvolucrado,
+            String idLector,
+            double penalizacionSegundos,
+            DatosImpactoVial datosImpactoVial) {
         Objects.requireNonNull(tipo, "El tipo de evento no puede ser nulo.");
         if (tiempoEjecucion < 0) {
-            throw new IllegalArgumentException("El tiempo de ejecución del evento no puede ser negativo: " + tiempoEjecucion);
+            throw new IllegalArgumentException(
+                    "El tiempo de ejecución del evento no puede ser negativo: " + tiempoEjecucion);
         }
         if (idLector != null && idLector.isBlank()) {
-            throw new IllegalArgumentException("El idLector no puede ser una cadena vacía o en blanco; use null si no aplica.");
+            throw new IllegalArgumentException(
+                    "El idLector no puede ser una cadena vacía o en blanco; use null si no"
+                        + " aplica.");
         }
         if (penalizacionSegundos < 0) {
-            throw new IllegalArgumentException("La penalización en segundos no puede ser negativa: " + penalizacionSegundos);
+            throw new IllegalArgumentException(
+                    "La penalización en segundos no puede ser negativa: " + penalizacionSegundos);
         }
 
         this.idEvento = CONTADOR_ID.incrementAndGet();
@@ -97,11 +109,11 @@ public final class Evento implements Comparable<Evento> {
     }
 
     /**
-     * Constructor de conveniencia para el caso más común: un evento con
-     * unidad asociada, sin lector específico y sin penalización.
+     * Constructor de conveniencia para el caso más común: un evento con unidad asociada, sin lector
+     * específico y sin penalización.
      *
-     * @param tipo               Naturaleza del evento (no nulo).
-     * @param tiempoEjecucion    Instante virtual de ejecución (no negativo).
+     * @param tipo Naturaleza del evento (no nulo).
+     * @param tiempoEjecucion Instante virtual de ejecución (no negativo).
      * @param autobusInvolucrado Unidad de autobús asociada, o {@code null}.
      */
     public Evento(TipoEvento tipo, double tiempoEjecucion, Autobus autobusInvolucrado) {
@@ -109,10 +121,10 @@ public final class Evento implements Comparable<Evento> {
     }
 
     /**
-     * Constructor de conveniencia para eventos agregados que no involucran
-     * una unidad específica (ej. un evento estadístico global).
+     * Constructor de conveniencia para eventos agregados que no involucran una unidad específica
+     * (ej. un evento estadístico global).
      *
-     * @param tipo            Naturaleza del evento (no nulo).
+     * @param tipo Naturaleza del evento (no nulo).
      * @param tiempoEjecucion Instante virtual de ejecución (no negativo).
      */
     public Evento(TipoEvento tipo, double tiempoEjecucion) {
@@ -120,42 +132,58 @@ public final class Evento implements Comparable<Evento> {
     }
 
     /**
-     * Método de fábrica para eventos originados en un lector de exterior
-     * (Lector 7 = Ida, Lector 8 = Regreso), donde distinguir el carril
-     * físico de origen es indispensable para {@code GestorRutasPasoGuardado}.
+     * Método de fábrica para eventos originados en un lector de exterior (Lector 7 = Ida, Lector 8
+     * = Regreso), donde distinguir el carril físico de origen es indispensable para {@code
+     * GestorRutasPasoGuardado}.
      *
-     * @param tipo               Naturaleza del evento (no nulo).
-     * @param tiempoEjecucion    Instante virtual de ejecución (no negativo).
+     * @param tipo Naturaleza del evento (no nulo).
+     * @param tiempoEjecucion Instante virtual de ejecución (no negativo).
      * @param autobusInvolucrado Unidad de autobús asociada (típicamente 53-C o 53-K).
-     * @param idLector           Identificador del lector de exterior de origen (no nulo ni en blanco).
+     * @param idLector Identificador del lector de exterior de origen (no nulo ni en blanco).
      * @return una nueva instancia de {@code Evento} con el lector registrado.
      */
-    public static Evento deLectorExterior(TipoEvento tipo, double tiempoEjecucion, Autobus autobusInvolucrado, String idLector) {
-        Objects.requireNonNull(idLector, "El idLector es obligatorio para un evento de lector exterior.");
+    public static Evento deLectorExterior(
+            TipoEvento tipo, double tiempoEjecucion, Autobus autobusInvolucrado, String idLector) {
+        Objects.requireNonNull(
+                idLector, "El idLector es obligatorio para un evento de lector exterior.");
         return new Evento(tipo, tiempoEjecucion, autobusInvolucrado, idLector, SIN_PENALIZACION);
     }
 
     /** Crea un evento externo de retraso que conserva el resultado analítico asociado. */
-    public static Evento retrasoVialExterno(double tiempoEjecucion, Autobus autobusInvolucrado,
-                                            String idLector, DatosImpactoVial datosImpactoVial) {
-        Objects.requireNonNull(idLector, "El idLector es obligatorio para un retraso vial externo.");
+    public static Evento retrasoVialExterno(
+            double tiempoEjecucion,
+            Autobus autobusInvolucrado,
+            String idLector,
+            DatosImpactoVial datosImpactoVial) {
+        Objects.requireNonNull(
+                idLector, "El idLector es obligatorio para un retraso vial externo.");
         Objects.requireNonNull(datosImpactoVial, "Los datos de impacto vial son obligatorios.");
-        return new Evento(TipoEvento.RETRASO_VIAL_EXTERNO, tiempoEjecucion, autobusInvolucrado,
-                idLector, SIN_PENALIZACION, datosImpactoVial);
+        return new Evento(
+                TipoEvento.RETRASO_VIAL_EXTERNO,
+                tiempoEjecucion,
+                autobusInvolucrado,
+                idLector,
+                SIN_PENALIZACION,
+                datosImpactoVial);
     }
 
     /**
-     * Método de fábrica para eventos de despacho que incorporan la
-     * penalización estocástica de tiempo calculada previamente (ej. la
-     * maniobra de reversa del ramal 53-J).
+     * Método de fábrica para eventos de despacho que incorporan la penalización estocástica de
+     * tiempo calculada previamente (ej. la maniobra de reversa del ramal 53-J).
      *
-     * @param tipo                 Naturaleza del evento (no nulo).
-     * @param tiempoEjecucion      Instante virtual de ejecución, ya ajustado con la penalización (no negativo).
-     * @param autobusInvolucrado   Unidad de autobús asociada.
+     * @param tipo Naturaleza del evento (no nulo).
+     * @param tiempoEjecucion Instante virtual de ejecución, ya ajustado con la penalización (no
+     *     negativo).
+     * @param autobusInvolucrado Unidad de autobús asociada.
      * @param penalizacionSegundos Penalización estocástica aplicada, en segundos (no negativa).
-     * @return una nueva instancia de {@code Evento} con la penalización registrada para fines de trazabilidad.
+     * @return una nueva instancia de {@code Evento} con la penalización registrada para fines de
+     *     trazabilidad.
      */
-    public static Evento conPenalizacion(TipoEvento tipo, double tiempoEjecucion, Autobus autobusInvolucrado, double penalizacionSegundos) {
+    public static Evento conPenalizacion(
+            TipoEvento tipo,
+            double tiempoEjecucion,
+            Autobus autobusInvolucrado,
+            double penalizacionSegundos) {
         return new Evento(tipo, tiempoEjecucion, autobusInvolucrado, null, penalizacionSegundos);
     }
 
@@ -181,17 +209,17 @@ public final class Evento implements Comparable<Evento> {
     }
 
     /**
-     * @return un {@link Optional} con la unidad de autobús involucrada en el evento,
-     *         vacío si el evento no está asociado a una unidad específica.
+     * @return un {@link Optional} con la unidad de autobús involucrada en el evento, vacío si el
+     *     evento no está asociado a una unidad específica.
      */
     public Optional<Autobus> getAutobusInvolucrado() {
         return Optional.ofNullable(autobusInvolucrado);
     }
 
     /**
-     * @return un {@link Optional} con el identificador del lector físico de origen
-     *         (ej. {@code "7"} o {@code "8"}), vacío si el evento no proviene de un
-     *         lector de exterior o no requiere distinguirlo.
+     * @return un {@link Optional} con el identificador del lector físico de origen (ej. {@code "7"}
+     *     o {@code "8"}), vacío si el evento no proviene de un lector de exterior o no requiere
+     *     distinguirlo.
      */
     public Optional<String> getIdLector() {
         return Optional.ofNullable(idLector);
@@ -202,10 +230,10 @@ public final class Evento implements Comparable<Evento> {
     }
 
     /**
-     * @return la penalización estocástica de tiempo, en segundos, asociada al evento.
-     *         Devuelve {@code 0.0} para todo evento que no la requiera; no se modela
-     *         como {@code Optional<Double>} porque el valor neutro (cero) es siempre
-     *         seguro de sumar sin necesidad de comprobaciones adicionales por parte del llamador.
+     * @return la penalización estocástica de tiempo, en segundos, asociada al evento. Devuelve
+     *     {@code 0.0} para todo evento que no la requiera; no se modela como {@code
+     *     Optional<Double>} porque el valor neutro (cero) es siempre seguro de sumar sin necesidad
+     *     de comprobaciones adicionales por parte del llamador.
      */
     public double getPenalizacionSegundos() {
         return penalizacionSegundos;
@@ -219,13 +247,13 @@ public final class Evento implements Comparable<Evento> {
     }
 
     /**
-     * Compara este evento con otro exclusivamente por su {@code tiempoEjecucion},
-     * garantizando que la {@code PriorityQueue<Evento>} del {@link MotorSED}
-     * extraiga siempre el evento cronológicamente más próximo primero.
+     * Compara este evento con otro exclusivamente por su {@code tiempoEjecucion}, garantizando que
+     * la {@code PriorityQueue<Evento>} del {@link MotorSED} extraiga siempre el evento
+     * cronológicamente más próximo primero.
      *
      * @param otro El otro evento a comparar.
-     * @return un valor negativo si este evento ocurre antes, positivo si ocurre después,
-     *         o cero si ambos comparten el mismo instante de ejecución.
+     * @return un valor negativo si este evento ocurre antes, positivo si ocurre después, o cero si
+     *     ambos comparten el mismo instante de ejecución.
      */
     @Override
     public int compareTo(Evento otro) {
@@ -246,13 +274,19 @@ public final class Evento implements Comparable<Evento> {
 
     @Override
     public String toString() {
-        return "Evento{" +
-                "idEvento=" + idEvento +
-                ", tipo=" + tipo +
-                ", tiempoEjecucion=" + tiempoEjecucion +
-                ", autobus=" + (autobusInvolucrado != null ? autobusInvolucrado.getId() : "N/A") +
-                ", idLector=" + (idLector != null ? idLector : "N/A") +
-                ", penalizacionSegundos=" + penalizacionSegundos +
-                '}';
+        return "Evento{"
+                + "idEvento="
+                + idEvento
+                + ", tipo="
+                + tipo
+                + ", tiempoEjecucion="
+                + tiempoEjecucion
+                + ", autobus="
+                + (autobusInvolucrado != null ? autobusInvolucrado.getId() : "N/A")
+                + ", idLector="
+                + (idLector != null ? idLector : "N/A")
+                + ", penalizacionSegundos="
+                + penalizacionSegundos
+                + '}';
     }
 }
