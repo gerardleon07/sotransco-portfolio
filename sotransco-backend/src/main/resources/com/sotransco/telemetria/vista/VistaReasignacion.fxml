@@ -1,0 +1,125 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import java.net.URL?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.ToggleButton?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.RowConstraints?>
+<?import javafx.scene.layout.VBox?>
+
+<AnchorPane styleClass="contenido" xmlns="http://javafx.com" xmlns:fx="http://javafx.com" fx:controller="com.sotransco.telemetria.controlador.ReasignacionController">
+
+    <stylesheets>
+        <URL value="@sotransco-style.css" />
+    </stylesheets>
+
+    <HBox spacing="15.0" AnchorPane.bottomAnchor="20.0" AnchorPane.leftAnchor="20.0" AnchorPane.rightAnchor="20.0" AnchorPane.topAnchor="20.0">
+
+        <!-- COLUMNA IZQUIERDA: Tarjetas Analíticas y Tabla (65% del Ancho) -->
+        <VBox spacing="15.0" HBox.hgrow="ALWAYS">
+
+            <HBox spacing="15.0">
+                <VBox spacing="6.0" styleClass="tarjeta-kpi" HBox.hgrow="ALWAYS">
+                    <padding><Insets bottom="14.0" left="16.0" right="16.0" top="14.0" /></padding>
+                    <Label styleClass="kpi-titulo" text="DENSIDAD DE PASILLO" />
+                    <Label fx:id="lblDensidadPasillo" styleClass="kpi-valor" text="Alta (82%)" />
+                    <Label styleClass="kpi-subtitulo" text="Riesgo de saturación vial" />
+                </VBox>
+
+                <VBox spacing="6.0" styleClass="tarjeta-kpi" HBox.hgrow="ALWAYS">
+                    <padding><Insets bottom="14.0" left="16.0" right="16.0" top="14.0" /></padding>
+                    <Label styleClass="kpi-titulo" text="TIEMPO ESPERA PROM." />
+                    <Label fx:id="lblTiempoEsperaPromedio" styleClass="kpi-valor" text="14.2 min" />
+                    <Label styleClass="kpi-subtitulo" text="En zona de parqueo" />
+                </VBox>
+
+                <VBox spacing="6.0" styleClass="tarjeta-kpi" HBox.hgrow="ALWAYS">
+                    <padding><Insets bottom="14.0" left="16.0" right="16.0" top="14.0" /></padding>
+                    <Label styleClass="kpi-titulo" text="BÚFERES ACTIVOS" />
+                    <Label fx:id="lblBuferesActivos" styleClass="kpi-valor" text="03 / 05" />
+                    <Label styleClass="kpi-subtitulo" text="Andenes bajo demanda" />
+                </VBox>
+            </HBox>
+
+            <VBox spacing="10.0" styleClass="panel-oscuro" VBox.vgrow="ALWAYS">
+                <padding><Insets bottom="16.0" left="16.0" right="16.0" top="16.0" /></padding>
+
+                <VBox spacing="2.0">
+                    <Label styleClass="panel-titulo" text="Cola de Unidades en Zona de Parqueo" />
+                    <Label styleClass="panel-descripcion" text="Haga clic sobre una fila para capturar el ID y configure el reencauzamiento de la flota." />
+                </VBox>
+
+                <TableView fx:id="tablaBusesParqueo" styleClass="tabla-bitacora" VBox.vgrow="ALWAYS">
+                    <columns>
+                        <TableColumn fx:id="colIdAutobus" minWidth="120.0" prefWidth="150.0" text="ID Autobús" />
+                        <TableColumn fx:id="colRamalAsociado" minWidth="150.0" prefWidth="180.0" text="Ramal Asociado" />
+                        <TableColumn fx:id="colTiempoEspera" minWidth="180.0" prefWidth="200.0" text="Tiempo de Espera Acumulado" />
+                    </columns>
+                    <columnResizePolicy>
+                        <TableView fx:constant="CONSTRAINED_RESIZE_POLICY" />
+                    </columnResizePolicy>
+                </TableView>
+            </VBox>
+        </VBox>
+
+        <!-- COLUMNA DERECHA: Panel de Control y Forzado (35% del Ancho) -->
+        <VBox maxWidth="400.0" minWidth="320.0" prefWidth="360.0" spacing="20.0" styleClass="panel-oscuro">
+            <padding><Insets bottom="20.0" left="20.0" right="20.0" top="20.0" /></padding>
+
+            <VBox spacing="4.0">
+                <Label styleClass="panel-titulo" text="Acción de Reasignación Manual" />
+                <Label styleClass="panel-descripcion" text="ADVERTENCIA: Esta acción altera las colas estocásticas futuras del motor de eventos concurrentes." wrapText="true" />
+            </VBox>
+
+            <VBox spacing="10.0" style="-fx-background-color: #0F0F14; -fx-background-radius: 8; -fx-padding: 14;">
+                <HBox alignment="CENTER_LEFT" spacing="8.0">
+                    <Label styleClass="kpi-titulo" text="UNIDAD BAJO CONTROL:" />
+                    <Label fx:id="lblBusSeleccionado" style="-fx-font-weight: bold; -fx-text-fill: #E4E4E9; -fx-font-size: 13px;" text="Ninguna" />
+                </HBox>
+                <HBox alignment="CENTER_LEFT" spacing="8.0">
+                    <Label styleClass="kpi-titulo" text="RAMAL DETECTADO:" />
+                    <Label fx:id="lblRamalSeleccionado" style="-fx-text-fill: #6E6E7A;" text="-" />
+                </HBox>
+            </VBox>
+
+            <VBox spacing="8.0" VBox.vgrow="ALWAYS">
+                <Label styleClass="etiqueta-checkpoint" text="Mapa Físico de Andenes Destino" />
+
+                <GridPane hgap="10.0" vgap="10.0" VBox.vgrow="NEVER">
+                    <columnConstraints>
+                        <ColumnConstraints hgrow="ALWAYS" percentWidth="50.0" />
+                        <ColumnConstraints hgrow="ALWAYS" percentWidth="50.0" />
+                    </columnConstraints>
+                    <rowConstraints>
+                        <RowConstraints minHeight="45.0" prefHeight="50.0" vgrow="ALWAYS" />
+                        <RowConstraints minHeight="45.0" prefHeight="50.0" vgrow="ALWAYS" />
+                        <RowConstraints minHeight="45.0" prefHeight="50.0" vgrow="ALWAYS" />
+                    </rowConstraints>
+
+                    <!-- Botones libres de amarre XML estático -->
+                    <ToggleButton fx:id="btnAndenIzq53D" maxHeight="Infinity" maxWidth="Infinity" styleClass="nav-item" text="Andén Izq. 53-D" GridPane.columnIndex="0" GridPane.rowIndex="0" />
+                    <ToggleButton fx:id="btnAndenDer53D" maxHeight="Infinity" maxWidth="Infinity" styleClass="nav-item" text="Andén Der. 53-D" GridPane.columnIndex="1" GridPane.rowIndex="0" />
+
+                    <ToggleButton fx:id="btnPosicion2A" maxHeight="Infinity" maxWidth="Infinity" styleClass="nav-item" text="Posición Tándem 2A" GridPane.columnIndex="0" GridPane.rowIndex="1" />
+                    <ToggleButton fx:id="btnPosicion2B" maxHeight="Infinity" maxWidth="Infinity" styleClass="nav-item" text="Posición Tándem 2B" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+
+                    <ToggleButton fx:id="btnAndenExclusivo53A" maxHeight="Infinity" maxWidth="Infinity" styleClass="nav-item" text="Andén Exclusivo 53-A" GridPane.columnIndex="0" GridPane.columnSpan="2" GridPane.rowIndex="2" />
+                </GridPane>
+            </VBox>
+
+            <VBox alignment="BOTTOM_CENTER" spacing="12.0">
+                <Region VBox.vgrow="ALWAYS" />
+                <Label fx:id="lblStatusReasignacion" styleClass="leyenda-texto" wrapText="true" />
+                <Button fx:id="btnEjecutarReasignacion" maxWidth="Infinity" onAction="#ejecutarReasignacionManual" styleClass="boton-accion-critica" text="Forzar Despacho Inmediato" />
+            </VBox>
+        </VBox>
+    </HBox>
+</AnchorPane>

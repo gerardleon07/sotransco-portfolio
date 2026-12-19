@@ -1,0 +1,9 @@
+mensajeId,dispositivoId,canal,uidTag,idLector,instante,tipo,recorridoId,fase
+tesis-001,simulador-tesis,tesis-2026,TAG-TEST-E01,1,2026-11-03T06:00:00Z,LLEGADA_SISTEMA,recorrido-001,
+tesis-002,simulador-tesis,tesis-2026,TAG-TEST-E01,1,2026-11-03T06:00:30Z,INICIO_ESPERA,recorrido-001,
+tesis-003,simulador-tesis,tesis-2026,TAG-TEST-E01,1,2026-11-03T06:02:30Z,FIN_ESPERA,recorrido-001,
+tesis-004,simulador-tesis,tesis-2026,TAG-TEST-E01,1,2026-11-03T06:02:30Z,ENTRADA_POSICION,recorrido-001,
+tesis-005,simulador-tesis,tesis-2026,TAG-TEST-E01,1,2026-11-03T06:03:00Z,INICIO_SERVICIO,recorrido-001,ABORDAJE
+tesis-006,simulador-tesis,tesis-2026,TAG-TEST-E01,1,2026-11-03T06:08:00Z,FIN_SERVICIO,recorrido-001,ABORDAJE
+tesis-007,simulador-tesis,tesis-2026,TAG-TEST-E01,1,2026-11-03T06:08:30Z,SALIDA_POSICION,recorrido-001,
+tesis-008,simulador-tesis,tesis-2026,TAG-TEST-E01,1,2026-11-03T06:10:00Z,SALIDA_SISTEMA,recorrido-001,

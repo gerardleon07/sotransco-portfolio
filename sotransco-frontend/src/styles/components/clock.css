@@ -1,0 +1,78 @@
+/* Animated clock with individual digit flip transition */
+
+.clock {
+  display: flex;
+  align-items: center;
+  gap: 0.15em;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  font-weight: 400;
+  letter-spacing: -0.013em;
+  color: var(--text-muted);
+  padding: 0.15rem 0.5rem;
+  border-radius: 6px;
+  border: 1px solid var(--border-color);
+  background-color: var(--background);
+  transition: background-color 150ms var(--ease-nav-menu),
+              color 150ms var(--ease-nav-menu),
+              border-color 150ms var(--ease-nav-menu);
+}
+
+.clock .hours,
+.clock .minutes,
+.clock .seconds {
+  display: flex;
+  gap: 1px;
+}
+
+.clock .first,
+.clock .second {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 0.6em;
+  height: 1.2em;
+  overflow: hidden;
+}
+
+.clock .number {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+  animation: digit-in 0.3s var(--ease-nav-menu) both;
+}
+
+.clock .second.infinite .number {
+  animation: digit-in 0.35s var(--ease-nav-menu) both;
+}
+
+.clock .tick {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 0.1em;
+  opacity: 0.7;
+  animation: tick-pulse 1s steps(1) infinite;
+}
+
+@keyframes digit-in {
+  0% {
+    opacity: 0;
+    transform: translateY(-0.3em);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes tick-pulse {
+  0%, 50% {
+    opacity: 0.7;
+  }
+  51%, 100% {
+    opacity: 0.2;
+  }
+}

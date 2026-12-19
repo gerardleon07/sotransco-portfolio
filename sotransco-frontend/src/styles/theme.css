@@ -1,0 +1,143 @@
+/* SOTRANSCO: estructura de DESIGN.md adaptada a la marca roja y blanca. */
+@theme {
+  --ease-nav-menu: cubic-bezier(0.2, 0.9, 0.3, 1);
+  --font-sans: 'Inter Variable', 'Inter', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: 'Berkeley Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --font-weight-medium: 510;
+  --font-weight-semibold: 590;
+  --font-weight-bold: 590;
+  --font-weight-extrabold: 590;
+  --radius-lg: 6px;
+  --radius-xl: 12px;
+  --radius-2xl: 12px;
+  --radius-3xl: 12px;
+  --color-brand: var(--brand-accent);
+  --color-brand-red: var(--brand-accent);
+  --color-sotransco-red: var(--brand-accent);
+  --color-login-accent: var(--brand-accent);
+  --color-login-accent-hover: var(--brand-hover);
+  --color-login-accent-active: var(--brand-active);
+  --color-login-accent-disabled: var(--brand-disabled);
+  --color-login-on-accent: #ffffff;
+}
+
+/* Las utilidades consultan el tema del elemento donde se utilizan. */
+@theme inline {
+  --color-login-ground: var(--background);
+  --color-login-surface: var(--card-bg);
+  --color-login-ink: var(--text-main);
+  --color-login-muted: var(--text-muted);
+  --color-login-border: var(--border-color);
+  --color-login-control-border: var(--control-border);
+  --color-login-error: var(--error-text);
+  --color-login-error-surface: var(--error-bg);
+  --color-login-error-border: var(--error-border);
+  --color-login-focus: var(--focus-color);
+  --color-background: var(--background);
+  --color-main: var(--text-main);
+  --color-border: var(--border-color);
+  --color-card: var(--card-bg);
+  --color-muted: var(--text-muted);
+  --color-subtle: var(--surface-subtle);
+  --color-surface-hover: var(--surface-hover);
+  --color-selected: var(--selected-bg);
+  --color-control: var(--control-border);
+  --color-focus: var(--focus-color);
+  --color-negative: var(--error-text);
+  --color-negative-soft: var(--error-bg);
+  --color-negative-border: var(--error-border);
+  --color-positive: var(--positive-text);
+  --color-positive-soft: var(--positive-bg);
+  --color-positive-border: var(--positive-border);
+  --color-warning: var(--warning-text);
+  --color-warning-soft: var(--warning-bg);
+  --color-warning-border: var(--warning-border);
+  --color-info: var(--info-text);
+  --color-info-soft: var(--info-bg);
+  --color-info-border: var(--info-border);
+  --color-state-violet: var(--violet-text);
+  --color-state-violet-soft: var(--violet-bg);
+  --color-on-brand: var(--color-login-on-accent);
+  --color-action: var(--action-bg);
+  --color-on-action: var(--action-text);
+  --color-sotransco-dark: var(--background);
+  --color-sotransco-panel: var(--card-bg);
+  --color-sotransco-border: var(--border-color);
+}
+
+@layer base {
+  :root,
+  .light {
+    color-scheme: light;
+    --brand-accent: #a12632;
+    --brand-hover: #8c202b;
+    --brand-active: #751b24;
+    --brand-disabled: #926b70;
+    --background: #f6f6f7;
+    --text-main: #23252a;
+    --border-color: #dedee2;
+    --card-bg: #ffffff;
+    --text-muted: #62666d;
+    --control-border: #8a8f98;
+    --focus-color: #a12632;
+    --error-text: #9b2735;
+    --error-bg: #fbf0f1;
+    --error-border: #d9a4ab;
+    --surface-subtle: #f0f0f2;
+    --surface-hover: #e9e9ec;
+    --selected-bg: #f5e9eb;
+    --action-bg: var(--brand-accent);
+    --action-text: #ffffff;
+    --positive-text: #3e6353;
+    --positive-bg: #eff4f1;
+    --positive-border: #a6bcb0;
+    --warning-text: #74603d;
+    --warning-bg: #f7f3eb;
+    --warning-border: #c6b791;
+    --info-text: #535d6b;
+    --info-bg: #f0f1f4;
+    --info-border: #b5bbc4;
+    --violet-text: #665c78;
+    --violet-bg: #f3f0f6;
+    --violet-border: #bcb1cc;
+    --contrast-border: #62666d;
+    --contrast-text: #23252a;
+  }
+
+  .dark {
+    color-scheme: dark;
+    --brand-accent: #b94350;
+    --brand-hover: #c54c59;
+    --brand-active: #a93744;
+    --brand-disabled: #70454a;
+    --background: #08090a;
+    --text-main: #e5e5e6;
+    --border-color: #23252a;
+    --card-bg: #0f1011;
+    --text-muted: #8a8f98;
+    --control-border: #62666d;
+    --focus-color: #e19aa2;
+    --error-text: #e8a4ac;
+    --error-bg: #27171b;
+    --error-border: #75414a;
+    --surface-subtle: #161718;
+    --surface-hover: #23252a;
+    --selected-bg: #28191d;
+    --action-bg: var(--brand-accent);
+    --action-text: #ffffff;
+    --positive-text: #adc5b7;
+    --positive-bg: #17211c;
+    --positive-border: #3f584b;
+    --warning-text: #cebd9c;
+    --warning-bg: #242019;
+    --warning-border: #65583d;
+    --info-text: #b0bac8;
+    --info-bg: #191d23;
+    --info-border: #424b59;
+    --violet-text: #bfb1d3;
+    --violet-bg: #211c28;
+    --violet-border: #544660;
+    --contrast-border: #8a8f98;
+    --contrast-text: #e5e5e6;
+  }
+}

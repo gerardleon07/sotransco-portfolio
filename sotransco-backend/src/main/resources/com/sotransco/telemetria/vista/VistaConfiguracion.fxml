@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox spacing="24" xmlns="http://javafx.com" xmlns:fx="http://javafx.com" fx:controller="com.sotransco.telemetria.controlador.ConfiguracionController">
+    <padding>
+        <Insets bottom="30" left="30" right="30" top="20" />
+    </padding>
+
+    <!-- Encabezado del Módulo -->
+    <VBox spacing="4">
+        <Label styleClass="panel-titulo" text="Configuración del Gemelo Digital" style="-fx-font-size: 16px;" />
+        <Label styleClass="panel-descripcion" text="Ajuste de variables globales de infraestructura y límites del simulador." />
+    </VBox>
+
+    <!-- Formulario de Parámetros de Simulación en Bloque Limpio -->
+    <VBox spacing="16" maxWidth="500.0" styleClass="panel-oscuro">
+        <padding>
+            <Insets bottom="20" left="20" right="20" top="20" />
+        </padding>
+
+        <VBox spacing="6">
+            <Label styleClass="etiqueta-checkpoint" text="Capacidad en Zona de Parqueo Compartida" />
+            <TextField fx:id="txtCapacidadParqueo" styleClass="campo-busqueda" prefWidth="460.0" />
+            <Label styleClass="panel-descripcion" text="Límite máximo de unidades estacionadas en las rutas 53-A / 53-J / 53-E." />
+        </VBox>
+
+        <VBox spacing="6">
+            <Label styleClass="etiqueta-checkpoint" text="Intervalo de Escaneo de Checkpoints RFID (segundos)" />
+            <TextField fx:id="txtTiempoPasoCheckpoint" styleClass="campo-busqueda" prefWidth="460.0" />
+            <Label styleClass="panel-descripcion" text="Frecuencia con la que el MotorSED lee los búferes concurrentes de los sensores." />
+        </VBox>
+
+        <HBox alignment="CENTER_LEFT" spacing="16">
+            <VBox.margin>
+                <Insets top="10" />
+            </VBox.margin>
+            <!-- Botón de Simulación reutilizado para guardar (verde-oscuro formal) -->
+            <Button onAction="#guardarConfiguracion" styleClass="boton-simulacion" text="Guardar Cambios" />
+            <Label fx:id="lblStatusGuardado" styleClass="leyenda-texto" />
+        </HBox>
+    </VBox>
+</VBox>

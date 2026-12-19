@@ -1,0 +1,144 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import java.net.URL?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.RowConstraints?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+
+<AnchorPane styleClass="contenido" xmlns="http://javafx.com" xmlns:fx="http://javafx.com" fx:controller="com.sotransco.telemetria.controlador.ReportesController">
+
+    <stylesheets>
+        <URL value="@sotransco-style.css" />
+    </stylesheets>
+
+    <!-- Usamos un StackPane como raíz para poder encimar la capa modal flotante -->
+    <StackPane AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
+
+        <!-- CAPA INFERIOR: El Dashboard de Tarjetas Principal -->
+        <VBox spacing="20.0">
+            <padding><Insets bottom="20.0" left="20.0" right="20.0" top="20.0" /></padding>
+
+            <VBox spacing="4.0">
+                <Label styleClass="panel-titulo" text="Suite de Optimización y Análisis Estadístico" />
+                <Label styleClass="panel-descripcion" text="Monitoreo de viabilidad de Theory of Queues (Teoría de Colas) e Itinerarios stocásticos de la terminal." />
+            </VBox>
+
+            <GridPane hgap="15.0" vgap="15.0" VBox.vgrow="ALWAYS">
+                <columnConstraints>
+                    <ColumnConstraints hgrow="ALWAYS" percentWidth="33.3" />
+                    <ColumnConstraints hgrow="ALWAYS" percentWidth="33.3" />
+                    <ColumnConstraints hgrow="ALWAYS" percentWidth="33.3" />
+                </columnConstraints>
+                <rowConstraints>
+                    <RowConstraints minHeight="120.0" prefHeight="140.0" vgrow="ALWAYS" />
+                    <RowConstraints minHeight="120.0" prefHeight="140.0" vgrow="ALWAYS" />
+                </rowConstraints>
+
+                <VBox fx:id="card53A" onMouseClicked="#abrirModal53A" styleClass="tarjeta-kpi" GridPane.columnIndex="0" GridPane.rowIndex="0">
+                    <padding><Insets bottom="16.0" left="16.0" right="16.0" top="16.0" /></padding>
+                    <Label styleClass="kpi-titulo" text="RAMAL 53-A (EXCLUSIVO)" />
+                    <Label fx:id="lblLambda53A" styleClass="kpi-valor" text="λ: 0.0 u/m" />
+                    <Label styleClass="kpi-subtitulo" text="Estado: Inicializando. Clic para ver variabilidad." />
+                </VBox>
+
+                <VBox fx:id="card53D" onMouseClicked="#abrirModal53D" styleClass="tarjeta-kpi" GridPane.columnIndex="1" GridPane.rowIndex="0">
+                    <padding><Insets bottom="16.0" left="16.0" right="16.0" top="16.0" /></padding>
+                    <Label styleClass="kpi-titulo" text="RAMAL 53-D (BAHÍAS DUALES)" />
+                    <Label fx:id="lblLambda53D" styleClass="kpi-valor" text="λ: 0.0 u/m" />
+                    <Label styleClass="kpi-subtitulo" text="Estado: Inicializando. Clic para auditoría." />
+                </VBox>
+
+                <VBox fx:id="card53E" onMouseClicked="#abrirModal53E" styleClass="tarjeta-kpi" GridPane.columnIndex="2" GridPane.rowIndex="0">
+                    <padding><Insets bottom="16.0" left="16.0" right="16.0" top="16.0" /></padding>
+                    <Label styleClass="kpi-titulo" text="RAMAL 53-E (TÁNDEM POSICIÓN B)" />
+                    <Label fx:id="lblLambda53E" styleClass="kpi-valor" text="λ: 0.0 u/m" />
+                    <Label styleClass="kpi-subtitulo" text="Estado: Inicializando. Clic para contraflujo." />
+                </VBox>
+
+                <VBox fx:id="card53G" onMouseClicked="#abrirModal53G" styleClass="tarjeta-kpi" GridPane.columnIndex="0" GridPane.rowIndex="1">
+                    <padding><Insets bottom="16.0" left="16.0" right="16.0" top="16.0" /></padding>
+                    <Label styleClass="kpi-titulo" text="RAMAL 53-G (TÁNDEM POSICIÓN A)" />
+                    <Label fx:id="lblLambda53G" styleClass="kpi-valor" text="λ: 0.0 u/m" />
+                    <Label styleClass="kpi-subtitulo" text="Estado: Inicializando. Clic para tiempos netos." />
+                </VBox>
+
+                <VBox fx:id="card53J" onMouseClicked="#abrirModal53J" styleClass="tarjeta-kpi" GridPane.columnIndex="1" GridPane.rowIndex="1">
+                    <padding><Insets bottom="16.0" left="16.0" right="16.0" top="16.0" /></padding>
+                    <Label styleClass="kpi-titulo" text="RAMAL 53-J (REVERSA CRÍTICA)" />
+                    <Label fx:id="lblLambda53J" styleClass="kpi-valor" text="λ: 0.0 u/m" />
+                    <Label styleClass="kpi-subtitulo" text="Estado: Inicializando. Clic para penalizaciones." />
+                </VBox>
+
+                <VBox fx:id="cardVial" onMouseClicked="#abrirModalVial" styleClass="tarjeta-kpi, tarjeta-kpi-critica" GridPane.columnIndex="2" GridPane.rowIndex="1">
+                    <padding><Insets bottom="16.0" left="16.0" right="16.0" top="16.0" /></padding>
+                    <Label styleClass="kpi-titulo-critico" text="INTERFAZ VIAL (53-C / 53-K)" />
+                    <Label fx:id="lblObstruccionVial" styleClass="kpi-valor-critico" text="Obstrucción: 0.0%" />
+                    <Label styleClass="kpi-subtitulo-critico" text="Clic para ver factor de vulnerabilidad." />
+                </VBox>
+            </GridPane>
+        </VBox>
+
+        <!-- 🔥 CAPA SUPERIOR: El Panel Modal Flotante (Estrategia B) -->
+        <!-- Usa un fondo oscuro semitransparente para simular el efecto de superposición web -->
+        <!-- 🔥 CAPA SUPERIOR TOTALMENTE RESPONSIVA Y BASADA EN PORCENTAJES (Estrategia B) -->
+        <!-- El fondo cubre el 100% de la pantalla (Overlay) para centrar la atención del despachador -->
+        <VBox fx:id="panelModalContenedor" alignment="CENTER" style="-fx-background-color: rgba(11, 11, 16, 0.85);" visible="false">
+
+            <!-- La ventana modal se auto-ajusta dinámicamente ocupando un tamaño relativo del lienzo -->
+            <VBox fx:id="ventanaModalCuerpo" styleClass="panel-oscuro" style="-fx-effect: dropshadow(gaussian, rgba(0,0,0,0.7), 25, 0, 0, 8);" VBox.vgrow="NEVER">
+                <padding><Insets bottom="24.0" left="24.0" right="24.0" top="24.0" /></padding>
+
+                <!-- Cabecera del Modal con la "X" de Cierre en la esquina superior derecha -->
+                <HBox alignment="CENTER_LEFT" spacing="10.0">
+                    <VBox spacing="4.0" HBox.hgrow="ALWAYS">
+                        <Label fx:id="lblModalTituloRamal" styleClass="panel-titulo" text="Auditoría Estocástica de Ramal" />
+                        <Label styleClass="panel-descripcion" text="Cálculo descriptivo en tiempo real de rendimiento de itinerarios." />
+                    </VBox>
+                    <!-- Botón "X" Claro y Visible -->
+                    <Button onAction="#cerrarModalFlotante" styleClass="boton-toggle-sidebar" style="-fx-font-weight: bold; -fx-font-size: 14px; -fx-padding: 4 10 4 10; -fx-background-radius: 6;" text="✕" />
+                </HBox>
+
+                <!-- Cuerpo Analítico Descriptivo (Teoría de Colas) -->
+                <VBox spacing="12.0">
+                    <VBox.margin><Insets top="16.0" bottom="16.0" /></VBox.margin>
+                    <VBox spacing="10.0" style="-fx-background-color: #0F0F14; -fx-background-radius: 8; -fx-padding: 16;">
+                        <HBox alignment="CENTER_LEFT" spacing="12.0">
+                            <Label styleClass="kpi-titulo" text="TASA DE LLEGADA (λ):" />
+                            <Label fx:id="lblModalTasaLambda" style="-fx-text-fill: #E4E4E9; -fx-font-weight: bold;" text="0.0 u/m" />
+                        </HBox>
+                        <HBox alignment="CENTER_LEFT" spacing="12.0">
+                            <Label styleClass="kpi-titulo" text="TASA DE SERVICIO (μ):" />
+                            <Label fx:id="lblModalTasaMu" style="-fx-text-fill: #E4E4E9; -fx-font-weight: bold;" text="0.0 u/m" />
+                        </HBox>
+                        <HBox alignment="CENTER_LEFT" spacing="12.0">
+                            <Label styleClass="kpi-titulo" text="VARIANZA MUESTRAL (s²):" />
+                            <Label fx:id="lblModalVarianza" style="-fx-text-fill: #FF8A80;" text="0.0" />
+                        </HBox>
+                        <HBox alignment="CENTER_LEFT" spacing="12.0">
+                            <Label styleClass="kpi-titulo" text="DESVIACIÓN ESTÁNDAR (σ):" />
+                            <Label fx:id="lblModalDesviacion" style="-fx-text-fill: #7C93FF; -fx-font-weight: bold;" text="0.0 min" />
+                        </HBox>
+                    </VBox>
+
+                    <VBox spacing="6.0">
+                        <Label styleClass="kpi-titulo" text="DIAGNÓSTICO METODOLÓGICO DE VIABILIDAD Semáforo:" />
+                        <Label fx:id="lblModalDiagnosticoTesis" styleClass="panel-descripcion" style="-fx-text-fill: #B4B4C0;" text="Cargando análisis estocástico..." wrapText="true" />
+                    </VBox>
+                </VBox>
+
+                <!-- Pie del Modal con el Botón de Cierre Secundario -->
+                <HBox alignment="CENTER_RIGHT" spacing="10.0">
+                    <Button fx:id="btnCerrarModalFoco" onAction="#cerrarModalFlotante" styleClass="boton-toggle-sidebar" style="-fx-padding: 8 16 8 16; -fx-font-size: 12px;" text="Entendido" />
+                </HBox>
+            </VBox>
+        </VBox>
+    </StackPane>
+</AnchorPane>
+

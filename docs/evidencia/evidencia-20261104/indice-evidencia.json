@@ -1,0 +1,32 @@
+{
+  "fecha_generacion": "2026-11-04",
+  "origen": "sintetico",
+  "archivos": [
+    "eventos.jsonl",
+    "calculo-independiente.json",
+    "recepcion.txt",
+    "resultado-experimento.json"
+  ],
+  "verificaciones": {
+    "backend_tests": "PASAR",
+    "frontend_build": "PASAR",
+    "http_health": "PASAR",
+    "rfid_replay": "PASAR_RECEPCION_SINTETICA",
+    "laboratorio": "PASAR_CASO_COMPLETO"
+  },
+  "resultado_clave": {
+    "llegadas": 1,
+    "despachos": 1,
+    "abiertos": 0,
+    "esperaMediaCompletos": 0.0,
+    "retrasoMedioSalida": 0.0,
+    "retrasoMaximoSalida": 0.0,
+    "permanenciaMediaCompletos": 15.0,
+    "maxColaTotal": 0
+  },
+  "limitaciones": [
+    "La inyección RFID de prueba no se aplicó a un autobús porque el caso no incluyó un catálogo operativo registrado; se conserva como evidencia de recepción HTTP, no de reconstrucción histórica.",
+    "El experimento de laboratorio sí completó un viaje y produjo métricas reproducibles.",
+    "Los datos son sintéticos y no validan el modelo contra la operación real."
+  ]
+}

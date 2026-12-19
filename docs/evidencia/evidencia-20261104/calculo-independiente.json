@@ -1,0 +1,10 @@
+{
+  "origen": "sintetico",
+  "eventos": 8,
+  "recorrido": "evidencia-20261104-recorrido-001",
+  "espera_min": 2.0,
+  "servicio_min": 5.0,
+  "permanencia_min": 10.0,
+  "visita_posicion_min": 6.0,
+  "nota": "Valores derivados de las diferencias entre timestamps del escenario; no son salida del backend."
+}

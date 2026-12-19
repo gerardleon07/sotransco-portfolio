@@ -1,0 +1,8 @@
+1/8 evidencia-20261104-tesis-001 -> HTTP 200 aplicada=False duplicado=False
+2/8 evidencia-20261104-tesis-002 -> HTTP 200 aplicada=False duplicado=False
+3/8 evidencia-20261104-tesis-003 -> HTTP 200 aplicada=False duplicado=False
+4/8 evidencia-20261104-tesis-004 -> HTTP 200 aplicada=False duplicado=False
+5/8 evidencia-20261104-tesis-005 -> HTTP 200 aplicada=False duplicado=False
+6/8 evidencia-20261104-tesis-006 -> HTTP 200 aplicada=False duplicado=False
+7/8 evidencia-20261104-tesis-007 -> HTTP 200 aplicada=False duplicado=False
+8/8 evidencia-20261104-tesis-008 -> HTTP 200 aplicada=False duplicado=False

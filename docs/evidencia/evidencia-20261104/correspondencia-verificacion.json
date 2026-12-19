@@ -1,0 +1,52 @@
+{
+  "identidadSoftware": {
+    "rama": "historico-simulador-recomendaciones",
+    "commit": "7ea024fa0f625ed584b7ed0f6d1692a44b264919",
+    "backend": "Spring Boot 3.3.4 / Java 21 declarado en pom.xml",
+    "frontend": "React 19.2.8 / Vite 8.3.4"
+  },
+  "condiciones": {
+    "datos": "Sintéticos",
+    "zonaHoraria": "UTC en eventos JSONL; el laboratorio usa minutos relativos",
+    "persistencia": "SQLite temporal aislado",
+    "autenticacion": "Credenciales temporales de ejecución; no se incluyen en este paquete",
+    "casoLaboratorio": {
+      "ramal": "RUTA_53D",
+      "posicion": "53D-I",
+      "capacidad": 1,
+      "horizonteMin": 60,
+      "salidaProgramadaMin": 15,
+      "llegadaMin": 0,
+      "desembarqueMin": 2,
+      "abordajeMin": 5,
+      "intercambioMin": 1
+    }
+  },
+  "correspondencia": {
+    "estado": "PARCIAL_NO_END_TO_END",
+    "replayRfid": {
+      "recorridoId": "evidencia-20261104-recorrido-001",
+      "eventos": 8,
+      "permanenciaEsperadaMin": 10,
+      "esperaEsperadaMin": 2,
+      "servicioEsperadoMin": 5,
+      "visitaPosicionEsperadaMin": 6,
+      "resultado": "Recepción HTTP comprobada; no aplicada a un autobús de catálogo"
+    },
+    "laboratorio": {
+      "viajeId": "viaje-evidencia-001",
+      "transformacion": "Caso independiente construido con minutos relativos y salida programada explícita",
+      "permanenciaEsperadaMin": 15,
+      "retrasoEsperadoMin": 0,
+      "resultado": "1 llegada, 1 despacho, 0 abiertos, permanencia 15 min, retraso 0, utilización 11.67%"
+    }
+  },
+  "criterios": [
+    "La permanencia RFID se calcula como SALIDA_SISTEMA menos LLEGADA_SISTEMA.",
+    "La espera RFID se calcula como FIN_ESPERA menos INICIO_ESPERA.",
+    "El servicio RFID se calcula como FIN_SERVICIO menos INICIO_SERVICIO.",
+    "La permanencia del laboratorio se calcula como salidaReal menos llegada.",
+    "El retraso del laboratorio se calcula como max(0, salidaReal menos salidaProgramada).",
+    "La coincidencia entre replay y laboratorio no se afirma: son entradas distintas y debe realizarse otro caso para probar el flujo end-to-end."
+  ]
+}

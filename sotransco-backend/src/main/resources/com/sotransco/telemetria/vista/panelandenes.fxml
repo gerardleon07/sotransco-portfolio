@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.RowConstraints?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+
+<!--
+  SOTRANSCO - Esquema de Infraestructura Modular
+  Cableado directo con PanelAndenesController.java
+  Controla de forma independiente la lógica visual de los Checkpoints RFID
+-->
+<StackPane fx:id="raizPanelAndenes" styleClass="esquema-pane" xmlns="http://javafx.com" xmlns:fx="http://javafx.com" fx:controller="com.sotransco.telemetria.controlador.PanelAndenesController">
+
+    <GridPane fx:id="gridEsquema" hgap="12" vgap="12">
+        <padding>
+            <Insets bottom="14" left="14" right="14" top="14" />
+        </padding>
+        <columnConstraints>
+            <ColumnConstraints hgrow="ALWAYS" percentWidth="33.33" />
+            <ColumnConstraints hgrow="ALWAYS" percentWidth="33.33" />
+            <ColumnConstraints hgrow="ALWAYS" percentWidth="33.34" />
+        </columnConstraints>
+        <rowConstraints>
+            <RowConstraints percentHeight="50" vgrow="ALWAYS" />
+            <RowConstraints percentHeight="50" vgrow="ALWAYS" />
+        </rowConstraints>
+
+        <!-- Ramal 53-D: Dos bahías físicas individuales -->
+        <StackPane styleClass="checkpoint" GridPane.columnIndex="0" GridPane.rowIndex="0">
+            <VBox alignment="CENTER" spacing="4">
+                <Label styleClass="etiqueta-checkpoint-nombre" text="ANDÉN IZQ. 53-D" />
+                <Label fx:id="labelAndenIzquierdoD" styleClass="etiqueta-checkpoint-estado" text="LIBRE" />
+            </VBox>
+        </StackPane>
+
+        <StackPane styleClass="checkpoint" GridPane.columnIndex="1" GridPane.rowIndex="0">
+            <VBox alignment="CENTER" spacing="4">
+                <Label styleClass="etiqueta-checkpoint-nombre" text="ANDÉN DER. 53-D" />
+                <Label fx:id="labelAndenDerechoD" styleClass="etiqueta-checkpoint-estado" text="LIBRE" />
+            </VBox>
+        </StackPane>
+
+        <!-- Andén exclusivo 53-A -->
+        <StackPane styleClass="checkpoint" GridPane.columnIndex="2" GridPane.rowIndex="0">
+            <VBox alignment="CENTER" spacing="4">
+                <Label styleClass="etiqueta-checkpoint-nombre" text="ANDÉN EXCLUSIVO 53-A" />
+                <Label fx:id="labelAndenExclusivo53A" styleClass="etiqueta-checkpoint-estado" text="LIBRE" />
+            </VBox>
+        </StackPane>
+
+        <!-- Andén Central en Tándem: Posiciones 2A y 2B -->
+        <StackPane styleClass="checkpoint" GridPane.columnIndex="0" GridPane.rowIndex="1">
+            <VBox alignment="CENTER" spacing="4">
+                <Label styleClass="etiqueta-checkpoint-nombre" text="POSICIÓN DELANTERA 2A" />
+                <Label fx:id="labelPosicion2A" styleClass="etiqueta-checkpoint-estado" text="LIBRE" />
+            </VBox>
+        </StackPane>
+
+        <StackPane styleClass="checkpoint" GridPane.columnIndex="1" GridPane.rowIndex="1">
+            <VBox alignment="CENTER" spacing="4">
+                <Label styleClass="etiqueta-checkpoint-nombre" text="POSICIÓN TRASERA 2B" />
+                <Label fx:id="labelPosicion2B" styleClass="etiqueta-checkpoint-estado" text="LIBRE" />
+            </VBox>
+        </StackPane>
+    </GridPane>
+</StackPane>

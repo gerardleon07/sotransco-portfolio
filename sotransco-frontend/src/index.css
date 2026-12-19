@@ -1,0 +1,18 @@
+@import "tailwindcss";
+
+/* @theme de marca, variables semánticas claro/oscuro y reglas del documento. */
+@import "./styles/theme.css";
+@import "./styles/base.css";
+
+/* Componentes dentro de la capa components existente. */
+@import "./styles/components/login.css";
+@import "./styles/components/telemetria.css";
+@import "./styles/components/clock.css";
+
+/* Se conserva el orden y la prioridad sin capas de las pantallas actuales. */
+@import "./styles/features/metricas.css";
+@import "./styles/features/laboratorio.css";
+@import "./styles/features/operacion.css";
+@import "./styles/features/settings.css";
+
+@import "./styles/components/navigation.css";

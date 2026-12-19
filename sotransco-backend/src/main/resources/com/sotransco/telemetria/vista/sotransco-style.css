@@ -1,0 +1,414 @@
+/*
+ * SOTRANSCO - Gemelo Digital Operativo
+ * Tema SaaS oscuro
+ * Rojo (color-critical) = EXCLUSIVO para estado crítico real (nunca decorativo)
+ * Verde (color-free) = Libre/Disponible | Azul índigo (brand-accent) = acento de interacción/UI (no es un estado)
+ *
+ * Paleta centralizada como looked-up colors de JavaFX. NOTA TÉCNICA: JavaFX no
+ * tiene pseudo-selector ":root" (eso es CSS web); el nodo raíz de la Scene
+ * recibe automáticamente la styleClass "root", por eso el selector real es
+ * ".root". Los tokens de abajo se definen sin prefijo -fx- (igual que en la
+ * guía oficial de JavaFX CSS) y se consumen por nombre directo, sin var().
+ */
+
+.root {
+    bg-main: #0B0B10;
+    bg-sidebar: #121218;
+    bg-panel: #15151D;
+    bg-console: #0F0F14;
+    border-color: #22222C;
+    brand-accent: #4F6CFF;
+
+    color-free: #43A047;
+    color-free-dark: #2E7D32;
+
+    color-occupied: #4A4A57;
+
+    color-critical: #D32F2F;
+    color-critical-dark: #8B0000;
+
+    text-main: #E4E4E9;
+    text-muted: #6E6E7A;
+}
+
+/* Dashboard raíz: aplicar en la propiedad Style Class del nodo raíz (HBox app-root) */
+.app-root {
+    -fx-background-color: bg-main;
+    -fx-font-family: "Segoe UI", "San Francisco", sans-serif;
+}
+
+/* ===================== SIDEBAR ===================== */
+
+/* Sidebar principal: aplicar al VBox lateral (fx:id="panelSidebar") */
+.sidebar {
+    -fx-background-color: bg-sidebar;
+    -fx-border-color: transparent #1E1E27 transparent transparent; /* variante de borde específica del sidebar, no coincide con border-color */
+    -fx-border-width: 0 1 0 0;
+}
+
+.sidebar-brand { -fx-padding: 0 0 4 4; }
+
+.brand-mark {
+    -fx-min-width: 28; -fx-min-height: 28;
+    -fx-max-width: 28; -fx-max-height: 28;
+    -fx-background-color: linear-gradient(to bottom right, brand-accent, #8A4FFF); /* #8A4FFF: solo el segundo tono del degradado, no es un token base */
+    -fx-background-radius: 8;
+}
+
+.brand-texto {
+    -fx-font-size: 16px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #F5F5F7; /* blanco cálido de encabezado, distinto de text-main */
+    -fx-letter-spacing: 0.5px;
+}
+
+.sidebar-seccion {
+    -fx-font-size: 10.5px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #55555F; /* gris de rótulo de sección, distinto de text-muted */
+    -fx-padding: 4 0 4 8;
+    -fx-letter-spacing: 1px;
+}
+
+/* Elemento de navegación: aplicar a los botones del sidebar */
+.nav-item {
+    -fx-background-color: transparent;
+    -fx-text-fill: #B4B4C0;
+    -fx-font-size: 12.5px;
+    -fx-alignment: CENTER_LEFT;
+    -fx-padding: 10 12 10 12;
+    -fx-background-radius: 8;
+    -fx-cursor: hand;
+    -fx-wrap-text: true;
+    -fx-min-height: 38;
+    -fx-text-overrun: clip;
+}
+.nav-item:hover { -fx-background-color: #1A1A22; -fx-text-fill: #F5F5F7; }
+
+.boton-toggle-sidebar {
+    -fx-background-color: #1A1A22;
+    -fx-text-fill: #B4B4C0;
+    -fx-background-radius: 6;
+    -fx-padding: 4 8 4 8;
+    -fx-font-size: 11px;
+    -fx-cursor: hand;
+}
+.boton-toggle-sidebar:hover { -fx-background-color: #24242E; -fx-text-fill: #F5F5F7; }
+
+.nav-item-activo {
+    -fx-background-color: #1A1E33;
+    -fx-text-fill: #7C93FF;
+    -fx-font-weight: bold;
+}
+.nav-item-activo:hover { -fx-background-color: #1A1E33; }
+
+.nav-item:selected {
+    -fx-background-color: #1A1E33;   /* Fondo azul oscuro de control activo */
+    -fx-text-fill: #7C93FF;          /* Texto azul brillante */
+    -fx-border-color: #4F6CFF;       /* Borde con el color de acento de marca */
+    -fx-border-width: 1;
+    -fx-border-radius: 8;
+}
+
+.nav-item:pressed {
+    -fx-background-color: #24242E;
+    -fx-text-fill: white;
+}
+
+.tarjeta-turno {
+    -fx-background-color: #191922;
+    -fx-background-radius: 10;
+}
+.turno-titulo { -fx-font-size: 12px; -fx-font-weight: bold; -fx-text-fill: #F5F5F7; }
+.turno-subtitulo { -fx-font-size: 11px; -fx-text-fill: text-muted; }
+
+/* ===================== CONTENIDO / TOPBAR ===================== */
+
+.contenido { -fx-background-color: bg-main; }
+
+.campo-busqueda {
+    -fx-background-color: #16161E;
+    -fx-text-fill: text-main;
+    -fx-prompt-text-fill: #5C5C68;
+    -fx-background-radius: 8;
+    -fx-padding: 9 14 9 14;
+    -fx-border-color: #24242E;
+    -fx-border-radius: 8;
+}
+
+.indicador-conexion {
+    -fx-padding: 6 12 6 12;
+    -fx-background-color: #16161E;
+    -fx-background-radius: 8;
+}
+.texto-conexion { -fx-font-size: 11.5px; -fx-text-fill: #B4B4C0; }
+
+.led-activo {
+    -fx-min-width: 9; -fx-min-height: 9;
+    -fx-max-width: 9; -fx-max-height: 9;
+    -fx-background-color: color-free;
+    -fx-background-radius: 5;
+}
+.led-inactivo {
+    -fx-min-width: 9; -fx-min-height: 9;
+    -fx-max-width: 9; -fx-max-height: 9;
+    -fx-background-color: color-critical;
+    -fx-background-radius: 5;
+}
+
+.texto-reloj {
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+    -fx-text-fill: text-main;
+    -fx-font-family: "Consolas", monospace;
+}
+
+.avatar-circulo {
+    -fx-min-width: 34; -fx-min-height: 34;
+    -fx-max-width: 34; -fx-max-height: 34;
+    -fx-background-color: linear-gradient(to bottom right, brand-accent, #8A4FFF);
+    -fx-background-radius: 17;
+}
+.avatar-iniciales { -fx-font-size: 12px; -fx-font-weight: bold; -fx-text-fill: white; }
+
+/* Botón de acción crítica (ej. Reasignación Manual): aplicar a Button */
+.boton-accion-critica {
+    -fx-background-color: color-critical;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-font-size: 12.5px;
+    -fx-background-radius: 8;
+    -fx-padding: 10 18 10 18;
+    -fx-cursor: hand;
+}
+.boton-accion-critica:hover   { -fx-background-color: derive(color-critical, -18%); }
+.boton-accion-critica:pressed { -fx-background-color: derive(color-critical, -35%); }
+
+.boton-simulacion {
+    -fx-background-color: color-free-dark;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-font-size: 12.5px;
+    -fx-background-radius: 8;
+    -fx-padding: 10 18 10 18;
+    -fx-cursor: hand;
+}
+.boton-simulacion:hover   { -fx-background-color: derive(color-free-dark, -18%); }
+.boton-simulacion:pressed { -fx-background-color: derive(color-free-dark, -35%); }
+
+.boton-cerrar-sesion {
+    -fx-background-color: color-critical-dark;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-font-size: 12.5px;
+    -fx-background-radius: 8;
+    -fx-padding: 10 18 10 18;
+    -fx-cursor: hand;
+}
+.boton-cerrar-sesion:hover   { -fx-background-color: derive(color-critical-dark, -18%); }
+.boton-cerrar-sesion:pressed { -fx-background-color: derive(color-critical-dark, -35%); }
+
+/* Consola de bitácora: aplicar al TextArea fx:id="bitacoraTextArea" */
+.consola-bitacora {
+    -fx-background-color: transparent;
+    -fx-font-family: "Consolas", "Courier New", monospace;
+    -fx-font-size: 11.5px;
+}
+.consola-bitacora .content {
+    -fx-background-color: bg-console;
+    -fx-background-radius: 10;
+}
+.consola-bitacora .scroll-pane,
+.consola-bitacora .scroll-pane .viewport {
+    -fx-background-color: transparent;
+}
+.consola-bitacora, .consola-bitacora .text {
+    -fx-text-fill: #C7C7D1;
+}
+.consola-bitacora .scroll-bar {
+    -fx-background-color: transparent;
+}
+
+/* ===================== TARJETAS KPI ===================== */
+
+.tarjeta-kpi {
+    -fx-background-color: bg-panel;
+    -fx-background-radius: 14;
+    -fx-border-color: border-color;
+    -fx-border-radius: 14;
+    -fx-border-width: 1;
+}
+
+.kpi-titulo {
+    -fx-font-size: 11px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #7A7A87;
+    -fx-letter-spacing: 0.5px;
+}
+
+.kpi-valor {
+    -fx-font-size: 24px;
+    -fx-font-weight: bold;
+}
+.kpi-valor-libre    { -fx-text-fill: color-free; }
+.kpi-valor-ocupado  { -fx-text-fill: text-main; }
+
+.kpi-subtitulo { -fx-font-size: 11.5px; -fx-text-fill: text-muted; }
+
+/* La única tarjeta que puede llevar rojo: estado crítico real */
+.tarjeta-kpi-critica {
+    -fx-background-color: #1F1417;
+    -fx-border-color: color-critical;
+    -fx-border-width: 1.5;
+}
+.kpi-titulo-critico {
+    -fx-font-size: 11px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #FF8A80;
+    -fx-letter-spacing: 0.5px;
+}
+.kpi-valor-critico {
+    -fx-font-size: 26px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #FF5252;
+    -fx-font-family: "Consolas", monospace;
+}
+.kpi-subtitulo-critico { -fx-font-size: 11.5px; -fx-text-fill: #C97A7A; }
+
+/* Efecto Hover Premium para las Tarjetas de Reportes */
+.tarjeta-kpi {
+    -fx-transition: -fx-effect 0.25s ease, -fx-translate-y 0.25s ease;
+}
+.tarjeta-kpi:hover {
+    -fx-cursor: hand;
+    -fx-translate-y: -4; /* Levanta la tarjeta levemente */
+    -fx-effect: dropshadow(gaussian, rgba(79, 108, 255, 0.25), 15, 0.4, 0, 4); /* Sombra azul índigo sutil */
+    -fx-border-color: #4F6CFF; /* Ilumina el borde en el azul de interacción */
+}
+
+
+/* ===================== PANELES (ESQUEMA / BITÁCORA) ===================== */
+
+/* Panel oscuro genérico: aplicar a los contenedores de Esquema y Bitácora */
+.panel-oscuro {
+    -fx-background-color: bg-panel;
+    -fx-background-radius: 14;
+    -fx-border-color: border-color;
+    -fx-border-radius: 14;
+    -fx-border-width: 1;
+}
+
+.panel-titulo { -fx-font-size: 14px; -fx-font-weight: bold; -fx-text-fill: #F0F0F3; }
+.panel-descripcion { -fx-font-size: 11.5px; -fx-text-fill: text-muted; }
+
+.esquema-pane {
+    -fx-background-color: bg-console;
+    -fx-background-radius: 10;
+}
+
+.etiqueta-checkpoint { -fx-font-size: 11.5px; -fx-font-weight: bold; -fx-text-fill: text-main; }
+.etiqueta-checkpoint-critica { -fx-font-size: 11.5px; -fx-font-weight: bold; -fx-text-fill: white; }
+
+/* Checkpoint del esquema de andenes: aplicar a las cajas 2A/2B/53-D/53-A/salida */
+.checkpoint {
+    -fx-background-radius: 10;
+    -fx-border-radius: 10;
+    -fx-border-width: 1.5;
+    -fx-min-height: 70;
+}
+
+.anden-libre   { -fx-background-color: color-free-dark; -fx-border-color: derive(color-free-dark, -20%); }
+.anden-ocupado { -fx-background-color: color-occupied; -fx-border-color: derive(color-occupied, -20%); }
+.obstruccion-critica {
+    -fx-background-color: color-critical;
+    -fx-border-color: derive(color-critical, -20%);
+    -fx-effect: dropshadow(gaussian, rgba(211,47,47,0.6), 14, 0.45, 0, 0); /* rgba fijo: el efecto de sombra no admite el token de lookup con alpha */
+}
+
+.leyenda { -fx-padding: 6 0 0 4; }
+.leyenda-texto { -fx-font-size: 11.5px; -fx-text-fill: #9A9AA5; }
+
+.muestra-color {
+    -fx-min-width: 12; -fx-min-height: 12;
+    -fx-max-width: 12; -fx-max-height: 12;
+    -fx-background-radius: 3;
+}
+.muestra-color.anden-libre         { -fx-background-color: color-free-dark; }
+.muestra-color.anden-ocupado       { -fx-background-color: color-occupied; }
+.muestra-color.obstruccion-critica { -fx-background-color: color-critical; }
+
+/* ===================== TABLA / BITÁCORA ===================== */
+
+.tabla-bitacora {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent;
+    -fx-border-radius: 10;
+    -fx-padding: 0 4 0 4;
+}
+ 
+.tabla-bitacora .column-header-background {
+    -fx-background-color: transparent;
+    -fx-padding: 0 0 6 0;
+}
+.tabla-bitacora .column-header {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent transparent border-color transparent;
+    -fx-border-width: 0 0 1 0;
+    -fx-padding: 0 12 8 12;
+}
+.tabla-bitacora .column-header .label {
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #8A8A97;
+    -fx-letter-spacing: 0.6px;
+}
+.tabla-bitacora .filler { -fx-background-color: transparent; } /* relleno a la derecha del último header */
+ 
+/* Filas tipo tarjeta SaaS: el "margen" entre filas se simula con background-insets
+   (JavaFX no tiene un equivalente directo a border-spacing de HTML) */
+.tabla-bitacora .table-row-cell {
+    -fx-background-color: bg-panel;
+    -fx-background-insets: 3 2 3 2;
+    -fx-background-radius: 8;
+    -fx-border-color: transparent;
+    -fx-cell-size: 46px;
+}
+.tabla-bitacora .table-row-cell:odd {
+    -fx-background-color: derive(bg-panel, 6%);
+}
+.tabla-bitacora .table-row-cell:hover {
+    -fx-background-color: derive(bg-panel, 12%);
+}
+.tabla-bitacora .table-row-cell:selected {
+    -fx-background-color: derive(brand-accent, -60%);
+    -fx-background-insets: 3 2 3 2;
+    -fx-background-radius: 8;
+}
+.tabla-bitacora .table-row-cell:empty {
+    -fx-background-color: transparent;
+}
+ 
+.tabla-bitacora .table-cell {
+    -fx-text-fill: #C7C7D1;
+    -fx-font-size: 11.5px;
+    -fx-padding: 10 16 10 16;
+    -fx-alignment: CENTER_LEFT;
+    -fx-border-color: transparent;
+}
+.tabla-bitacora .table-row-cell:selected .table-cell {
+    -fx-text-fill: text-main;
+}
+ 
+.tabla-bitacora .fila-critica { -fx-background-color: #23151A; }
+.tabla-bitacora .fila-critica .table-cell { -fx-text-fill: #FF5252; -fx-font-weight: bold; }
+ 
+.tabla-bitacora .scroll-bar,
+.tabla-bitacora .scroll-bar .track,
+.tabla-bitacora .scroll-bar .track-background {
+    -fx-background-color: transparent;
+}
+.tabla-bitacora .scroll-bar .thumb {
+    -fx-background-color: #2A2A36;
+    -fx-background-radius: 6;
+}
+ 
