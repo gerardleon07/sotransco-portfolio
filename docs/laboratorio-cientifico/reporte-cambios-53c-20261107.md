@@ -13,7 +13,7 @@ La revisión de diferencias desde antes de incorporar el laboratorio
 
 - `sotransco-frontend/src/components/VistaSimulador.jsx`.
 - `sotransco-backend/src/main/java/com/sotransco/telemetria/simulacion/`.
-- `sotransco-backend/src/main/java/com/sotransco/telemetria/controlador/SimulacionController.java`.
+- `sotransco-backend/src/main/java/com/sotransco/telemetria/simulacion/web/SimulacionController.java`.
 
 La corrección visual que acompaña este reporte tampoco modifica esos archivos.
 Esta evidencia acredita conservación del código de esos componentes; no sustituye

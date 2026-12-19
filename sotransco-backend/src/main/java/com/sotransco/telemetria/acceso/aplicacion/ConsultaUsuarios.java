@@ -1,6 +1,6 @@
 package com.sotransco.telemetria.acceso.aplicacion;
 
-import com.sotransco.telemetria.modelo.Usuario;
+import com.sotransco.telemetria.acceso.dominio.Usuario;
 
 @FunctionalInterface
 public interface ConsultaUsuarios {

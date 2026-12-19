@@ -51,9 +51,9 @@ ORDER BY sentido;
 
 ## Arquitectura del dato
 
-1. **Captura.** Un lector RFID identifica la unidad mediante su etiqueta. Un dispositivo o el [reproductor de CSV](tools/rfid_replay.py) envía al [controlador de Spring Boot](sotransco-backend/src/main/java/com/sotransco/telemetria/backend/RfidController.java) el identificador del mensaje, lector, etiqueta, instante y tipo de evento. Los eventos de servicio indican además la fase.
-2. **Validación.** [RfidBackend](sotransco-backend/src/main/java/com/sotransco/telemetria/backend/RfidBackend.java) vincula la etiqueta con un autobús y el lector con una posición. Valida la secuencia y distingue los reintentos de los mensajes nuevos mediante el entorno, dispositivo e identificador del mensaje.
-3. **Persistencia y análisis.** Java 21 escribe con JDBC en [SQLite](sotransco-backend/src/main/java/com/sotransco/telemetria/backend/EsquemaBackend.java). La tabla `tbl_rfid_recibidas` distingue el instante observado de la hora de recepción. Las consultas usan `instante_ms` para que el retraso de red no altere la duración y filtran por `aplicada = 1` y `anomalia IS NULL`.
+1. **Captura.** Un lector RFID identifica la unidad mediante su etiqueta. Un dispositivo o el [reproductor de CSV](tools/rfid_replay.py) envía al [controlador de Spring Boot](sotransco-backend/src/main/java/com/sotransco/telemetria/rfid/web/RfidController.java) el identificador del mensaje, lector, etiqueta, instante y tipo de evento. Los eventos de servicio indican además la fase.
+2. **Validación.** [RfidBackend](sotransco-backend/src/main/java/com/sotransco/telemetria/rfid/aplicacion/RfidBackend.java) vincula la etiqueta con un autobús y el lector con una posición. Valida la secuencia y distingue los reintentos de los mensajes nuevos mediante el entorno, dispositivo e identificador del mensaje.
+3. **Persistencia y análisis.** Java 21 escribe con JDBC en [SQLite](sotransco-backend/src/main/java/com/sotransco/telemetria/infraestructura/sqlite/EsquemaBackend.java). La tabla `tbl_rfid_recibidas` distingue el instante observado de la hora de recepción. Las consultas usan `instante_ms` para que el retraso de red no altere la duración y filtran por `aplicada = 1` y `anomalia IS NULL`.
 
 ## Reproducir las tablas
 

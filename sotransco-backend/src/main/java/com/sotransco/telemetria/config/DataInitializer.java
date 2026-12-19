@@ -1,6 +1,7 @@
 package com.sotransco.telemetria.config;
 
-import com.sotransco.telemetria.backend.*;
+import com.sotransco.telemetria.infraestructura.sqlite.EsquemaBackend;
+import com.sotransco.telemetria.infraestructura.sqlite.SqlBackend;
 
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.stereotype.Component;
@@ -43,7 +44,7 @@ public class DataInitializer implements CommandLineRunner {
                     if (SqlBackend.fila(
                                     con,
                                     "SELECT version FROM tbl_backend_migraciones WHERE"
-                                        + " version='datos-prueba-backend-v2'")
+                                            + " version='datos-prueba-backend-v2'")
                             != null) return null;
                     for (String[] u : unidades) {
                         if (SqlBackend.fila(
@@ -68,7 +69,7 @@ VALUES (?,?,?,?,?,?,50,'EN_CAMINO',1,0)
                     SqlBackend.actualizar(
                             con,
                             "INSERT INTO tbl_backend_migraciones(version) VALUES"
-                                + " ('datos-prueba-backend-v2')");
+                                    + " ('datos-prueba-backend-v2')");
                     return null;
                 });
     }
