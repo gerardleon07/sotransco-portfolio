@@ -8,7 +8,9 @@ export function guardarSesion(datos) {
     );
   sessionStorage.removeItem('sotransco.metricas.referencia');
   sessionStorage.setItem(CLAVE, datos.accessToken);
-  const { accessToken, tokenType, ...usuario } = datos;
+  const usuario = { ...datos };
+  delete usuario.accessToken;
+  delete usuario.tokenType;
   return usuario;
 }
 export function borrarSesion() {

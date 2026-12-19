@@ -54,7 +54,6 @@ function KpiResumen({ icono: Icono, label, valor, colorValor = 'text-main' }) {
  * Props:
  *  - registros       : Array<{ fecha, viajesCompletados, esperaPromedio, retrasoPromedio, calidad, calidadTexto, esMasReciente? }>
  *  - resumen         : { diasAnalizados, volumenTotal, esperaConsolidada, confiabilidadRfid }
- *  - filtroFecha     : string   — texto del rango activo
  *  - paginaActual    : number
  *  - totalPaginas    : number
  *  - cargando        : boolean
@@ -67,11 +66,9 @@ function KpiResumen({ icono: Icono, label, valor, colorValor = 'text-main' }) {
 export function HistorialMonitoreo({
   registros = [],
   resumen = {},
-  filtroFecha = '',
   paginaActual = 1,
   totalPaginas = 1,
   cargando = false,
-  error = null,
   onConsultar,
   onVerRfid,
   onVerDia,

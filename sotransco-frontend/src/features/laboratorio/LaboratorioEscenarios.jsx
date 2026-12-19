@@ -130,9 +130,9 @@ export function LaboratorioEscenarios({ casoInicial = null }) {
     contador = useRef(0);
   useEffect(() => {
     vivo.current = true;
+    ++contador.current;
     return () => {
       vivo.current = false;
-      contador.current++;
       controller.current?.abort();
     };
   }, []);

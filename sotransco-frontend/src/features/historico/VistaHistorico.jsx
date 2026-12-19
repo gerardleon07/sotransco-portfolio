@@ -1,7 +1,8 @@
+import { programarConsulta } from '../../utils/consultaInicial.js';
 import { laboratorioService } from '../laboratorio/laboratorioService.js';
 import { useDataSource } from '../../hooks/useDataSource.js';
 import { fechaHora } from '../../utils/formatoRegional.js';
-import { useState, useEffect, useRef } from 'react';
+import { useState, useEffect, useRef, useCallback } from 'react';
 import { HistorialMonitoreo } from '../monitoreo/HistorialMonitoreo.jsx';
 import { DetalleTelemetria } from '../monitoreo/DetalleTelemetria.jsx';
 import { historicoService } from './historicoService.js';
@@ -35,7 +36,6 @@ export function VistaHistorico({ onNavegar, onAnalizarEnSimulador }) {
   const [experimentoAbierto, setExperimentoAbierto] = useState(null);
 
   const [detalleDiaData, setDetalleDiaData] = useState(null);
-  const [cargandoDetalle, setCargandoDetalle] = useState(false);
   const [errorDetalle, setErrorDetalle] = useState(null);
   const [desde, setDesde] = useState('');
   const [hasta, setHasta] = useState('');
@@ -43,7 +43,7 @@ export function VistaHistorico({ onNavegar, onAnalizarEnSimulador }) {
   const [filtroFranjaDetalle, setFiltroFranjaDetalle] = useState('COMPLETA');
   const { entorno, canal } = useDataSource();
 
-  const consultarResumenHistorico = () => {
+  const consultarResumenHistorico = useCallback(() => {
     setCargandoHistorico(true);
     setErrorHistorico(null);
     historicoService
@@ -57,27 +57,28 @@ export function VistaHistorico({ onNavegar, onAnalizarEnSimulador }) {
         setErrorHistorico(e.message || 'Sin conexión con el backend (http://localhost:8080).');
       })
       .finally(() => setCargandoHistorico(false));
-  };
+  }, [desde, hasta, entorno, canal]);
 
-  const consultarDetalleDia = (fecha, ruta, franja) => {
-    setCargandoDetalle(true);
-    setErrorDetalle(null);
-    historicoService
-      .getDetalleDia(fecha, ruta, franja, entorno, canal)
-      .then((r) => {
-        setDetalleDiaData(r);
-        setErrorDetalle(null);
-      })
-      .catch((e) => {
-        setDetalleDiaData(null);
-        setErrorDetalle(
-          e.message || 'Sin conexión con el backend para consultar el detalle de la jornada.',
-        );
-      })
-      .finally(() => setCargandoDetalle(false));
-  };
+  const consultarDetalleDia = useCallback(
+    (fecha, ruta, franja) => {
+      setErrorDetalle(null);
+      historicoService
+        .getDetalleDia(fecha, ruta, franja, entorno, canal)
+        .then((r) => {
+          setDetalleDiaData(r);
+          setErrorDetalle(null);
+        })
+        .catch((e) => {
+          setDetalleDiaData(null);
+          setErrorDetalle(
+            e.message || 'Sin conexión con el backend para consultar el detalle de la jornada.',
+          );
+        });
+    },
+    [entorno, canal],
+  );
 
-  const consultarExperimentos = () => {
+  const consultarExperimentos = useCallback(() => {
     setCargandoExperimentos(true);
     setErrorExperimentos(null);
     historicoService
@@ -87,7 +88,7 @@ export function VistaHistorico({ onNavegar, onAnalizarEnSimulador }) {
         setErrorExperimentos(e.message || 'No se pudieron consultar los análisis guardados.'),
       )
       .finally(() => setCargandoExperimentos(false));
-  };
+  }, []);
 
   const abrirExperimento = async (id) => {
     setErrorExperimentos(null);
@@ -98,17 +99,23 @@ export function VistaHistorico({ onNavegar, onAnalizarEnSimulador }) {
     }
   };
 
-  useEffect(() => {
-    consultarResumenHistorico();
-    consultarExperimentos();
-  }, [desde, hasta, entorno, canal]);
+  useEffect(
+    () =>
+      programarConsulta(() => {
+        consultarResumenHistorico();
+        consultarExperimentos();
+      }),
+    [consultarResumenHistorico, consultarExperimentos],
+  );
 
   useEffect(() => {
     if (diaDetalle) {
       const fecha = diaDetalle.fechaIso || diaDetalle.fecha;
-      consultarDetalleDia(fecha, filtroRutaDetalle, filtroFranjaDetalle);
+      return programarConsulta(() =>
+        consultarDetalleDia(fecha, filtroRutaDetalle, filtroFranjaDetalle),
+      );
     }
-  }, [diaDetalle, filtroRutaDetalle, filtroFranjaDetalle, entorno, canal]);
+  }, [diaDetalle, filtroRutaDetalle, filtroFranjaDetalle, consultarDetalleDia]);
 
   return (
     <div className="space-y-4">
@@ -216,11 +223,9 @@ export function VistaHistorico({ onNavegar, onAnalizarEnSimulador }) {
           <HistorialMonitoreo
             registros={historicoResumen?.registros ?? []}
             resumen={historicoResumen?.resumen ?? {}}
-            filtroFecha={historicoResumen?.filtroFecha ?? ''}
             paginaActual={1}
             totalPaginas={1}
             cargando={cargandoHistorico}
-            error={errorHistorico}
             onConsultar={consultarResumenHistorico}
             desde={desde}
             hasta={hasta}

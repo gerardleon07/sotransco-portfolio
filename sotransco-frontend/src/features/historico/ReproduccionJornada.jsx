@@ -100,8 +100,9 @@ export function ReproduccionJornada({ caso, umbral = 5 }) {
     [activo, setActivo] = useState(false),
     [velocidad, setVelocidad] = useState(1);
   const duracion = eventos.length ? eventos.at(-1).instante_ms - eventos[0].instante_ms : 0;
+  const terminado = ms >= duracion;
   useEffect(() => {
-    if (!activo || ms >= duracion) return;
+    if (!activo || terminado) return;
     let anterior = performance.now();
     const id = setInterval(() => {
       const t = performance.now(),
@@ -110,7 +111,7 @@ export function ReproduccionJornada({ caso, umbral = 5 }) {
       setMs((v) => Math.min(duracion, v + delta));
     }, 100);
     return () => clearInterval(id);
-  }, [activo, velocidad, duracion, ms >= duracion]);
+  }, [activo, velocidad, duracion, terminado]);
   const ahora = (eventos[0]?.instante_ms || 0) + ms;
   const visibles = eventos.filter((e) => e.instante_ms <= ahora);
   return (

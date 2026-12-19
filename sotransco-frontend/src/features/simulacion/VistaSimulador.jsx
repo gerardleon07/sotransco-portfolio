@@ -793,10 +793,12 @@ function VistaManual() {
 export function VistaSimulador({ casoInicial = null, modoInicial = 'manual' }) {
   const [modo, setModo] = useState(modoInicial);
   const [laboratorioAbierto, setLaboratorioAbierto] = useState(modoInicial === 'escenarios');
-  useEffect(() => {
+  const [entrada, setEntrada] = useState({ casoInicial, modoInicial });
+  if (entrada.casoInicial !== casoInicial || entrada.modoInicial !== modoInicial) {
+    setEntrada({ casoInicial, modoInicial });
     setModo(modoInicial);
     setLaboratorioAbierto(modoInicial === 'escenarios');
-  }, [casoInicial, modoInicial]);
+  }
   return (
     <div>
       <nav className="sim-modes" aria-label="Modo de simulación">

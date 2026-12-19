@@ -1,5 +1,6 @@
 // fetch-stitch.js
-import fs from 'fs';
+import fs from 'node:fs';
+import process from 'node:process';
 
 // Solo para Node.js. Nunca exponer el token en variables VITE_*.
 const PROJECT_ID = process.env.STITCH_PROJECT_ID;

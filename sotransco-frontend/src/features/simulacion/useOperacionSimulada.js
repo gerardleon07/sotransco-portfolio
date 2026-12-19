@@ -1,3 +1,4 @@
+import { programarConsulta } from '../../utils/consultaInicial.js';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { solicitarOperacion, validarCatalogos, validarEstado } from './operacionService.js';
 
@@ -71,14 +72,14 @@ export function useOperacionSimulada() {
   useEffect(() => {
     const ciclo = {};
     vida.current = ciclo;
-    actualizar(true);
+    const cancelarInicio = programarConsulta(() => actualizar(true));
     const alVolver = () => {
       if (!document.hidden) actualizar(false);
     };
     document.addEventListener('visibilitychange', alVolver);
     return () => {
       if (vida.current === ciclo) vida.current = null;
-      ++secuencia.current;
+      cancelarInicio();
       clearTimeout(timer.current);
       lectura.current?.abort();
       escritura.current?.abort();

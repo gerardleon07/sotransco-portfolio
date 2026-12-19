@@ -1,3 +1,4 @@
+import { programarConsulta } from '../../utils/consultaInicial.js';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { apiJSON } from '../../api/http.js';
 import { asignarConductor, guardarCatalogo, guardarParametros } from './backendService.js';
@@ -206,7 +207,8 @@ export function CatalogSettings({ usuario, onEditorState, initialType = 'autobus
   useEffect(() => {
     vivo.current = true;
     const turno = ++generacion.current;
-    if (admin) {
+    const cancelarInicio = programarConsulta(() => {
+      if (!admin) return;
       lock.current = true;
       setBusy(true);
       leer()
@@ -230,10 +232,10 @@ export function CatalogSettings({ usuario, onEditorState, initialType = 'autobus
             setBusy(false);
           }
         });
-    }
+    });
     return () => {
       vivo.current = false;
-      ++generacion.current;
+      cancelarInicio();
     };
   }, [admin, leer, initialType]);
   // Solo se actualiza el estado del motor; nunca se pisa un formulario abierto.

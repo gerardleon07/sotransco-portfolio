@@ -1,5 +1,5 @@
 import { apiFetch } from '../../api/http.js';
-import React, { useEffect, useId, useRef, useState } from 'react';
+import { useEffect, useId, useRef, useState } from 'react';
 import { Radio, Send, ChevronDown, ChevronUp } from 'lucide-react';
 
 const inputCls =

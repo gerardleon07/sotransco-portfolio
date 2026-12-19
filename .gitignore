@@ -19,3 +19,5 @@ stitch-design.json
 # Metadatos locales del IDE
 .idea/
 *.iml
+
+__pycache__/

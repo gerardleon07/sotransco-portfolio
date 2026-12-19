@@ -570,9 +570,9 @@ export function StatsModels() {
   const lock = useRef(false);
   useEffect(() => {
     vivo.current = true;
+    ++secuencia.current;
     return () => {
       vivo.current = false;
-      ++secuencia.current;
       solicitud.current?.abort();
     };
   }, []);
