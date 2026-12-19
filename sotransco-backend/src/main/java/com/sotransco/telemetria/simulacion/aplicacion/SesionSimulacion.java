@@ -3,13 +3,13 @@ package com.sotransco.telemetria.simulacion.aplicacion;
 import com.sotransco.telemetria.administracion.sqlite.SettingsDAO;
 import com.sotransco.telemetria.config.DashboardProperties;
 import com.sotransco.telemetria.infraestructura.sqlite.CatalogoAndenes;
+import com.sotransco.telemetria.monitoreo.sqlite.PanelTelemetriaDAO;
+import com.sotransco.telemetria.monitoreo.sqlite.TelemetriaDAO;
 import com.sotransco.telemetria.operacion.dominio.Autobus;
 import com.sotransco.telemetria.operacion.dominio.ConfiguracionOperacion;
 import com.sotransco.telemetria.operacion.dominio.Ramal;
 import com.sotransco.telemetria.simulacion.dominio.MotorSED;
 import com.sotransco.telemetria.simulacion.dominio.TipoEvento;
-import com.sotransco.telemetria.monitoreo.sqlite.PanelTelemetriaDAO;
-import com.sotransco.telemetria.monitoreo.sqlite.TelemetriaDAO;
 import com.sotransco.telemetria.web.FalloApi;
 
 import jakarta.annotation.PreDestroy;

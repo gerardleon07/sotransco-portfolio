@@ -7,13 +7,13 @@ import com.sotransco.telemetria.infraestructura.sqlite.SqlBackend;
 import com.sotransco.telemetria.metricas.aplicacion.CalculadoraLambdaMu;
 import com.sotransco.telemetria.metricas.aplicacion.EstimadorRetrasoVial;
 import com.sotransco.telemetria.metricas.aplicacion.MetricasBackend;
+import com.sotransco.telemetria.monitoreo.sqlite.GestorPersistenciaAsincrona;
+import com.sotransco.telemetria.monitoreo.sqlite.TelemetriaDAO;
 import com.sotransco.telemetria.operacion.concurrencia.GestorAndenD;
 import com.sotransco.telemetria.operacion.concurrencia.GestorAndenTandem;
 import com.sotransco.telemetria.operacion.concurrencia.GestorRutasPasoGuardado;
 import com.sotransco.telemetria.operacion.dominio.Anden;
 import com.sotransco.telemetria.simulacion.dominio.MotorSED;
-import com.sotransco.telemetria.monitoreo.sqlite.GestorPersistenciaAsincrona;
-import com.sotransco.telemetria.monitoreo.sqlite.TelemetriaDAO;
 
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.boot.SpringApplication;

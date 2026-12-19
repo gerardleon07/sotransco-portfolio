@@ -1,5 +1,6 @@
 package com.sotransco.telemetria.rfid.web;
 
+import com.sotransco.telemetria.rfid.aplicacion.Lectura;
 import com.sotransco.telemetria.rfid.aplicacion.RfidBackend;
 import com.sotransco.telemetria.web.FalloApi;
 
@@ -47,7 +48,7 @@ public class RfidController {
     @PostMapping("/pruebas")
     public Map<String, Object> pruebas(
             @RequestHeader(value = "X-RFID-Key", required = false) String clave,
-            @RequestBody RfidBackend.Lectura p) {
+            @RequestBody Lectura p) {
         autenticar(clave, clavePruebas);
         return rfid.recibir("PRUEBA", p);
     }
@@ -55,7 +56,7 @@ public class RfidController {
     @PostMapping("/lecturas")
     public Map<String, Object> real(
             @RequestHeader(value = "X-RFID-Key", required = false) String clave,
-            @RequestBody RfidBackend.Lectura p) {
+            @RequestBody Lectura p) {
         if (!realHabilitado)
             throw new FalloApi(
                     503,

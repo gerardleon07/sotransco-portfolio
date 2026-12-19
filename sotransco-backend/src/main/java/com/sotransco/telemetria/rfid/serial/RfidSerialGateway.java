@@ -1,6 +1,7 @@
 package com.sotransco.telemetria.rfid.serial;
 
 import com.fazecast.jSerialComm.SerialPort;
+import com.sotransco.telemetria.rfid.aplicacion.Lectura;
 import com.sotransco.telemetria.rfid.aplicacion.RfidBackend;
 import com.sotransco.telemetria.rfid.dominio.EventoRFID;
 
@@ -97,7 +98,7 @@ public class RfidSerialGateway {
         try {
             rfid.recibir(
                     "REAL",
-                    new RfidBackend.Lectura(
+                    new Lectura(
                             mensajeId,
                             dispositivo,
                             canal,

@@ -1,6 +1,5 @@
 package com.sotransco.telemetria.simulacion.dominio;
 
-
 /**
  * Enum que representa los tipos de evento discreto reconocidos por el {@link MotorSED}. Bajo el
  * paradigma de Simulación de Eventos Discretos (SED), el estado global del sistema solo se

@@ -1,9 +1,9 @@
 package com.sotransco.telemetria.monitoreo.web;
 
-import com.sotransco.telemetria.rfid.aplicacion.RfidBackend;
-import com.sotransco.telemetria.simulacion.aplicacion.SesionSimulacion;
 import com.sotransco.telemetria.monitoreo.sqlite.PanelTelemetriaDAO;
 import com.sotransco.telemetria.monitoreo.sqlite.TelemetriaDAO;
+import com.sotransco.telemetria.rfid.aplicacion.ConsultasRfid;
+import com.sotransco.telemetria.simulacion.aplicacion.SesionSimulacion;
 import com.sotransco.telemetria.web.FalloApi;
 
 import org.springframework.http.ResponseEntity;
@@ -17,14 +17,14 @@ import java.util.concurrent.*;
 public class TelemetriaRestController {
     private final TelemetriaDAO dao;
     private final PanelTelemetriaDAO legado;
-    private final RfidBackend rfid;
+    private final ConsultasRfid rfid;
     private final SesionSimulacion sesion;
     private final ExecutorService executor;
 
     public TelemetriaRestController(
             TelemetriaDAO dao,
             PanelTelemetriaDAO legado,
-            RfidBackend rfid,
+            ConsultasRfid rfid,
             SesionSimulacion sesion,
             ExecutorService executor) {
         this.dao = dao;

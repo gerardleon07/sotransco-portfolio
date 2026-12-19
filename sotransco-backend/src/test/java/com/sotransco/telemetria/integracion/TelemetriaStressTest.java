@@ -9,6 +9,7 @@ import com.sotransco.telemetria.infraestructura.sqlite.SqlBackend;
 import com.sotransco.telemetria.laboratorio.aplicacion.AnalisisCientifico;
 import com.sotransco.telemetria.laboratorio.aplicacion.LaboratorioAuditable;
 import com.sotransco.telemetria.metricas.aplicacion.MetricasBackend;
+import com.sotransco.telemetria.rfid.aplicacion.Lectura;
 import com.sotransco.telemetria.rfid.aplicacion.RfidBackend;
 import com.sotransco.telemetria.web.FalloApi;
 
@@ -56,6 +57,7 @@ public class TelemetriaStressTest {
     @Autowired TestRestTemplate rest;
     @Autowired DespachoBackend despacho;
     @Autowired RfidBackend rfid;
+    @Autowired com.sotransco.telemetria.rfid.aplicacion.ConsultasRfid consultas;
     @Autowired MetricasBackend metricasBackend;
     @Autowired HistoricoBackend historicoBackend;
     @Autowired LaboratorioAuditable laboratorioAuditable;
@@ -161,7 +163,7 @@ SELECT 'conductor-pruebas',password_hash,'Conductor pruebas','ROLE_CONDUCTOR' FR
                 true,
                 rfid.recibir(
                                 "REAL",
-                                new RfidBackend.Lectura(
+                                new Lectura(
                                         id,
                                         "dispositivo-real",
                                         null,
@@ -198,7 +200,7 @@ SELECT 'conductor-pruebas',password_hash,'Conductor pruebas','ROLE_CONDUCTOR' FR
         assertEquals(r.get("orden"), despacho.ordenar(p, "admin-pruebas").get("orden"));
         assertEquals(
                 1,
-                rfid.panel("REAL", "REAL").ocupacionAndenes().stream()
+                consultas.panel("REAL", "REAL").ocupacionAndenes().stream()
                         .filter(b -> b.idAnden().equals("2A"))
                         .findFirst()
                         .orElseThrow()
@@ -275,7 +277,7 @@ SELECT 'conductor-pruebas',password_hash,'Conductor pruebas','ROLE_CONDUCTOR' FR
                 true,
                 rfid.recibir(
                                 "REAL",
-                                new RfidBackend.Lectura(
+                                new Lectura(
                                         "otra-llegada",
                                         "otro-dispositivo",
                                         null,
@@ -301,7 +303,7 @@ SELECT 'conductor-pruebas',password_hash,'Conductor pruebas','ROLE_CONDUCTOR' FR
         assertEquals("CANCELADA", despacho.cancelar("reserva-1", "admin-pruebas").get("estado"));
         assertEquals(
                 1,
-                rfid.panel("REAL", "REAL").ocupacionAndenes().stream()
+                consultas.panel("REAL", "REAL").ocupacionAndenes().stream()
                         .filter(b -> b.idAnden().equals("2A"))
                         .findFirst()
                         .orElseThrow()
@@ -326,7 +328,7 @@ SELECT 'conductor-pruebas',password_hash,'Conductor pruebas','ROLE_CONDUCTOR' FR
                     true,
                     rfid.recibir(
                                     "REAL",
-                                    new RfidBackend.Lectura(
+                                    new Lectura(
                                             tipo,
                                             "ext-device",
                                             null,
@@ -348,7 +350,7 @@ SELECT 'conductor-pruebas',password_hash,'Conductor pruebas','ROLE_CONDUCTOR' FR
         assertEquals("PENDIENTE", despacho.ordenar(p, "admin-pruebas").get("estado"));
         assertEquals(
                 1,
-                rfid.panel("REAL", "REAL").ocupacionAndenes().stream()
+                consultas.panel("REAL", "REAL").ocupacionAndenes().stream()
                         .filter(b -> b.idAnden().equals("EXT-IDA"))
                         .findFirst()
                         .orElseThrow()
@@ -357,7 +359,7 @@ SELECT 'conductor-pruebas',password_hash,'Conductor pruebas','ROLE_CONDUCTOR' FR
                 true,
                 rfid.recibir(
                                 "REAL",
-                                new RfidBackend.Lectura(
+                                new Lectura(
                                         "salida-ext",
                                         "ext-device",
                                         null,
@@ -371,7 +373,7 @@ SELECT 'conductor-pruebas',password_hash,'Conductor pruebas','ROLE_CONDUCTOR' FR
         assertEquals("CONFIRMADA", despacho.buscar("liberar-1").get("estado"));
         assertEquals(
                 0,
-                rfid.panel("REAL", "REAL").ocupacionAndenes().stream()
+                consultas.panel("REAL", "REAL").ocupacionAndenes().stream()
                         .filter(b -> b.idAnden().equals("EXT-IDA"))
                         .findFirst()
                         .orElseThrow()
@@ -395,7 +397,7 @@ VALUES ('EXTERIOR-C-INTERCAMBIO','exterior-c-intercambio','Exterior intercambio'
                 true,
                 rfid.recibir(
                                 "PRUEBA",
-                                new RfidBackend.Lectura(
+                                new Lectura(
                                         "ext-inicio",
                                         "ext-device",
                                         "exterior-contrato",
@@ -410,7 +412,7 @@ VALUES ('EXTERIOR-C-INTERCAMBIO','exterior-c-intercambio','Exterior intercambio'
                 true,
                 rfid.recibir(
                                 "PRUEBA",
-                                new RfidBackend.Lectura(
+                                new Lectura(
                                         "ext-fin",
                                         "ext-device",
                                         "exterior-contrato",
@@ -432,7 +434,7 @@ VALUES ('EXTERIOR-C-INTERCAMBIO','exterior-c-intercambio','Exterior intercambio'
         assertEquals(1L, exterior.get("muestras"));
         assertEquals(53.09, ((Number) exterior.get("mediaSegundos")).doubleValue(), 1e-6);
         assertEquals(0L, ((Number) porRamal.getFirst().get("llegadas")).longValue());
-        var panelExterior = rfid.panel("PRUEBA", "exterior-contrato").intercambioExterior();
+        var panelExterior = consultas.panel("PRUEBA", "exterior-contrato").intercambioExterior();
         assertEquals(1L, panelExterior.get("muestras"));
         assertEquals(53.09, ((Number) panelExterior.get("mediaSegundos")).doubleValue(), 1e-6);
         var resumen =
@@ -503,10 +505,10 @@ VALUES ('EXTERIOR-C-INTERCAMBIO','exterior-c-intercambio','Exterior intercambio'
     @Test
     void paginaRfidNoRepiteEventosAlInsertarNuevasLecturas() {
         prepararReasignacion();
-        var primera = rfid.pagina("REAL", "REAL", Long.MAX_VALUE, 2);
+        var primera = consultas.pagina("REAL", "REAL", Long.MAX_VALUE, 2);
         rfid.recibir(
                 "REAL",
-                new RfidBackend.Lectura(
+                new Lectura(
                         "deteccion-nueva",
                         "dispositivo-real",
                         null,
@@ -516,7 +518,8 @@ VALUES ('EXTERIOR-C-INTERCAMBIO','exterior-c-intercambio','Exterior intercambio'
                         "DETECCION",
                         null,
                         null));
-        var segunda = rfid.pagina("REAL", "REAL", ((Number) primera.get("antes")).longValue(), 2);
+        var segunda =
+                consultas.pagina("REAL", "REAL", ((Number) primera.get("antes")).longValue(), 2);
         assertEquals(true, primera.get("hayMas"));
         assertEquals(false, segunda.get("hayMas"));
         assertEquals(2, ((List<?>) segunda.get("items")).size());

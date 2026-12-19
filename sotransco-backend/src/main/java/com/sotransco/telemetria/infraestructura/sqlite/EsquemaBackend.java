@@ -1,8 +1,8 @@
 package com.sotransco.telemetria.infraestructura.sqlite;
 
 import com.sotransco.telemetria.despacho.aplicacion.DespachoBackend;
-import com.sotransco.telemetria.operacion.dominio.ConfiguracionOperacion;
 import com.sotransco.telemetria.monitoreo.sqlite.TelemetriaDAO;
+import com.sotransco.telemetria.operacion.dominio.ConfiguracionOperacion;
 
 import org.springframework.stereotype.Component;
 
