@@ -2,7 +2,7 @@ package com.sotransco.telemetria.backend;
 
 import java.util.*;
 
-/** Pure calculations over an immutable snapshot. Never accesses operational storage. */
+/** Calcula las métricas sobre una copia de la jornada sin acceder a la base operativa. */
 public final class AnalisisCientifico {
     private AnalisisCientifico() {}
 

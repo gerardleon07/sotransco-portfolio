@@ -23,8 +23,6 @@ import java.util.Optional;
  * <p>Cada prueba reconstruye el gestor y los andenes desde cero en {@link #configurarEscenario()}
  * (ejecutado antes de cada {@code @Test}) para garantizar aislamiento total entre casos y evitar
  * que el estado mutable de una prueba contamine a la siguiente.
- *
- * @author Asesor de Arquitectura de Software - Proyecto SOTRANSCO RFID
  */
 public class GestorAndenDTest {
 

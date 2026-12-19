@@ -5,8 +5,6 @@ package com.sotransco.telemetria.simulacion;
  * paradigma de Simulación de Eventos Discretos (SED), el estado global del sistema solo se
  * actualiza en los instantes exactos en que ocurre uno de estos hitos, y no de forma continua
  * (Banks et al., 2014).
- *
- * @author Asesor de Arquitectura de Software - Proyecto SOTRANSCO RFID
  */
 public enum TipoEvento {
 

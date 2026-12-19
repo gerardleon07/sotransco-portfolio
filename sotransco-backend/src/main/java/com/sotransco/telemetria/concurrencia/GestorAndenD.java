@@ -33,8 +33,6 @@ import java.util.concurrent.locks.ReentrantLock;
  *       hilos virtuales empujando/consultando la cola de forma concurrente sin necesidad de un lock
  *       adicional sobre ella.
  * </ul>
- *
- * @author Asesor de Arquitectura de Software - Proyecto SOTRANSCO RFID
  */
 public class GestorAndenD {
 

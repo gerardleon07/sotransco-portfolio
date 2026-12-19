@@ -442,7 +442,7 @@ VALUES ('EXTERIOR-C-INTERCAMBIO','exterior-c-intercambio','Exterior intercambio'
                 historicoBackend.obtenerBloque(
                         "2026-11-06", "ALL", "COMPLETA", "PRUEBA", "otro-canal");
         assertTrue(((List<?>) vacio.get("intercambiosExteriores")).isEmpty());
-        // The scientific workflow captures all raw events and never rewrites RFID rows.
+        // El análisis conserva los eventos originales sin modificar las filas RFID.
         var antes =
                 SqlBackend.tx(
                         con ->

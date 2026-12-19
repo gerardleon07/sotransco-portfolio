@@ -6,8 +6,6 @@ package com.sotransco.telemetria.modelo;
  *
  * <p>Cada constante encapsula el código operativo del ramal y su destino geográfico asociado, según
  * el planteamiento del problema (Capítulo I, 1.2).
- *
- * @author Asesor de Arquitectura de Software - Proyecto SOTRANSCO RFID
  */
 public enum Ramal {
     RUTA_53A("53-A", "Izalco"),

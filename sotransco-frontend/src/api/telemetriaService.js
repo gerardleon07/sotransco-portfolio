@@ -1,4 +1,4 @@
-const API_BASE_URL = 'http://localhost:8080/api/telemetria'; // Ajusta tu puerto de Spring Boot
+const API_BASE_URL = 'http://localhost:8080/api/telemetria';
 
 export const telemetriaService = {
   // Obtener el estado actual consolidado para el Dashboard
@@ -8,7 +8,6 @@ export const telemetriaService = {
     return response.json();
   },
 
-  // Por si necesitas simular o forzar un evento desde el frontend
   registrarEvento: async (telemetriaDTO) => {
     const response = await fetch(`${API_BASE_URL}/registro`, {
       method: 'POST',

@@ -56,14 +56,10 @@ import java.util.concurrent.locks.ReentrantLock;
  *       concurrentes de alta frecuencia con menor contención que un {@code AtomicLong} bajo
  *       actualizaciones intensivas.
  * </ul>
- *
- * @author Asesor de Arquitectura de Software - Proyecto SOTRANSCO RFID
  */
 public class GestorRutasPasoGuardado {
 
-    // ============================================================
     //  CONSTANTES DE CONFIGURACIÓN
-    // ============================================================
 
     /**
      * Duración mínima aceptable (minutos) del abordaje neto de una unidad 53-A en su andén
@@ -142,9 +138,7 @@ public class GestorRutasPasoGuardado {
         ANOMALIA_OBSTRUCCION_POR_CARGA
     }
 
-    // ============================================================
     //  ESTADO: ZONA DE PARQUEO COMPARTIDA (53-A / 53-J / 53-E)
-    // ============================================================
 
     /**
      * Semáforo virtual que limita cuántas unidades pueden esperar simultáneamente en la zona de
@@ -165,17 +159,13 @@ public class GestorRutasPasoGuardado {
      */
     private final ConcurrentLinkedQueue<Autobus> colaLlamadoAndenExclusivo53A;
 
-    // ============================================================
     //  ESTADO: RUTA 53-A (ANDÉN EXCLUSIVO — ABORDAJE NETO)
-    // ============================================================
 
     private final Anden andenExclusivo53A;
     private final Map<String, Double> horaIngresoAbordajePorBus;
     private final ReentrantLock lockAnden53A;
 
-    // ============================================================
     //  ESTADO: RUTAS 53-C / 53-K (INTERFAZ VIAL BIDIRECCIONAL)
-    // ============================================================
 
     private final Map<CarrilVial, Boolean> carrilBloqueado;
     private final Map<CarrilVial, Double> tiempoInicioBloqueoCarril;
@@ -220,9 +210,7 @@ public class GestorRutasPasoGuardado {
         this.lockCarrilVial = new ReentrantLock();
     }
 
-    // ============================================================
     //  1. SEMÁFORO VIRTUAL: CAPACIDAD DE LA ZONA DE PARQUEO
-    // ============================================================
 
     /**
      * Registra el ingreso de una unidad a la zona de parqueo compartida (desembarque y espera de
@@ -358,9 +346,7 @@ public class GestorRutasPasoGuardado {
         }
     }
 
-    // ============================================================
     //  2. RUTA 53-A: LLAMADO A ANDÉN Y ABORDAJE NETO
-    // ============================================================
 
     /**
      * Llama a la unidad 53-A más antigua en espera dentro de la zona de parqueo (orden FIFO) para
@@ -446,9 +432,7 @@ public class GestorRutasPasoGuardado {
         }
     }
 
-    // ============================================================
     //  3. RUTAS 53-J Y 53-D: PENALIZACIÓN ESTOCÁSTICA POR REVERSA
-    // ============================================================
 
     /**
      * Calcula la penalización de tiempo estocástica que sufre una unidad al ejecutar su maniobra
@@ -511,9 +495,7 @@ public class GestorRutasPasoGuardado {
         return PENALIZACION_BASE_REVERSA_SEGUNDOS + penalizacionPorDensidad + componenteAleatorio;
     }
 
-    // ============================================================
     //  4. RUTAS 53-C / 53-K: INTERFAZ VIAL PÚBLICA BIDIRECCIONAL
-    // ============================================================
 
     /**
      * Traduce el identificador de un lector RFID de exterior a su carril vial asociado, según el
@@ -625,9 +607,7 @@ public class GestorRutasPasoGuardado {
         return segundosAcumuladosObstruccion.sum();
     }
 
-    // ============================================================
     //  UTILIDADES INTERNAS
-    // ============================================================
 
     /**
      * @return el andén exclusivo gestionado para el ramal 53-A.

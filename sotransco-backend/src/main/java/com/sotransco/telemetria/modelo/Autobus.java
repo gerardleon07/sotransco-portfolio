@@ -8,8 +8,6 @@ import java.util.Objects;
  * <p>Esta clase encapsula el estado físico y operativo de la unidad (identificación, capacidad,
  * ramal asociado y estado dentro del ciclo de eventos discretos) y es el objeto de datos principal
  * que viaja entre las capas de {@code rfid}, {@code concurrencia} y {@code simulacion}.
- *
- * @author Asesor de Arquitectura de Software - Proyecto SOTRANSCO RFID
  */
 public class Autobus {
 

@@ -28,8 +28,6 @@ import java.util.concurrent.atomic.AtomicLong;
  * Implementa {@link Comparable} por {@code tiempoEjecucion} para que la {@code
  * PriorityQueue<Evento>} del motor mantenga automáticamente el orden cronológico de la Cola de
  * Eventos Futuros (CEF).
- *
- * @author Asesor de Arquitectura de Software - Proyecto SOTRANSCO RFID
  */
 public final class Evento implements Comparable<Evento> {
 

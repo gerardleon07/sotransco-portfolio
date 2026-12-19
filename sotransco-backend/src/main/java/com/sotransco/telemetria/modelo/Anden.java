@@ -12,8 +12,6 @@ import java.util.Objects;
  * de unidades estacionadas). El arbitraje de concurrencia y exclusión mutua entre hilos (semáforos
  * virtuales, locks) se delega intencionalmente al paquete {@code concurrencia}, manteniendo esta
  * clase como un modelo de dominio simple y cohesivo (Single Responsibility Principle).
- *
- * @author Asesor de Arquitectura de Software - Proyecto SOTRANSCO RFID
  */
 public class Anden {
 

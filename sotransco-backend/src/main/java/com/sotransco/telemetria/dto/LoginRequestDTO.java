@@ -1,4 +1,3 @@
-// src/main/java/com/sotransco/telemetria/dto/LoginRequestDTO.java
 package com.sotransco.telemetria.dto;
 
 public class LoginRequestDTO {

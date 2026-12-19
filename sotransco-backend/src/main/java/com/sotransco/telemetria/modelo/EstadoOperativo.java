@@ -7,8 +7,6 @@ package com.sotransco.telemetria.modelo;
  * <p>La transición entre estados es gobernada por el Motor de Simulación de Eventos Discretos (SED)
  * y por los lectores RFID que capturan los hitos físicos de arribo, desembarque, abordaje y
  * despacho.
- *
- * @author Asesor de Arquitectura de Software - Proyecto SOTRANSCO RFID
  */
 public enum EstadoOperativo {
 

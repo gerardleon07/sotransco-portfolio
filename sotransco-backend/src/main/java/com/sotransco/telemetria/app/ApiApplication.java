@@ -30,7 +30,6 @@ public class ApiApplication implements CommandLineRunner {
     private final UsuarioDAO usuarioDAO;
     private final PasswordEncoder passwordEncoder;
 
-    // Inyección obligatoria de dependencias para el aprovisionamiento de seguridad
     public ApiApplication(UsuarioDAO usuarioDAO, PasswordEncoder passwordEncoder) {
         this.usuarioDAO = usuarioDAO;
         this.passwordEncoder = passwordEncoder;

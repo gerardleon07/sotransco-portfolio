@@ -34,8 +34,6 @@ import java.util.concurrent.locks.ReentrantLock;
  * Igual que {@link GestorAndenD}, se usa {@link ReentrantLock} para proteger la región crítica de
  * lectura-y-mutación de las dos posiciones (2A/2B), y {@link ConcurrentLinkedQueue} para la
  * retención FIFO de unidades cuando ambas posiciones del tándem están saturadas.
- *
- * @author Asesor de Arquitectura de Software - Proyecto SOTRANSCO RFID
  */
 public class GestorAndenTandem {
 

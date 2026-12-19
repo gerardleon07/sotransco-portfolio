@@ -24,8 +24,6 @@ import java.util.Optional;
  *
  * <p>Cada prueba reconstruye el gestor y las posiciones desde cero en {@link
  * #configurarEscenario()} para garantizar aislamiento total entre casos de prueba.
- *
- * @author Asesor de Arquitectura de Software - Proyecto SOTRANSCO RFID
  */
 class GestorAndenTandemTest {
 

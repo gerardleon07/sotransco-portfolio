@@ -501,15 +501,12 @@ public class MotorSED implements AutoCloseable {
     }
 
     public void procesarFlujoSegundos(int segundosTranscurridos) {
-        // Si tu simulación se basa en un bucle interno o cola de eventos,
-        // este método sirve como el "tick" del reloj lógico para actualizar estados internos.
-        // De momento, lo dejamos con una impresión concisa o una actualización lógica:
         System.out.println(
                 "[MotorSED] Reloj sincronizado: +" + segundosTranscurridos + "s en simulación.");
     }
 
     public void avanzarRelojAtomicamente(double incrementoMinutos) {
-        lockTransiciones.lock(); // Blindaje de estado concurrente para Hilos Virtuales
+        lockTransiciones.lock();
         try {
             if (cerrado || estadoActual != EstadoSimulacion.EJECUTANDO) return;
             if (!Double.isFinite(incrementoMinutos) || incrementoMinutos <= 0)

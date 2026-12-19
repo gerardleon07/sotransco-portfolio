@@ -36,8 +36,8 @@ public final class SqlBackend {
     }
 
     /**
-     * Reserve the SQLite writer before reading; acknowledge only after durable commit. The
-     * connection busy_timeout bounds contention; a rejected request can reuse its messageId.
+     * Reserva la escritura antes de comprobar duplicados. Si se agota el tiempo de espera,
+     * el dispositivo puede reintentar con el mismo identificador de mensaje.
      */
     public static <T> T escritura(Trabajo<T> trabajo) {
         try (Connection con = ConexionSQLite.obtenerConexion();

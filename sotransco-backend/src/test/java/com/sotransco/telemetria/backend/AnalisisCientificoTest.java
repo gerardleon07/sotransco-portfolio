@@ -110,7 +110,7 @@ class AnalisisCientificoTest {
                         List.of(punto("TANDEM")),
                         condiciones(true),
                         30);
-        // The visit group is copied from the snapshot catalogue in production.
+        // En producción, el grupo procede del catálogo guardado con la jornada.
         var v =
                 new AnalisisCientifico.Visita(
                         "b",
