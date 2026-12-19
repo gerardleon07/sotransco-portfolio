@@ -500,10 +500,6 @@ public class MotorSED implements AutoCloseable {
         }
     }
 
-    public void procesarFlujoSegundos(int segundosTranscurridos) {
-        System.out.println(
-                "[MotorSED] Reloj sincronizado: +" + segundosTranscurridos + "s en simulación.");
-    }
 
     public void avanzarRelojAtomicamente(double incrementoMinutos) {
         lockTransiciones.lock();
