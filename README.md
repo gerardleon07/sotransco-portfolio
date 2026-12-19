@@ -51,9 +51,9 @@ ORDER BY sentido;
 
 ## Arquitectura del dato
 
-1. **Captura.** Un lector RFID identifica la unidad mediante su etiqueta. Un dispositivo o el [reproductor de CSV](tools/rfid_replay.py) envía al [controlador de Spring Boot](sotransco-backend/src/main/java/com/sotransco/telemetria/backend/RfidController.java) el identificador del mensaje, lector, etiqueta, instante y tipo de evento. Los eventos de servicio indican además la fase.
-2. **Validación.** [RfidBackend](sotransco-backend/src/main/java/com/sotransco/telemetria/backend/RfidBackend.java) vincula la etiqueta con un autobús y el lector con una posición. Valida la secuencia y distingue los reintentos de los mensajes nuevos mediante el entorno, dispositivo e identificador del mensaje.
-3. **Persistencia y análisis.** Java 21 escribe con JDBC en [SQLite](sotransco-backend/src/main/java/com/sotransco/telemetria/backend/EsquemaBackend.java). La tabla `tbl_rfid_recibidas` distingue el instante observado de la hora de recepción. Las consultas usan `instante_ms` para que el retraso de red no altere la duración y filtran por `aplicada = 1` y `anomalia IS NULL`.
+1. **Captura.** Un lector RFID identifica la unidad mediante su etiqueta. Un dispositivo o el [reproductor de CSV](tools/rfid_replay.py) envía al [controlador de Spring Boot](sotransco-backend/src/main/java/com/sotransco/telemetria/rfid/web/RfidController.java) el identificador del mensaje, lector, etiqueta, instante y tipo de evento. Los eventos de servicio indican además la fase.
+2. **Validación.** [RfidBackend](sotransco-backend/src/main/java/com/sotransco/telemetria/rfid/aplicacion/RfidBackend.java) vincula la etiqueta con un autobús y el lector con una posición. Valida la secuencia y distingue los reintentos de los mensajes nuevos mediante el entorno, dispositivo e identificador del mensaje.
+3. **Persistencia y análisis.** Java 21 escribe con JDBC en [SQLite](sotransco-backend/src/main/java/com/sotransco/telemetria/infraestructura/sqlite/EsquemaBackend.java). La tabla `tbl_rfid_recibidas` distingue el instante observado de la hora de recepción. Las consultas usan `instante_ms` para que el retraso de red no altere la duración y filtran por `aplicada = 1` y `anomalia IS NULL`.
 
 ## Reproducir las tablas
 
@@ -64,6 +64,33 @@ python3 tools/demo_sql.py
 ```
 
 El [script](tools/demo_sql.py) carga 28 eventos en SQLite en memoria y ejecuta los archivos de [sql/](sql/). Usa un recorrido sintético y una jornada exterior con identificadores de prueba. Para aislar el cálculo, usa la etiqueta como identificador de unidad y considera aplicadas las lecturas de los CSV. Las capturas muestran el resultado de esa ejecución local. La demo no requiere servidor, credenciales, base operativa ni lectores físicos.
+
+## Cómo recorrer el código
+
+El backend Java se organiza por funcionalidad. Para seguir una lectura desde el dispositivo hasta el panel, empieza por el módulo [RFID](sotransco-backend/src/main/java/com/sotransco/telemetria/rfid/). Este diagrama muestra el flujo de datos.
+
+```mermaid
+flowchart LR
+    A["Lector serial"] --> C["Lectura"]
+    B["API REST de RFID"] --> C
+    C --> D["RfidBackend"]
+    D --> E["Reglas de intercambio"]
+    E --> D
+    D --> F[("SQLite")]
+    F --> G["ConsultasRfid"]
+    G --> H["API de observaciones"]
+    H --> I["Panel React"]
+```
+
+| Pregunta de revisión | Punto de entrada |
+| --- | --- |
+| ¿Qué impide cerrar el intercambio de otra unidad o visita? | [Registro de la lectura por unidad](sotransco-backend/src/main/java/com/sotransco/telemetria/rfid/aplicacion/RfidBackend.java) y [reglas de recorrido y posición](sotransco-backend/src/main/java/com/sotransco/telemetria/rfid/dominio/ReglasIntercambio.java) |
+| ¿Cómo se evita contar dos veces un reintento? | [Transacción de escritura](sotransco-backend/src/main/java/com/sotransco/telemetria/infraestructura/sqlite/SqlBackend.java) y [pruebas concurrentes](sotransco-backend/src/test/java/com/sotransco/telemetria/integracion/TelemetriaStressTest.java) |
+| ¿Dónde se calculan los indicadores del panel? | [Consultas RFID](sotransco-backend/src/main/java/com/sotransco/telemetria/rfid/aplicacion/ConsultasRfid.java) y [métricas de operación](sotransco-backend/src/main/java/com/sotransco/telemetria/metricas/aplicacion/MetricasBackend.java) |
+| ¿Cómo se simula un recorrido? | [Motor de eventos discretos](sotransco-backend/src/main/java/com/sotransco/telemetria/simulacion/dominio/MotorSED.java) y [laboratorio de escenarios](sotransco-backend/src/main/java/com/sotransco/telemetria/laboratorio/aplicacion/) |
+| ¿Cómo se muestran los resultados? | [Pantallas por funcionalidad](sotransco-frontend/src/features/), [componentes compartidos](sotransco-frontend/src/ui/) y [cliente HTTP](sotransco-frontend/src/api/http.js) |
+
+Los paquetes de dominio y concurrencia se pueden probar sin Spring ni SQLite. En acceso, [ConsultaUsuarios](sotransco-backend/src/main/java/com/sotransco/telemetria/acceso/aplicacion/ConsultaUsuarios.java) define la búsqueda que implementa [UsuarioDAO](sotransco-backend/src/main/java/com/sotransco/telemetria/acceso/sqlite/UsuarioDAO.java). La separación es gradual. Algunos servicios, como el registro RFID, aún coordinan SQL directamente para mantener la deduplicación y la actualización de estado en una sola transacción.
 
 ## Ejecutar la aplicación localmente
 
@@ -88,3 +115,21 @@ npm run dev
 ```
 
 Abre la dirección local que imprime Vite. El panel apunta a `http://localhost:8080` por defecto. Para cambiarla, define `VITE_API_URL` siguiendo [.env.example](sotransco-frontend/.env.example). Las variables `VITE_*` son visibles en el navegador. Mantén las claves de integración en el servidor y consulta la [guía RFID](docs/rfid-ingestion.md) antes de habilitar la recepción.
+
+## Comprobar los cambios
+
+Desde la raíz, con las dependencias del frontend instaladas, ejecuta los mismos controles que define el [flujo de calidad](.github/workflows/calidad.yml).
+
+```bash
+python3 tools/test_demo_sql.py
+bash tools/formato-java.sh --check
+mvn -B -ntp -f sotransco-backend/pom.xml test
+cd sotransco-frontend
+npm run format:check
+npm run lint
+npm run build
+```
+
+[ArchUnit](sotransco-backend/src/test/java/com/sotransco/telemetria/ArquitecturaTest.java) comprueba la independencia del dominio y evita el uso directo de JDBC en controladores. Las pruebas de integración usan un puerto temporal y datos aislados. Las pruebas de SQL verifican las cifras del README y descartan cierres inválidos.
+
+Para aplicar el formato usa `bash tools/formato-java.sh --write` desde la raíz y `npm run format` desde el frontend. El script de Java usa Bash, curl y sha256sum. Descarga Google Java Format en la primera ejecución y verifica su suma de comprobación.

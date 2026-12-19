@@ -3,7 +3,10 @@
     background: var(--background);
     color: var(--text-main);
     font-family: var(--font-sans);
-    font-feature-settings: "cv01" on, "ss03" on, "zero" on;
+    font-feature-settings:
+      'cv01' on,
+      'ss03' on,
+      'zero' on;
     -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;
   }
@@ -46,7 +49,9 @@
   }
 
   @media (prefers-reduced-motion: reduce) {
-    *, *::before, *::after {
+    *,
+    *::before,
+    *::after {
       animation-duration: 0.01ms !important;
       animation-iteration-count: 1 !important;
       transition-duration: 0.01ms !important;

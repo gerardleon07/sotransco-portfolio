@@ -99,7 +99,7 @@
       transform 160ms cubic-bezier(0.23, 1, 0.32, 1);
   }
 
-  .login-button__state[data-visible="true"] {
+  .login-button__state[data-visible='true'] {
     opacity: 1;
     transform: translateY(0);
   }
@@ -130,7 +130,7 @@
     overflow: hidden;
   }
 
-  .login-feedback[data-visible="true"] {
+  .login-feedback[data-visible='true'] {
     grid-template-rows: 1fr;
     margin-bottom: var(--login-section-gap);
     opacity: 1;
@@ -138,9 +138,9 @@
     transition-duration: 220ms, 220ms, 160ms, 220ms;
   }
 
-  .login-form[data-input="keyboard"] .login-button,
-  .login-form[data-input="keyboard"] .login-button__state,
-  .login-form[data-input="keyboard"] .login-feedback {
+  .login-form[data-input='keyboard'] .login-button,
+  .login-form[data-input='keyboard'] .login-button__state,
+  .login-form[data-input='keyboard'] .login-feedback {
     transition: none;
   }
 
@@ -148,7 +148,7 @@
     .login-button,
     .login-button__state,
     .login-feedback,
-    .login-feedback[data-visible="true"] {
+    .login-feedback[data-visible='true'] {
       transition: none;
     }
 
@@ -268,7 +268,7 @@
       --login-error-padding: 12px;
       --login-footer-padding: 8px;
     }
-    .sotransco-login[data-error="true"] {
+    .sotransco-login[data-error='true'] {
       --login-section-gap: 12px;
     }
   }
@@ -285,7 +285,7 @@
     .login-subtitle {
       display: none;
     }
-    .sotransco-login[data-error="true"] {
+    .sotransco-login[data-error='true'] {
       --login-section-gap: 8px;
     }
   }

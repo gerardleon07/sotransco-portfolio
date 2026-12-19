@@ -1,7 +1,6 @@
 .lab {
   color: var(--text-main);
-  font:
-    1rem/1.5 var(--font-sans);
+  font: 1rem/1.5 var(--font-sans);
 }
 .lab h2 {
   font-size: 2rem;
@@ -115,7 +114,7 @@
   gap: 0.3rem;
   min-width: 0;
 }
-.lab :is(input:not([type="file"]), select) {
+.lab :is(input:not([type='file']), select) {
   min-height: 44px;
   min-width: 0;
   max-width: 100%;
@@ -200,7 +199,7 @@
 .lab-units :is(strong, span, small) {
   display: block;
 }
-.lab-units [aria-pressed="true"] {
+.lab-units [aria-pressed='true'] {
   background: var(--selected-bg);
   border-color: var(--focus-color);
 }
@@ -234,7 +233,7 @@
   border-radius: 6px;
   cursor: pointer;
 }
-.sim-modes [aria-pressed="true"] {
+.sim-modes [aria-pressed='true'] {
   background: var(--selected-bg);
   color: var(--text-main);
 }
@@ -267,8 +266,8 @@
   flex-wrap: wrap;
   margin: 1.25rem 0;
 }
-.lab-flow [aria-pressed="true"],
-.lab-choice-list [aria-pressed="true"] {
+.lab-flow [aria-pressed='true'],
+.lab-choice-list [aria-pressed='true'] {
   background: var(--selected-bg);
   color: var(--text-main);
   border-color: var(--focus-color);
@@ -399,7 +398,7 @@
   font-size: 0.8rem;
   line-height: 1.5;
 }
-.lab-variation-controls input[type="range"] {
+.lab-variation-controls input[type='range'] {
   padding: 0;
   accent-color: var(--focus-color);
 }

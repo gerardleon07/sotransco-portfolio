@@ -13,9 +13,10 @@
   border-radius: 6px;
   border: 1px solid var(--border-color);
   background-color: var(--background);
-  transition: background-color 150ms var(--ease-nav-menu),
-              color 150ms var(--ease-nav-menu),
-              border-color 150ms var(--ease-nav-menu);
+  transition:
+    background-color 150ms var(--ease-nav-menu),
+    color 150ms var(--ease-nav-menu),
+    border-color 150ms var(--ease-nav-menu);
 }
 
 .clock .hours,
@@ -69,10 +70,12 @@
 }
 
 @keyframes tick-pulse {
-  0%, 50% {
+  0%,
+  50% {
     opacity: 0.7;
   }
-  51%, 100% {
+  51%,
+  100% {
     opacity: 0.2;
   }
 }

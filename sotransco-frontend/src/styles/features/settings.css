@@ -2,8 +2,7 @@
   --st-line: var(--border-color);
   --st-muted: var(--text-muted);
   color: var(--text-main);
-  font:
-    1rem/1.5 var(--font-sans);
+  font: 1rem/1.5 var(--font-sans);
   padding-bottom: 2rem;
 }
 .st-settings * {
@@ -200,7 +199,7 @@
   color: var(--text-muted);
   margin-top: 0.3rem;
 }
-.st-item[aria-pressed="true"] {
+.st-item[aria-pressed='true'] {
   background: var(--selected-bg);
   border-color: var(--focus-color);
 }
@@ -226,7 +225,7 @@
   min-height: 44px;
   font-size: 0.85rem;
 }
-.st-settings input[type="checkbox"] {
+.st-settings input[type='checkbox'] {
   width: 18px;
   height: 18px;
   accent-color: var(--focus-color);
@@ -310,7 +309,7 @@
   .st-btn:not(:disabled):hover {
     border-color: var(--control-border);
   }
-  .st-item:not([aria-pressed="true"]):hover {
+  .st-item:not([aria-pressed='true']):hover {
     background: var(--selected-bg);
   }
   .st-tabs button:hover {
@@ -369,23 +368,90 @@
   background: var(--card-bg);
   color: var(--text-muted);
   text-align: left;
-  transition: background-color 160ms ease, border-color 160ms ease;
+  transition:
+    background-color 160ms ease,
+    border-color 160ms ease;
 }
-.st-section-nav svg { flex-shrink: 0; margin-top: 2px; }
-.st-section-nav strong { display: block; color: var(--text-main); font-size: 14px; font-weight: 510; }
-.st-section-nav small { display: block; margin-top: 8px; font-size: 12px; line-height: 1.5; }
-.st-section-nav button[aria-current] { background: var(--selected-bg); border-color: var(--focus-color); }
-.st-section-nav button:not(:disabled):hover { background: var(--surface-hover); }
-.st-section-nav button:disabled { opacity: .5; cursor: wait; }
-.st-availability { border: 1px solid var(--border-color); border-radius: 4px; padding: 4px 8px; font-size: 12px; color: var(--text-muted); }
-.st-setting-row { display: flex; align-items: center; justify-content: space-between; gap: 16px; border-top: 1px solid var(--border-color); padding-top: 24px; }
-.st-table-scroll { overflow-x: auto; }
-.st-table { width: 100%; border-collapse: collapse; text-align: left; font-size: 14px; }
-.st-table :is(th,td) { padding: 12px; border-bottom: 1px solid var(--border-color); }
-.st-table th { color: var(--text-muted); font-weight: 510; }
-@media (max-width: 1000px) { .st-section-nav { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-@media (max-width: 540px) { .st-section-nav { grid-template-columns: 1fr; } .st-setting-row { align-items: flex-start; flex-direction: column; } }
+.st-section-nav svg {
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+.st-section-nav strong {
+  display: block;
+  color: var(--text-main);
+  font-size: 14px;
+  font-weight: 510;
+}
+.st-section-nav small {
+  display: block;
+  margin-top: 8px;
+  font-size: 12px;
+  line-height: 1.5;
+}
+.st-section-nav button[aria-current] {
+  background: var(--selected-bg);
+  border-color: var(--focus-color);
+}
+.st-section-nav button:not(:disabled):hover {
+  background: var(--surface-hover);
+}
+.st-section-nav button:disabled {
+  opacity: 0.5;
+  cursor: wait;
+}
+.st-availability {
+  border: 1px solid var(--border-color);
+  border-radius: 4px;
+  padding: 4px 8px;
+  font-size: 12px;
+  color: var(--text-muted);
+}
+.st-setting-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  border-top: 1px solid var(--border-color);
+  padding-top: 24px;
+}
+.st-table-scroll {
+  overflow-x: auto;
+}
+.st-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  font-size: 14px;
+}
+.st-table :is(th, td) {
+  padding: 12px;
+  border-bottom: 1px solid var(--border-color);
+}
+.st-table th {
+  color: var(--text-muted);
+  font-weight: 510;
+}
+@media (max-width: 1000px) {
+  .st-section-nav {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 540px) {
+  .st-section-nav {
+    grid-template-columns: 1fr;
+  }
+  .st-setting-row {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}
 
-.st-admin-form { margin-top: 24px; }
+.st-admin-form {
+  margin-top: 24px;
+}
 
-.st-catalog-layout { display: grid; grid-template-columns: minmax(0, 1fr); gap: 24px; }
+.st-catalog-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 24px;
+}

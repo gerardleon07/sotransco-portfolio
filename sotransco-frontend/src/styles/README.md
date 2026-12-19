@@ -2,10 +2,10 @@
 
 `src/main.jsx` carga `src/index.css`, que centraliza las importaciones.
 
-La estructura visual sigue `DESIGN.md`: superficies discretas, tipografía sin pesos
+La interfaz utiliza superficies discretas, tipografía sin pesos
 superiores a 590, bordes finos y radios de 12px para paneles y 6px para controles.
-La paleta se adapta a la marca roja y blanca por indicación del usuario: sustituye
-el acento lima de la referencia. El rojo se reserva principalmente para la acción
+La paleta de la marca combina rojo y blanco.
+El rojo se reserva principalmente para la acción
 principal, la identificación de marca y los indicadores de selección. Los estados
 operativos conservan textos explícitos y colores secundarios de baja saturación.
 

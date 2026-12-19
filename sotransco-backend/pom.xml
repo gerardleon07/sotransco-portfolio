@@ -43,6 +43,12 @@
          DEPENDENCIAS
          ============================================================ -->
     <dependencies>
+        <dependency>
+            <groupId>com.tngtech.archunit</groupId>
+            <artifactId>archunit</artifactId>
+            <version>1.4.1</version>
+            <scope>test</scope>
+        </dependency>
 
         <!-- 1. API REST Backend: Spring Boot Web + Tomcat -->
         <dependency>
