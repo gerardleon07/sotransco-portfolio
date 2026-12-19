@@ -1,6 +1,6 @@
 package com.sotransco.telemetria.backend;
 
-import com.sotransco.telemetria.persistencia.dao.UsuarioDAO;
+import com.sotransco.telemetria.acceso.aplicacion.ConsultaUsuarios;
 
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.security.crypto.password.PasswordEncoder;
@@ -28,7 +28,7 @@ public class SesionesAcceso {
         }
     }
 
-    private final UsuarioDAO usuarios;
+    private final ConsultaUsuarios usuarios;
     private final PasswordEncoder encoder;
     private final long duracion;
     private final SecureRandom azar = new SecureRandom();
@@ -36,7 +36,7 @@ public class SesionesAcceso {
     public SesionesAcceso(
             EsquemaBackend esquema,
             AdministracionBackend administracion,
-            UsuarioDAO usuarios,
+            ConsultaUsuarios usuarios,
             PasswordEncoder encoder,
             @Value("${telemetria.seguridad.sesion-minutos:480}") long minutos) {
         if (minutos < 1 || minutos > 10080)

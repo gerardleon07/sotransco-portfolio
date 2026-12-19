@@ -49,19 +49,4 @@ public record EventoRFID(String uidTag, int idLector, LocalDateTime timestamp) {
         boolean timestampValido = timestamp != null && !timestamp.isAfter(LocalDateTime.now());
         return uidValido && lectorValido && timestampValido;
     }
-
-    /** Consulta si el catálogo asigna el lector al grupo TANDEM. */
-    public boolean esLecturaDeAndenCentral() {
-        try (var con = com.sotransco.telemetria.persistencia.ConexionSQLite.obtenerConexion();
-                var ps =
-                        con.prepareStatement(
-                                "SELECT grupo FROM tbl_mapeo_andenes WHERE id_lector=?")) {
-            ps.setInt(1, idLector);
-            try (var rs = ps.executeQuery()) {
-                return rs.next() && "TANDEM".equals(rs.getString(1));
-            }
-        } catch (java.sql.SQLException ex) {
-            throw new IllegalStateException("No se pudo resolver el lector", ex);
-        }
-    }
 }

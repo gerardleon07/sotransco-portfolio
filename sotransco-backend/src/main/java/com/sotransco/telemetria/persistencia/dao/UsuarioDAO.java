@@ -1,4 +1,5 @@
 package com.sotransco.telemetria.persistencia.dao;
+import com.sotransco.telemetria.acceso.aplicacion.ConsultaUsuarios;
 
 import com.sotransco.telemetria.modelo.Usuario;
 import com.sotransco.telemetria.persistencia.ConexionSQLite;
@@ -12,7 +13,7 @@ import java.sql.SQLException;
 import java.sql.Types;
 
 @Repository
-public class UsuarioDAO {
+public class UsuarioDAO implements ConsultaUsuarios {
 
     public void guardar(Usuario usuario) {
         String sql =
@@ -37,6 +38,7 @@ public class UsuarioDAO {
         }
     }
 
+    @Override
     public Usuario buscarPorUsername(String username) {
         String sql = "SELECT * FROM usuarios WHERE username = ?";
 

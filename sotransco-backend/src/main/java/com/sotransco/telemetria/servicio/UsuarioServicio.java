@@ -2,7 +2,7 @@ package com.sotransco.telemetria.servicio;
 
 import com.sotransco.telemetria.dto.UsuarioResponseDTO;
 import com.sotransco.telemetria.modelo.Usuario;
-import com.sotransco.telemetria.persistencia.dao.UsuarioDAO;
+import com.sotransco.telemetria.acceso.aplicacion.ConsultaUsuarios;
 
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
@@ -10,16 +10,16 @@ import org.springframework.stereotype.Service;
 @Service
 public class UsuarioServicio {
 
-    private final UsuarioDAO usuarioDAO;
+    private final ConsultaUsuarios usuarios;
     private final PasswordEncoder passwordEncoder;
 
-    public UsuarioServicio(UsuarioDAO usuarioDAO, PasswordEncoder passwordEncoder) {
-        this.usuarioDAO = usuarioDAO;
+    public UsuarioServicio(ConsultaUsuarios usuarios, PasswordEncoder passwordEncoder) {
+        this.usuarios = usuarios;
         this.passwordEncoder = passwordEncoder;
     }
 
     public UsuarioResponseDTO autenticar(String username, String passwordRaw) {
-        Usuario usuario = usuarioDAO.buscarPorUsername(username);
+        Usuario usuario = usuarios.buscarPorUsername(username);
 
         if (usuario == null) {
             return null;

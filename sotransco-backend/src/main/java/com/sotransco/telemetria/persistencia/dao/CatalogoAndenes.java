@@ -118,4 +118,19 @@ WHERE l.numero=? AND m.activo=1 AND l.activo=1 AND r.ramal=?
         if (!permite(ramal, lector))
             throw new IllegalArgumentException("Ramal incompatible con el lector seleccionado.");
     }
+
+    /** Consulta si el catálogo asigna el lector al grupo TANDEM. */
+    public static boolean esLecturaDeAndenCentral(int idLector) {
+        try (var con = ConexionSQLite.obtenerConexion();
+                var ps =
+                        con.prepareStatement(
+                                "SELECT grupo FROM tbl_mapeo_andenes WHERE id_lector=?")) {
+            ps.setInt(1, idLector);
+            try (var rs = ps.executeQuery()) {
+                return rs.next() && "TANDEM".equals(rs.getString(1));
+            }
+        } catch (SQLException ex) {
+            throw new IllegalStateException("No se pudo resolver el lector", ex);
+        }
+    }
 }

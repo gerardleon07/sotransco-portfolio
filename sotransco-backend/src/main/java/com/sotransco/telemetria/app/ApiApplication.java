@@ -8,7 +8,6 @@ import com.sotransco.telemetria.estadistica.EstimadorRetrasoVial;
 import com.sotransco.telemetria.modelo.Anden;
 import com.sotransco.telemetria.persistencia.GestorPersistenciaAsincrona;
 import com.sotransco.telemetria.persistencia.dao.TelemetriaDAO;
-import com.sotransco.telemetria.persistencia.dao.UsuarioDAO;
 import com.sotransco.telemetria.simulacion.MotorSED;
 
 import org.springframework.boot.CommandLineRunner;
@@ -27,11 +26,9 @@ import java.util.concurrent.Executors;
 @EnableScheduling
 public class ApiApplication implements CommandLineRunner {
 
-    private final UsuarioDAO usuarioDAO;
     private final PasswordEncoder passwordEncoder;
 
-    public ApiApplication(UsuarioDAO usuarioDAO, PasswordEncoder passwordEncoder) {
-        this.usuarioDAO = usuarioDAO;
+    public ApiApplication(PasswordEncoder passwordEncoder) {
         this.passwordEncoder = passwordEncoder;
     }
 
